@@ -1,0 +1,95 @@
+# 数字孪生车间：箱体加工产线 / Digital Twin Workshop for Box Machining
+
+> Capstone C3 · AutoCAD / 智能制造课程 · **5 人组**  
+> 组名：**人人人人人组**　组长：**丁**（兼 P5/R5）  
+> 成员与岗位：郭 P1/R1 · 全 P2/R2 · 李 P3/R3 · 王 P4/R4 · 丁 P5/R5  
+> 仓库链接：<https://github.com/ice06cream/capstone_c3_digital_twin>  
+> 当前状态：**本地 H57 立项材料已就绪（README + WBS 截图 + 角色分工表，待上传 GitHub 后提交链接）**；W15–W16 按 WBS 推进脚本、联调与最终交付。  
+
+## 1. 项目一句话
+
+用 **DXF 工厂布局 + 数据提取 + Dijkstra 场内导航 + A\* 工艺路线优化 + MQTT 实时监控与告警重规划 + Flask 控制台**，为箱体加工产线做一个会随传感器数据变化的数字孪生车间。
+
+> 项目对象：**箱体**。参考工艺主线：毛坯入库 → CNC 加工箱体 → CMM 检测 → 成品输送（是否每件箱体都必须经 CMM 检测，在 T2 范围锁定）。  
+> 技术参考：<https://cad.qr4t.cn/capstone/task3/>（公开参考实现，仅借鉴结构、口径与验收思路；所有数字为样例，不是老师评分标准，也不代表本组结果）。
+
+## 2. 参考规模（T2 待老师确认）
+
+| 项目 | 参考口径（样例） | 说明 |
+|---|---|---|
+| 车间尺寸 | 7000 × 6000 mm | DXF 布局 |
+| 机器 | 7 台 | CNC_01–04、CMM_01、RAW_BUFFER、FINISHED_CONVEYOR |
+| 传感器 | 21 个 | 每台机器 status / temperature / vibration 三类 |
+| 障碍 | 7 个 | 另含安全区 / 通道 |
+| 搬运/工序任务 | 13 条（T01–T13） | 作为 A\* 工序优化的对象 |
+| 告警阈值 | 温度 warning 70 / alarm 80 °C；振动 warning 4.5 / alarm 7.0 mm/s | 参考值，T2 确认 |
+
+## 3. 四条工作主线（按第三版 5 岗）
+
+| 主线 | 主责 | 关键产出 |
+|---|---|---|
+| 工厂布局与数据 | P1/R1 + P2/R2 | `CAD_Models/factory_layout.dxf`、`Output_Data/factory_data.json`、DXF audit、21/21 传感器关联 |
+| 场内导航与工艺路线 | P3/R3 | `Output_Data/robot_path.csv`、`robot_program.mod`（增强）、`Output_Data/process_route_astar.csv`、路径与 IK 日志 |
+| MQTT 实时监控与告警重规划 | P4/R4 | `Documentation/mqtt_spec.md`、`Output_Data/mqtt_session.json`、`sensor_log.csv`、`reroute_log.csv`、`Output_Data/logs/events.json`、`mission_summary.json` |
+| 应用服务、控制台与验证 | P5/R5 | `Python_Scripts/application_service.py`、`dashboard.py`、`validate_system.py`、验证报告、截图/演示证据、报告 PDF |
+
+算法边界（组内统一口径）：**Dijkstra 只负责场内机器人导航；A\* 只负责工艺路线 / 加工顺序，不用于场内寻路。**
+
+## 4. 目录结构（H57 四目录，一字不差）
+
+```text
+capstone_c3_digital_twin/   # GitHub 仓库根目录（建议名）
+├── CAD_Models/          # 工厂布局 DWG / DXF 源文件
+├── Python_Scripts/      # 全部 .py（中文注释、可独立运行）；GUI 子文件放 gui/
+├── Output_Data/         # JSON / CSV / 路径 / 日志 / 验证证据
+│   └── logs/
+├── Documentation/       # README / WBS / 分工表 / Prompt Log / 报告 / 截图与视频
+│   └── evidence/
+└── README.md
+```
+
+命名规范：顶层目录名严格按 H57 模板（含大写）；目录内新建文件名、字段名用 **lower_snake_case**，禁止中文和空格。
+
+## 5. 文档索引
+
+| 文档 | 说明 |
+|---|---|
+| [`Documentation/team_roles.md`](Documentation/team_roles.md) | 第三版 5 岗角色分工表（P1–P5 / R1–R5） |
+| [`Documentation/wbs.md`](Documentation/wbs.md) | WBS 草案 v0.2：12 个任务 + 4 个里程碑 + 50h |
+| [`Documentation/wbs.png`](Documentation/wbs.png) | H57 今晚提交用的 WBS 截图（已生成；源文件 `wbs.html`） |
+| [`Documentation/deliverables.md`](Documentation/deliverables.md) | 交付物链接索引、H57 提交文案、无 GitHub 时的上传步骤 |
+| [`Documentation/prompt_log.md`](Documentation/prompt_log.md) | Prompt Log（从第一次使用 AI 起记录） |
+| [`Documentation/mqtt_spec.md`](Documentation/mqtt_spec.md) | MQTT 主题 / 消息 / Broker 模式规范（草案） |
+| [`Documentation/data_spec.md`](Documentation/data_spec.md) | 数据规范与目录映射（草案） |
+| `Documentation/capstone3_report.pdf` | 最终 Capstone Report PDF（W16 前生成，含双语标题 + Prompt Log） |
+
+## 6. 运行方式（W15 起逐步补齐）
+
+```powershell
+# Python 3.12（本机已装 3.12.10，并已安装下列依赖）：
+# py -3.12 -m pip install ezdxf paho-mqtt flask
+# 注意：本机 WindowsApps 里的 python 可能是占位，统一用 py -3.12 运行脚本。
+
+# 1) 生成工厂布局 DXF
+py -3.12 Python_Scripts/layout_generator.py
+
+# 2) 提取 factory_data.json
+py -3.12 Python_Scripts/dxf_extractor.py
+
+# 3) 默认自测：内嵌 MQTT broker + 全链路 mission（无需外部 broker）
+py -3.12 Python_Scripts/run_digital_twin.py --mode selftest
+
+# 4) 可选：连接外部 Mosquitto / 老师提供的 broker
+py -3.12 Python_Scripts/run_digital_twin.py --mode full --broker-host 127.0.0.1 --broker-port 1883
+
+# 5) 启动控制台（仅演示时可用回放模式；MQTT 验收证据用上面的真实会话）
+py -3.12 Python_Scripts/dashboard.py
+```
+
+> 以上入口为计划接口，脚本随 WBS 的 T3–T11 逐步实现；当前阶段（H57）先交计划：仓库骨架 + README + WBS 截图 + 角色分工表。
+
+## 7. 交付提醒
+
+- H57 今晚：GitHub 仓库链接 + WBS 截图 + 角色分工表（可整理成一串链接，见 `Documentation/deliverables.md`）。
+- W16（H63）前：ZIP（全部 `.py` + DWG/DXF + 文档）+ Capstone Report PDF（**双语标题 + Prompt Log**）；所有脚本可独立运行、含中文注释。
+- Prompt Log 从第一次使用 AI 就开始记，不要等到最后补。

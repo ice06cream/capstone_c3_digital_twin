@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>C3 WBS 截图源</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e8eef8; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color: #14213d; }
+  /* 截图源：用 Edge/Chrome 无头模式按 1460x1180 截图（见 wbs.md 说明）；宽度固定在 1380 保证一页放下 */
+  #shot { width: 1380px; margin: 20px auto; background: #ffffff; border: 3px solid #14213d; border-radius: 20px; padding: 24px 26px 20px; box-shadow: 0 10px 0 rgba(20,33,61,.10); }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 12px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; line-height: 1.25; }
+  .sub { margin: 6px 0 0; font-size: 14px; color: #4c5d78; }
+  .badge { flex: none; background: #14213d; color: #fff; border-radius: 14px; padding: 9px 14px; font-size: 13px; font-weight: 800; line-height: 1.45; text-align: right; }
+  .badge b { color: #ffd166; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th { background: #14213d; color: #fff; font-size: 13px; padding: 8px 8px; text-align: left; border: 1px solid #14213d; }
+  td { font-size: 13px; line-height: 1.45; padding: 7px 8px; border: 1px solid #cfd9e8; vertical-align: top; }
+  tr.task:nth-child(even) td { background: #f7faff; }
+  tr.ms td { background: #14213d !important; color: #fff; font-weight: 800; font-size: 13px; padding: 6px 9px; border-color: #14213d; }
+  tr.ms .tag { display: inline-block; background: #ffd166; color: #14213d; border-radius: 5px; padding: 1px 6px; margin-right: 6px; font-size: 12px; }
+  tr.ms small { color: #c9d5ea; font-weight: 500; }
+  .id { font-family: ui-monospace, Consolas, monospace; font-weight: 900; color: #1d5fd1; font-size: 13px; text-align: center; }
+  .task-name { font-weight: 800; }
+  .owner { font-weight: 700; }
+  .hours { font-weight: 900; text-align: center; color: #14213d; }
+  .dep { text-align: center; color: #4c5d78; font-size: 12px; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; background: #eef3fb; border-radius: 4px; padding: 0 3px; color: #1a3c78; }
+  .foot { margin-top: 11px; border-top: 2px dashed #b9c7da; padding-top: 9px; font-size: 12.5px; color: #4c5d78; line-height: 1.6; }
+  .foot b { color: #14213d; }
+  .hot { color: #b54708; font-weight: 800; }
+</style>
+</head>
+<body>
+<div id="shot">
+  <div class="top">
+    <div>
+      <h1>C3 数字孪生车间（箱体加工）— WBS 草案 v0.2</h1>
+      <p class="sub">人人人人人组 · 5 人组（郭 P1/R1、全 P2/R2、李 P3/R3、王 P4/R4、丁 P5/R5 兼组长）· 12 个任务 + 4 个里程碑 · 总工时 50h · 依据：《第三版》分工表 + 参考站点 task3（公开参考实现，样例口径，非老师评分标准）</p>
+    </div>
+    <div class="badge">H57 项目计划<br><b>≥8 任务 · 4 里程碑 · 工时</b></div>
+  </div>
+
+  <table>
+    <colgroup>
+      <col style="width:52px" /><col style="width:238px" /><col style="width:134px" /><col style="width:52px" /><col /><col style="width:78px" />
+    </colgroup>
+    <thead>
+      <tr><th>编号</th><th>任务</th><th>主责 / 协作</th><th>工时</th><th>产出 / 验收要点（H57 四目录）</th><th>依赖</th></tr>
+    </thead>
+    <tbody>
+      <tr class="task"><td class="id">T1</td><td class="task-name">仓库骨架与项目计划提交</td><td class="owner">P5/R5（全员）</td><td class="hours">2h</td><td>GitHub 仓库（<code>CAD_Models/ Python_Scripts/ Output_Data/ Documentation/</code> 一字不差）+ README + 角色分工表 + Project 看板</td><td class="dep">—</td></tr>
+      <tr class="task"><td class="id">T2</td><td class="task-name">C3 范围锁定与验收清单</td><td class="owner">P5/R5（全员）</td><td class="hours">2h</td><td>箱体工艺约束（是否全检）、规模（7 机 / 21 传感器 / 7 障碍 / 13 任务，待确认）、算法边界（Dijkstra 导航 / A* 工序）、阈值、MQTT 字段、演示脚本</td><td class="dep">—</td></tr>
+      <tr class="ms"><td colspan="6"><span class="tag">M1</span>立项与骨架：<strong>仓库链接 + WBS 截图 + 角色分工表提交</strong>　<small>H57 当晚 · 依赖 T1、T2</small></td></tr>
+
+      <tr class="task"><td class="id">T3</td><td class="task-name">工厂布局 DXF 与 DXF audit</td><td class="owner">P1/R1（P2 协）</td><td class="hours">5h</td><td><code>CAD_Models/factory_layout.dxf</code>（7000×6000 mm；7 机 / 21 传感器 / 7 障碍 / 13 任务点；GB/T 图层、A4 图框、标题栏、标签无重叠）+ <code>Output_Data/logs/cad_update_audit.json</code></td><td class="dep">T2</td></tr>
+      <tr class="task"><td class="id">T4</td><td class="task-name">DXF/XDATA 提取 + factory_data.json + 工厂规则</td><td class="owner">P2/R2（P1 协）</td><td class="hours">4h</td><td><code>dxf_extractor.py</code>、<code>domain_model.py</code>、<code>factory_rules.py</code>；<code>Output_Data/factory_data.json</code>；21/21 传感器-机台关联；阈值 70/80 °C、4.5/7.0 mm/s；与 DXF 一致</td><td class="dep">T3</td></tr>
+      <tr class="task"><td class="id">T5</td><td class="task-name">运动学 + Dijkstra 场内导航 + RAPID 导出</td><td class="owner">P3/R3（P2/P5 协）</td><td class="hours">8h</td><td><code>kinematics.py</code>、<code>path_planner.py</code>；<code>Output_Data/robot_path.csv</code>（13 条路径、170 航点、最小间隙 ≥60 mm、最大绕行比 &lt;3、algorithm 全为 Dijkstra）；<code>robot_program.mod</code>（增强）；路径/IK 日志</td><td class="dep">T4</td></tr>
+      <tr class="task"><td class="id">T6</td><td class="task-name">A* 工艺路线 / 加工顺序优化</td><td class="owner">P3/R3（P2/P5 协）</td><td class="hours">4h</td><td>13 条搬运/工序任务；先后约束（毛坯→CNC→CMM/成品，箱体全检待确认）；目标 = 总搬运路径最短；<code>process_route_astar.csv</code> + 基线 vs A* 对比 + GUI 页签数据；<strong>A* 不用于场内寻路</strong></td><td class="dep">T5</td></tr>
+      <tr class="ms"><td colspan="6"><span class="tag">M2</span>数据与导航基线冻结：<strong>DXF audit 0 错误 + factory_data.json 21/21 关联 + 13 条 Dijkstra 路径（170 航点、间隙 ≥60 mm、绕行比 &lt;3）通过 + A* 工序基线对比</strong>　<small>W15 中段 · 依赖 T3–T6</small></td></tr>
+
+      <tr class="task"><td class="id">T7</td><td class="task-name">MQTT 传输与消息规范</td><td class="owner">P4/R4（P3/P5 协）</td><td class="hours">4h</td><td><code>mqtt_transport.py</code>；<code>Documentation/mqtt_spec.md</code>；主题/QoS/消息（传感器 + 机器人位姿）；<code>Output_Data/mqtt_session.json</code>；真实 broker 发布=接收证据（默认内嵌，可切外部）</td><td class="dep">T4, T5</td></tr>
+      <tr class="task"><td class="id">T8</td><td class="task-name">告警判定 + 热区排除 + 全任务重规划</td><td class="owner">P4/R4（P3/P5 协）</td><td class="hours">6h</td><td>阈值分级 NORMAL/WARNING/ALARM/REROUTED；参考场景 CNC_02 超温 + CNC_04 FAULT（待确认）；RR-01～RR-06 保留 revision；热区排除后全任务 Dijkstra 重算；<code>sensor_log.csv</code>、<code>reroute_log.csv</code>、<code>logs/events.json</code>、<code>logs/mission_summary.json</code></td><td class="dep">T5, T6, T7</td></tr>
+      <tr class="task"><td class="id">T9</td><td class="task-name">应用服务 / 后端 API 与状态缓存</td><td class="owner">P5/R5（P4/P3 协）</td><td class="hours">3h</td><td><code>application_service.py</code>（plan_initial / validate_kinematics / run_mission / handle_reroute）；状态缓存/API；可重复运行、退出码 0、无残留线程/锁</td><td class="dep">T6, T8</td></tr>
+      <tr class="task"><td class="id">T10</td><td class="task-name">Dashboard / Flask 控制台</td><td class="owner">P5/R5（P1/P3/P4 协）</td><td class="hours">6h</td><td>页签：设备状态、Dijkstra 路径、传感器趋势、告警重规划日志、验证证据、A* 工艺路线（增强：参数化图形页、角色页）；渲染与数据正确</td><td class="dep">T6, T9</td></tr>
+      <tr class="ms"><td colspan="6"><span class="tag">M3</span>实时监控与告警重规划跑通：<strong>真实 MQTT 发布=接收 + 约 30 s mission 日志 + 告警 → 热区排除 → 全任务 Dijkstra 重规划（参考样例 2 告警 / 6 重规划），revision 保留</strong>　<small>W15 末 · 依赖 T7–T9</small></td></tr>
+
+      <tr class="task"><td class="id">T11</td><td class="task-name">端到端联调 + 系统验证 + 演示证据</td><td class="owner">P5/R5（全员）</td><td class="hours">4h</td><td><code>validate_system.py</code>；正常 + 边界（Broker 断线/超时/坏字段/不可达目标/空任务）；重复运行与清理；<code>logs/validation_summary.json</code> + <code>validation_report.txt</code>；三态截图/视频（增强）</td><td class="dep">T7–T10</td></tr>
+      <tr class="task"><td class="id">T12</td><td class="task-name">文档、Prompt Log、报告与 ZIP</td><td class="owner">AI 主笔；全员核对；P5 汇总</td><td class="hours">2h</td><td>README + Prompt Log + <code>Documentation/capstone3_report.pdf</code>（双语标题）+ ZIP（全部 <code>.py</code> + DWG/DXF + 文档）；脚本可独立运行、含中文注释</td><td class="dep">T1–T11</td></tr>
+      <tr class="ms"><td colspan="6"><span class="tag">M4</span>端到端演示与终验交付：<strong>Flask 控制台/API 可演示 + 验证报告（真实通过/失败数）+ 双语标题报告 PDF（含 Prompt Log）+ ZIP 提交</strong>　<small>W16 H63 前 · 依赖 T10–T12</small></td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot">
+    <b>工时口径：</b>总计 <b>50h</b> ≈ 5 人 × 5h/周 × 2 周，或“H57 模板 40h 基线 + 10h 冲刺/缓冲”；工时是任务总投入，不是主责一人独做。口径：以《第三版》分工表为主；文档/测试由 AI 承担、各岗核对。<span class="hot">负荷热点：</span>R3 的 T5+T6 = 12h（运动学 + Dijkstra + A*）；R5 的 T9+T10 加汇总约 15h；R4 的 T7+T8 = 10h。<br>
+    <b>备注：</b>本表为组内草案 v0.2，提交前先做 T2 锁定范围；参考站点的规模、阈值、A* 与 Dijkstra 结果均为样例，不是老师评分标准，也不是本组成绩；增强项（RAPID 导出、参数化图形/角色页、三态截图、30 s 演示视频、DWG 底图）先问老师再排。生成日期：2026-12-24。
+  </div>
+</div>
+</body>
+</html>
