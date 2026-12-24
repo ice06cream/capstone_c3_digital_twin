@@ -1,6 +1,6 @@
-# C3 数据规范与目录映射（草案 v0.3）
+# C3 数据规范与目录映射（草案 v0.5）
 
-> 主责：P2/R2（提取）+ P3/R3（数据模型/算法输入）；协作：P1/R1、P4/R4、P5/R5。状态：T3/T4 已按第 2.1/2.2 节落地并通过本地审计；T2 最终确认后冻结 v1.0。  
+> 主责：P2/R2（提取）+ P3/R3（数据模型/算法输入）；协作：P1/R1、P4/R4、P5/R5。状态：T3/T4 已按第 2.1/2.2 节落地并通过本地审计，T5 已按第 2.3 节落地并通过本地审计，T6 已按第 2.4 节落地并通过本地审计；T2 最终确认后冻结 v1.0。  
 > 项目对象：箱体加工数字孪生车间（参考规模：7 机 / 21 传感器 / 7 障碍 / 13 任务 / 7000×6000 mm，待确认）。
 
 ## 1. 数据流
@@ -83,6 +83,54 @@ Output_Data/factory_data.json
 
 > 运行方式：`py -3.12 Python_Scripts/dxf_extractor.py`（可重复运行；`--dxf/--output/--audit` 可改路径；overall FAIL 时退出码 1）。  
 > 注意：`task` 的 `marker_x_mm/marker_y_mm` 只是图上标注圆心，提取时保留供画图；P3 的 Dijkstra 必须使用 `source_x_mm/source_y_mm`、`target_x_mm/target_y_mm`（装载口精确坐标）。
+
+## 2.3 运动学与 Dijkstra 场内导航输出（P3/R3 已实现：T5）
+
+| 文件 | 作用 |
+|---|---|
+| `Python_Scripts/kinematics.py` | 2-DOF 平面机械臂 FK/IK（基座 `(4500, 3000)` mm，L1=2000 mm，L2=1800 mm，可达范围 200–3800 mm）；`validate_kinematics()` 可被应用服务复用 |
+| `Python_Scripts/path_planner.py` | 50 mm 栅格 + 4 邻域 **Dijkstra-only** 场内导航 + string pulling；含 `GridPlanner`、`evaluate_path()` 可供 T6/T8 复用（不实现 A\*） |
+| `Output_Data/logs/kinematics_validation.json` | `reachable_samples`（30 点 IK→FK 往返）、`unreachable_samples`（6 个不可达拒绝）、`ports`（7 个装载口可达）与 `checks/overall` |
+| `Output_Data/robot_path.csv` | 13 条最终路径航点：`task_id, waypoint_index, x_mm, y_mm, segment_length_mm, cumulative_length_mm, algorithm`（`algorithm` 全为 `Dijkstra`） |
+| `Output_Data/logs/paths_initial.json` | Dijkstra 栅格原始路径（未拉直，`string_pulling_applied=false`） |
+| `Output_Data/logs/paths_final.json` | string pulling 后的最终路径与逐项检查（`algorithm="Dijkstra"`、`string_pulling_applied=true`） |
+| `Output_Data/logs/planner_stats.json` | 规划统计、逐任务对比、输出文件 sha256 与 16 项检查结果 |
+| `Output_Data/robot_program.mod` | FANUC RAPID 增强项导出（`MODULE c3_robot_program`，每个最终航点一个 `robtarget`） |
+
+当前实际运行口径（真实结果，重跑会更新 `generated_at` 与哈希）：
+
+- 运动学：可达点 IK→FK 往返 **30/30**，不可达点拒绝 **6/6**（超臂展 4 + 死区 2），装载口可达 **7/7**；最大往返误差 `2.034e-12 mm`（阈值 `1e-6 mm`）；检查 7/7 PASS。
+- Dijkstra：栅格 `140×120`（50 mm），自由节点 12226；13/13 条路径找到；导航段最小间隙 **78.320 mm ≥ 60 mm**；相对所需安全距离的最小裕量 18.320 mm；最大绕行比 **1.322 < 3**；全部航点位于 `floor.safety_zone`。
+- 路径形态：每条路径为 `[源装载口, 源 access, ..., 目标 access, 目标装载口]`；access = 装载口沿 `side` 外法线偏移 160 mm 的对接过渡点；对接段单独校验（只允许贴近所属机台，不碰其他机台/障碍）。
+- string pulling：初始 674 航点 → 最终 **62 航点**（参考样例的 170 航点是其自身布局的结果，本组不照抄）；总长度 `50642.940 → 45677.507 mm`（节省 `4965.433 mm / 9.80%`）；`planner_stats.json` 检查 **16/16 PASS**。
+- RAPID：62/62 `robtarget` 与最终航点一致，`MoveJ=13`、`MoveL=49`，最大坐标误差 `0.000000 mm`（导出保留 0.001 mm）。
+- 算法边界：`path_planner.py` 只有 Dijkstra，不 import/调用 A\*；A\* 留给 T6 `process_route_astar.py` 只做 13 条任务顺序优化。
+
+> 运行方式：`py -3.12 Python_Scripts/kinematics.py`；`py -3.12 Python_Scripts/path_planner.py`（可加 `--no-rapid` 跳过增强项；overall FAIL 时退出码 1）。
+
+## 2.4 A* 工艺路线 / 加工顺序优化输出（P3/R3 已实现：T6）
+
+| 文件 | 作用 |
+|---|---|
+| `Python_Scripts/process_route_astar.py` | 只做 13 条工序任务的先后顺序优化：状态 `(mask, last_task)`，A* 不搜索栅格、不用于场内寻路；含 `astar_optimize()`、`dp_optimal_cost()`（仅最优性校验） |
+| `Output_Data/process_route_astar.csv` | A* 优化后的 13 行工序顺序，列为 `rank, task_id, name, source, target, path_mm, deadhead_mm, cumulative_mm, prerequisites`（`prerequisites` 多个时用 `;` 分隔，无前置为空） |
+| `Output_Data/logs/process_route_audit.json` | 基线顺序与 A* 顺序的逐行明细、总长度对比、A* 搜索统计、DP 最优性校验、7×7 装载口空驶距离矩阵、输入/输出 sha256 与 17 项检查；同时作为后续 Flask「A* 工艺路线」页签数据源 |
+
+问题定义与口径（真实结果，重跑会更新 `generated_at` 与哈希）：
+
+- **决策变量**：13 条任务的一个排列，必须满足 `factory_data.json` 的 `prerequisites`（任一任务开始前其前置任务都已完成）。
+- **目标**：最小化总搬运路径长度 `total_mm = Σ path_mm + Σ deadhead_mm`。
+  - `path_mm` = 每条任务自身从 source 装载口到 target 装载口的路径长度，固定取 T5 `Output_Data/logs/paths_final.json` 的最终 Dijkstra + string pulling 路径长度（13 条合计 `45,677.507 mm`，与顺序无关）；
+  - `deadhead_mm` = 上一任务 target 装载口 → 下一任务 source 装载口的空驶距离，用 `path_planner.GridPlanner` 的 Dijkstra 在同一 50 mm 栅格上计算（含两端各 160 mm 对接段；同一装载口为 0）；7 个装载口 42 个有向对全部计算，先取两个方向贪心平滑路径的较短者再对称化（原始栅格 Dijkstra 长度本身严格对称），矩阵对称；
+  - 第一条任务 `deadhead_mm = 0`（机器人直接从第一条任务的 source 装载口起步），不设返程。
+- **基线**：固定交付任务顺序 `T01→T13`，满足工艺约束；总长 `82,452.927 mm`（path 合计 `45,677.507` + 空驶 `36,775.420`）。
+- **A* 启发式**：`h(mask, last) = Σ_{剩余任务 j} [ path_mm[j] + min_{k ∈ {last} ∪ (剩余 \ {j})} deadhead_mm[k][j] ]`，可采纳且一致；允许 reopening，`reopened_nodes = 0`。
+- **A* 实际结果**：顺序 `T03→T07→T12→T02→T06→T11→T01→T05→T10→T04→T08→T09→T13`；总长 `72,338.040 mm`（path 合计 `45,677.507` + 空驶 `26,660.533`）；相对基线节省 `10,114.887 mm`（`12.267%`），全部来自空驶减少；展开 `2,355` 个状态、生成 `3,410` 个状态、最大开放表 `1,290`。
+- **最优性校验**：独立的位掩码 DP 在同一工艺约束、同一代价矩阵下复算最优值 `72,338.040 mm`，与 A* 差值 `0.000e+00 mm`（DP 只做校验，不导出路线，也不用于导航）。
+- **算法边界**：`navigation_algorithm="Dijkstra"`（T5 输入 `paths_final.json` 的 `algorithm` 全部为 `Dijkstra`）；`route_optimization_algorithm="A_star"`；`astar_used_for_navigation=false`。
+- **检查结果**：`process_route_audit.json` 17/17 PASS（含 13 任务唯一、prerequisites 合法无环、Dijkstra 输入 13/13、空驶矩阵 42/42 对称、基线可行、A* 顺序满足全部前置、逐行累计一致、A* 总长 = DP 最优、严格优于基线、CSV 表头与回读一致等）。
+
+> 运行方式：`py -3.12 Python_Scripts/process_route_astar.py`（依赖 T5 的 `paths_final.json`；`--no-write` 只算不写；overall FAIL 时退出码 1）。若后续箱体改为全检 CMM（口径 B），重跑 T3/T4/T5 后本节结果会自动随新 prerequisites 重算。
 
 ## 3. 关键数据口径
 

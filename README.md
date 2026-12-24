@@ -4,7 +4,7 @@
 > 组名：**人人人人人组**　组长：**丁**（兼 P5/R5）  
 > 成员与岗位：郭 P1/R1 · 全 P2/R2 · 李 P3/R3 · 王 P4/R4 · 丁 P5/R5  
 > 仓库链接：<https://github.com/ice06cream/capstone_c3_digital_twin>  
-> 当前状态：**H57 立项材料已上传 GitHub（README + WBS 截图 + 角色分工表 + 四目录）；T3 工厂布局 37/37 审计 PASS，T4 `factory_data.json` 提取 32/32 审计 PASS（本地 `D:\CAD作业\Capstone_GroupX`，T3/T4 新增文件待上传 GitHub）**；W15–W16 按 WBS 推进 T5–T12 脚本、联调与最终交付。  
+> 当前状态：**H57 立项材料已上传 GitHub（README + WBS 截图 + 角色分工表 + 四目录）；T3 工厂布局 37/37 审计 PASS，T4 `factory_data.json` 提取 32/32 审计 PASS，T5 运动学 7/7 检查 PASS + Dijkstra 场内导航 16/16 检查 PASS，T6 A* 工艺路线 17/17 检查 PASS（基线 82,452.927 mm → A* 72,338.040 mm，节省 10,114.887 mm / 12.267%，A* 展开 2,355 个状态，DP 复算最优值一致）——T3–T6 均在本地 `D:\CAD作业\Capstone_GroupX` 通过，新增文件待上传 GitHub**；W15–W16 按 WBS 推进 T7–T12 脚本、联调与最终交付。  
 
 ## 1. 项目一句话
 
@@ -64,6 +64,12 @@ capstone_c3_digital_twin/   # GitHub 仓库根目录（建议名）
 | [`Documentation/evidence/layout_preview.png`](Documentation/evidence/layout_preview.png) | T3 工厂布局渲染预览（源文件 `layout_preview.svg`） |
 | [`Output_Data/factory_data.json`](Output_Data/factory_data.json) | T4 DXF/XDATA 提取结果（P3/P4/P5 统一输入） |
 | [`Output_Data/logs/extraction_audit.json`](Output_Data/logs/extraction_audit.json) | T4 提取与空间关联审计（32/32 通过） |
+| [`Output_Data/logs/kinematics_validation.json`](Output_Data/logs/kinematics_validation.json) | T5 2-DOF 运动学 FK/IK 验证（30/30 往返、6/6 不可达拒绝、7/7 装载口可达） |
+| [`Output_Data/robot_path.csv`](Output_Data/robot_path.csv) | T5 13 条 Dijkstra 场内路径航点（`algorithm` 全为 `Dijkstra`） |
+| [`Output_Data/logs/planner_stats.json`](Output_Data/logs/planner_stats.json) | T5 规划统计与 16 项路径检查（初始/最终路径见同目录 `paths_initial.json`、`paths_final.json`） |
+| [`Output_Data/robot_program.mod`](Output_Data/robot_program.mod) | T5 FANUC RAPID 导出（增强项，62 个 `robtarget`） |
+| [`Output_Data/process_route_astar.csv`](Output_Data/process_route_astar.csv) | T6 A* 优化后的 13 条工序顺序（rank / task_id / path_mm / deadhead_mm / cumulative_mm / prerequisites） |
+| [`Output_Data/logs/process_route_audit.json`](Output_Data/logs/process_route_audit.json) | T6 基线 vs A* 对比、搜索统计、DP 最优性校验与 17 项检查（GUI 页签数据源） |
 | `Documentation/capstone3_report.pdf` | 最终 Capstone Report PDF（W16 前生成，含双语标题 + Prompt Log） |
 
 ## 6. 运行方式（W15 起逐步补齐）
@@ -79,6 +85,15 @@ py -3.12 Python_Scripts/layout_generator.py
 # 2) 提取 factory_data.json
 py -3.12 Python_Scripts/dxf_extractor.py
 
+# 2.1) 2-DOF 运动学 FK/IK 验证（T5）
+py -3.12 Python_Scripts/kinematics.py
+
+# 2.2) Dijkstra 场内导航 + 路径审计 + RAPID 导出（T5；加 --no-rapid 可跳过 .mod）
+py -3.12 Python_Scripts/path_planner.py
+
+# 2.3) A* 工艺路线 / 加工顺序优化（T6；依赖 T5 的 paths_final.json）
+py -3.12 Python_Scripts/process_route_astar.py
+
 # 3) 默认自测：内嵌 MQTT broker + 全链路 mission（无需外部 broker）
 py -3.12 Python_Scripts/run_digital_twin.py --mode selftest
 
@@ -89,7 +104,7 @@ py -3.12 Python_Scripts/run_digital_twin.py --mode full --broker-host 127.0.0.1 
 py -3.12 Python_Scripts/dashboard.py
 ```
 
-> **当前进度**：T3 已实现——`Python_Scripts/layout_generator.py` 生成 `CAD_Models/factory_layout.dxf`、`Output_Data/logs/cad_update_audit.json`（37/37 PASS，DXF audit 0 errors）与 `Documentation/evidence/layout_preview.svg` / `.png`。T4 已实现——`Python_Scripts/dxf_extractor.py`（配合 `domain_model.py`、`factory_rules.py`）从 XDATA 提取 `Output_Data/factory_data.json`，输出 `Output_Data/logs/extraction_audit.json`（32/32 PASS：60/60 实体几何一致、21/21 传感器关联、13/13 任务引用一致）；字段结构见 `Documentation/data_spec.md` 第 2.2 节。其余入口（`kinematics.py`、`path_planner.py`、`run_digital_twin.py`、`dashboard.py` 等）随 T5–T11 逐步补齐。
+> **当前进度**：T3 已实现——`Python_Scripts/layout_generator.py` 生成 `CAD_Models/factory_layout.dxf`、`Output_Data/logs/cad_update_audit.json`（37/37 PASS，DXF audit 0 errors）与 `Documentation/evidence/layout_preview.svg` / `.png`。T4 已实现——`Python_Scripts/dxf_extractor.py`（配合 `domain_model.py`、`factory_rules.py`）从 XDATA 提取 `Output_Data/factory_data.json`，输出 `Output_Data/logs/extraction_audit.json`（32/32 PASS：60/60 实体几何一致、21/21 传感器关联、13/13 任务引用一致）；字段结构见 `Documentation/data_spec.md` 第 2.2 节。T5 已实现——`Python_Scripts/kinematics.py` 完成 2-DOF FK/IK 验证（30/30 可达往返、6/6 不可达拒绝、7/7 装载口可达，最大误差 2.034e-12 mm）；`Python_Scripts/path_planner.py` 用 **Dijkstra-only** 栅格规划 + string pulling 生成 13 条路径，`Output_Data/robot_path.csv` 实际 62 个航点（初始 674 → 最终 62），导航段最小间隙 78.320 mm（≥60 mm），最大绕行比 1.322（<3），总长 45677.507 mm，`planner_stats.json` 16/16 PASS；同时导出增强项 `Output_Data/robot_program.mod`（62 个 `robtarget` 全部校验一致）；字段结构见 `Documentation/data_spec.md` 第 2.3 节。T6 已实现——`Python_Scripts/process_route_astar.py` 用 A* 只对 13 条工序任务排先后（状态为“已完成任务集合 + 最后一个任务”，A* 不用于场内寻路）：基线固定顺序 T01→T13 总长 82,452.927 mm，A* 优化顺序 T03→T07→T12→T02→T06→T11→T01→T05→T10→T04→T08→T09→T13 总长 72,338.040 mm，节省 10,114.887 mm（12.267%）；A* 展开 2,355 个状态、生成 3,410 个状态；独立位掩码 DP 复算最优值 72,338.040 mm 一致；`Output_Data/process_route_astar.csv` 与 `Output_Data/logs/process_route_audit.json` 检查 17/17 PASS；字段结构见 `Documentation/data_spec.md` 第 2.4 节。其余入口（`run_digital_twin.py`、`dashboard.py` 等）随 T7–T11 逐步补齐。
 
 ## 7. 交付提醒
 

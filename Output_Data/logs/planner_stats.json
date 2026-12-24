@@ -1,0 +1,409 @@
+{
+  "schema_version": "v1.0",
+  "artifact": "planner_stats",
+  "generated_at": "2026-12-24T05:53:48Z",
+  "author_role": "P3/R3",
+  "group_name": "人人人人人组",
+  "project_object": "box",
+  "algorithm": "Dijkstra",
+  "a_star_used_for_navigation": false,
+  "source": {
+    "factory_data": "Output_Data/factory_data.json",
+    "factory_data_sha256": "5a52d9011173dfaef8773f2579a55043c968e5783c781d6573e2b04a3295bf05"
+  },
+  "planner": {
+    "algorithm": "Dijkstra",
+    "grid_resolution_mm": 50.0,
+    "grid_dimensions": {
+      "nx": 140,
+      "ny": 120
+    },
+    "grid_free_node_count": 12226,
+    "connectivity": 4,
+    "neighbor_cost": "Euclidean (adjacent free nodes)",
+    "string_pulling": true,
+    "safety_clearance_mm": 60.0,
+    "obstacle_margin_rule": "max(keep_out_mm, safety_clearance_mm)",
+    "docking_offset_mm": 160.0,
+    "navigation_area": "floor.safety_zone",
+    "max_detour_ratio_limit": 3.0,
+    "a_star_used_for_navigation": false,
+    "clearance_definition": "minimum distance from navigation segments (access_start..access_goal, excluding the two port docking tails) to machine/obstacle rectangles",
+    "connection_radius_cells": 4
+  },
+  "outputs": {
+    "robot_path_csv": {
+      "path": "Output_Data/robot_path.csv",
+      "size_bytes": 3118,
+      "sha256": "0dadaf65d02289ab98be60939f75d91653988ee293634bff03a513866c296d7a"
+    },
+    "paths_initial": {
+      "path": "Output_Data/logs/paths_initial.json",
+      "size_bytes": 100971,
+      "sha256": "821d07ef667b9e2807d2694c6cb82895257beea2330e39f4f5cb0b7a97e21ec1"
+    },
+    "paths_final": {
+      "path": "Output_Data/logs/paths_final.json",
+      "size_bytes": 36824,
+      "sha256": "65f4538d4da1061393128bdcb1c35485aeaef7ceb76d404dc8e5f5618a7d0351"
+    },
+    "robot_program_mod": {
+      "path": "Output_Data/robot_program.mod",
+      "size_bytes": 11543,
+      "sha256": "b531aec673edfe0cff15674dd5fc9b4bbe1ada31301db05b77a62d0271988235"
+    }
+  },
+  "summary": {
+    "task_count": 13,
+    "paths_found": 13,
+    "plan_errors": [],
+    "initial_waypoint_count_total": 674,
+    "final_waypoint_count_total": 62,
+    "final_waypoint_count_note": "actual count for this layout; not copied from the 170-waypoint reference sample",
+    "robot_path_csv_rows": 62,
+    "initial_total_path_length_mm": 50642.94,
+    "final_total_path_length_mm": 45677.507,
+    "string_pulling_saved_mm": 4965.433,
+    "string_pulling_saved_percent": 9.805,
+    "final_min_clearance_mm": 78.32,
+    "final_min_required_margin_mm": 18.32,
+    "final_max_detour_ratio": 1.322,
+    "all_final_paths_ok": true,
+    "all_initial_paths_ok": true,
+    "elapsed_ms": 173.12
+  },
+  "final_paths_by_task": [
+    {
+      "task_id": "T01",
+      "name": "raw_to_cnc_01",
+      "source": "RAW_BUFFER",
+      "target": "CNC_01",
+      "initial_waypoint_count": 64,
+      "final_waypoint_count": 5,
+      "initial_path_length_mm": 3858.426,
+      "final_path_length_mm": 3321.668,
+      "straight_line_mm": 3195.309,
+      "detour_ratio": 1.04,
+      "min_clearance_mm": 95.937,
+      "min_required_margin_mm": 35.937,
+      "path_ok": true
+    },
+    {
+      "task_id": "T02",
+      "name": "raw_to_cnc_02",
+      "source": "RAW_BUFFER",
+      "target": "CNC_02",
+      "initial_waypoint_count": 92,
+      "final_waypoint_count": 5,
+      "initial_path_length_mm": 5258.426,
+      "final_path_length_mm": 4677.38,
+      "straight_line_mm": 3905.125,
+      "detour_ratio": 1.198,
+      "min_clearance_mm": 95.937,
+      "min_required_margin_mm": 35.937,
+      "path_ok": true
+    },
+    {
+      "task_id": "T03",
+      "name": "raw_to_cnc_03",
+      "source": "RAW_BUFFER",
+      "target": "CNC_03",
+      "initial_waypoint_count": 57,
+      "final_waypoint_count": 5,
+      "initial_path_length_mm": 3425.758,
+      "final_path_length_mm": 3007.959,
+      "straight_line_mm": 2459.675,
+      "detour_ratio": 1.223,
+      "min_clearance_mm": 87.038,
+      "min_required_margin_mm": 27.038,
+      "path_ok": true
+    },
+    {
+      "task_id": "T04",
+      "name": "raw_to_cnc_04",
+      "source": "RAW_BUFFER",
+      "target": "CNC_04",
+      "initial_waypoint_count": 85,
+      "final_waypoint_count": 5,
+      "initial_path_length_mm": 4825.758,
+      "final_path_length_mm": 4402.339,
+      "straight_line_mm": 3330.165,
+      "detour_ratio": 1.322,
+      "min_clearance_mm": 78.32,
+      "min_required_margin_mm": 18.32,
+      "path_ok": true
+    },
+    {
+      "task_id": "T05",
+      "name": "cnc_01_to_cmm",
+      "source": "CNC_01",
+      "target": "CMM_01",
+      "initial_waypoint_count": 4,
+      "final_waypoint_count": 4,
+      "initial_path_length_mm": 2996.416,
+      "final_path_length_mm": 2996.416,
+      "straight_line_mm": 2863.564,
+      "detour_ratio": 1.046,
+      "min_clearance_mm": 160.0,
+      "min_required_margin_mm": 100.0,
+      "path_ok": true
+    },
+    {
+      "task_id": "T06",
+      "name": "cnc_02_to_cmm",
+      "source": "CNC_02",
+      "target": "CMM_01",
+      "initial_waypoint_count": 4,
+      "final_waypoint_count": 4,
+      "initial_path_length_mm": 1635.751,
+      "final_path_length_mm": 1635.751,
+      "straight_line_mm": 1523.155,
+      "detour_ratio": 1.074,
+      "min_clearance_mm": 160.0,
+      "min_required_margin_mm": 100.0,
+      "path_ok": true
+    },
+    {
+      "task_id": "T07",
+      "name": "cnc_03_to_cmm",
+      "source": "CNC_03",
+      "target": "CMM_01",
+      "initial_waypoint_count": 4,
+      "final_waypoint_count": 4,
+      "initial_path_length_mm": 2960.303,
+      "final_path_length_mm": 2960.303,
+      "straight_line_mm": 2807.134,
+      "detour_ratio": 1.055,
+      "min_clearance_mm": 160.0,
+      "min_required_margin_mm": 100.0,
+      "path_ok": true
+    },
+    {
+      "task_id": "T08",
+      "name": "cnc_04_to_cmm",
+      "source": "CNC_04",
+      "target": "CMM_01",
+      "initial_waypoint_count": 4,
+      "final_waypoint_count": 4,
+      "initial_path_length_mm": 1560.645,
+      "final_path_length_mm": 1560.645,
+      "straight_line_mm": 1414.214,
+      "detour_ratio": 1.104,
+      "min_clearance_mm": 160.0,
+      "min_required_margin_mm": 100.0,
+      "path_ok": true
+    },
+    {
+      "task_id": "T09",
+      "name": "cmm_to_finished",
+      "source": "CMM_01",
+      "target": "FINISHED_CONVEYOR",
+      "initial_waypoint_count": 56,
+      "final_waypoint_count": 5,
+      "initial_path_length_mm": 3375.758,
+      "final_path_length_mm": 3039.33,
+      "straight_line_mm": 2488.473,
+      "detour_ratio": 1.221,
+      "min_clearance_mm": 78.446,
+      "min_required_margin_mm": 18.446,
+      "path_ok": true
+    },
+    {
+      "task_id": "T10",
+      "name": "cnc_01_to_finished",
+      "source": "CNC_01",
+      "target": "FINISHED_CONVEYOR",
+      "initial_waypoint_count": 114,
+      "final_waypoint_count": 6,
+      "initial_path_length_mm": 6392.415,
+      "final_path_length_mm": 5483.255,
+      "straight_line_mm": 4740.517,
+      "detour_ratio": 1.157,
+      "min_clearance_mm": 99.844,
+      "min_required_margin_mm": 39.844,
+      "path_ok": true
+    },
+    {
+      "task_id": "T11",
+      "name": "cnc_02_to_finished",
+      "source": "CNC_02",
+      "target": "FINISHED_CONVEYOR",
+      "initial_waypoint_count": 4,
+      "final_waypoint_count": 4,
+      "initial_path_length_mm": 3809.828,
+      "final_path_length_mm": 3809.828,
+      "straight_line_mm": 3732.626,
+      "detour_ratio": 1.021,
+      "min_clearance_mm": 135.25,
+      "min_required_margin_mm": 75.25,
+      "path_ok": true
+    },
+    {
+      "task_id": "T12",
+      "name": "cnc_03_to_finished",
+      "source": "CNC_03",
+      "target": "FINISHED_CONVEYOR",
+      "initial_waypoint_count": 107,
+      "final_waypoint_count": 6,
+      "initial_path_length_mm": 5971.728,
+      "final_path_length_mm": 5227.661,
+      "straight_line_mm": 4297.965,
+      "detour_ratio": 1.216,
+      "min_clearance_mm": 87.038,
+      "min_required_margin_mm": 27.038,
+      "path_ok": true
+    },
+    {
+      "task_id": "T13",
+      "name": "cnc_04_to_finished",
+      "source": "CNC_04",
+      "target": "FINISHED_CONVEYOR",
+      "initial_waypoint_count": 79,
+      "final_waypoint_count": 5,
+      "initial_path_length_mm": 4571.728,
+      "final_path_length_mm": 3554.972,
+      "straight_line_mm": 3151.587,
+      "detour_ratio": 1.128,
+      "min_clearance_mm": 87.038,
+      "min_required_margin_mm": 27.038,
+      "path_ok": true
+    }
+  ],
+  "rapid_export": {
+    "path": "D:\\CAD作业\\Capstone_GroupX\\Output_Data\\robot_program.mod",
+    "module_name": "c3_robot_program",
+    "task_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13"
+    ],
+    "robtarget_count": 62,
+    "move_j_count": 13,
+    "move_l_count": 49,
+    "relative_path": "Output_Data/robot_program.mod",
+    "size_bytes": 11543,
+    "sha256": "b531aec673edfe0cff15674dd5fc9b4bbe1ada31301db05b77a62d0271988235",
+    "checks": [
+      {
+        "check_id": "rapid_module_structure",
+        "passed": true,
+        "detail": "MODULE/ENDMODULE + tool/wobj + PROC main/ENDPROC"
+      },
+      {
+        "check_id": "rapid_robtargets_match_final_paths",
+        "passed": true,
+        "detail": "parsed=62, expected=62, missing=0, extra=0, duplicates=0"
+      },
+      {
+        "check_id": "rapid_coordinate_error_le_1_mm",
+        "passed": true,
+        "detail": "max |parsed - final_json| = 0.000000 mm (threshold 1.0 mm; export formatted to 0.001 mm)"
+      },
+      {
+        "check_id": "rapid_motion_instruction_counts",
+        "passed": true,
+        "detail": "MoveJ=13/13, MoveL=49/49"
+      }
+    ],
+    "failures": [],
+    "overall": "PASS",
+    "max_coordinate_error_mm": 0.0
+  },
+  "checks": [
+    {
+      "check_id": "factory_data_has_13_tasks_and_7_ports",
+      "passed": true,
+      "detail": "tasks=13/13, ports=7/7, machines=7/7"
+    },
+    {
+      "check_id": "all_13_paths_found_by_dijkstra",
+      "passed": true,
+      "detail": "13/13 paths found"
+    },
+    {
+      "check_id": "algorithm_all_dijkstra_json_and_csv",
+      "passed": true,
+      "detail": "final_json algorithms=['Dijkstra']; initial_json algorithms=['Dijkstra']; csv algorithm values=['Dijkstra']"
+    },
+    {
+      "check_id": "final_paths_valid_13_of_13",
+      "passed": true,
+      "detail": "13/13 final paths passed endpoint/clearance/margin/detour/docking checks"
+    },
+    {
+      "check_id": "initial_paths_valid_13_of_13",
+      "passed": true,
+      "detail": "13/13 raw Dijkstra grid paths passed the same checks"
+    },
+    {
+      "check_id": "final_min_clearance_ge_60_mm_13_of_13",
+      "passed": true,
+      "detail": "all 13 pass; global minimum navigation clearance = 78.320 mm (rule >= 60 mm; excludes 160 mm port docking tails)"
+    },
+    {
+      "check_id": "final_required_margins_ok_13_of_13",
+      "passed": true,
+      "detail": "all 13 pass; global minimum margin above required = 18.320 mm (machines 60 mm, obstacles max(keep_out,60) mm)"
+    },
+    {
+      "check_id": "final_detour_ratio_lt_3_13_of_13",
+      "passed": true,
+      "detail": "all 13 pass; max detour ratio = 1.322 (rule < 3)"
+    },
+    {
+      "check_id": "final_endpoints_match_ports_13_of_13",
+      "passed": true,
+      "detail": "all 13 start/end coordinates equal task source/target port coordinates within 1e-6 mm"
+    },
+    {
+      "check_id": "final_docking_tails_clear_13_of_13",
+      "passed": true,
+      "detail": "all 13 have 160 mm outward-normal docking tails clear of other machines and all obstacles"
+    },
+    {
+      "check_id": "final_waypoints_inside_safety_zone_13_of_13",
+      "passed": true,
+      "detail": "all 13 paths keep every waypoint inside floor.safety_zone"
+    },
+    {
+      "check_id": "string_pulling_reduces_or_preserves_waypoints_and_length",
+      "passed": true,
+      "detail": "waypoints 674 -> 62; total length 50642.940 -> 45677.507 mm (saved 4965.433 mm)"
+    },
+    {
+      "check_id": "robot_path_csv_header_exact",
+      "passed": true,
+      "detail": "header=['task_id', 'waypoint_index', 'x_mm', 'y_mm', 'segment_length_mm', 'cumulative_length_mm', 'algorithm']"
+    },
+    {
+      "check_id": "robot_path_csv_readback_matches_final_json",
+      "passed": true,
+      "detail": "rows=62 (final_json waypoints=62); tasks=13/13; counts_match=True; coords_and_algorithm_match=True"
+    },
+    {
+      "check_id": "json_roundtrip_matches_planned_paths",
+      "passed": true,
+      "detail": "final_json tasks=13, initial_json tasks=13"
+    },
+    {
+      "check_id": "rapid_export_enhancement_valid",
+      "passed": true,
+      "detail": "robtargets=62/62; MoveJ=13; MoveL=49; max_coord_error=0.000000 mm; failures=[]"
+    }
+  ],
+  "check_count": 16,
+  "passed_count": 16,
+  "failed_count": 0,
+  "failures": [],
+  "overall": "PASS"
+}

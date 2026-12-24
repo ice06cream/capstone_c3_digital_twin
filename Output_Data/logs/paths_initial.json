@@ -1,0 +1,4263 @@
+{
+  "schema_version": "v1.0",
+  "artifact": "paths_initial",
+  "generated_at": "2026-12-24T05:53:48Z",
+  "author_role": "P3/R3",
+  "algorithm": "Dijkstra",
+  "string_pulling_applied": false,
+  "source": {
+    "factory_data": "Output_Data/factory_data.json",
+    "factory_data_sha256": "5a52d9011173dfaef8773f2579a55043c968e5783c781d6573e2b04a3295bf05"
+  },
+  "planner": {
+    "algorithm": "Dijkstra",
+    "grid_resolution_mm": 50.0,
+    "grid_dimensions": {
+      "nx": 140,
+      "ny": 120
+    },
+    "grid_free_node_count": 12226,
+    "connectivity": 4,
+    "neighbor_cost": "Euclidean (adjacent free nodes)",
+    "string_pulling": true,
+    "safety_clearance_mm": 60.0,
+    "obstacle_margin_rule": "max(keep_out_mm, safety_clearance_mm)",
+    "docking_offset_mm": 160.0,
+    "navigation_area": "floor.safety_zone",
+    "max_detour_ratio_limit": 3.0,
+    "a_star_used_for_navigation": false,
+    "clearance_definition": "minimum distance from navigation segments (access_start..access_goal, excluding the two port docking tails) to machine/obstacle rectangles",
+    "connection_radius_cells": 4
+  },
+  "summary": {
+    "task_count": 13,
+    "waypoint_count_total": 674,
+    "path_length_mm_total": 50642.94,
+    "all_path_ok": true
+  },
+  "paths": [
+    {
+      "task_id": "T01",
+      "name": "raw_to_cnc_01",
+      "source": "RAW_BUFFER",
+      "target": "CNC_01",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_01",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 64,
+      "path_length_mm": 3858.426,
+      "straight_line_mm": 3195.309,
+      "detour_ratio": 1.208,
+      "min_clearance_mm": 160.0,
+      "min_required_margin_mm": 100.0,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 1200.0,
+        "start_access_y_mm": 1360.0,
+        "end_access_x_mm": 2300.0,
+        "end_access_y_mm": 4040.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 903.087,
+      "docking_end_margin_mm": 580.0,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "RAW_BUFFER",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0
+      },
+      "min_margin_at": {
+        "blocker_id": "RAW_BUFFER",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0,
+        "required_margin_mm": 60.0,
+        "margin_mm": 100.0
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 1200.0,
+          "y_mm": 1200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 1200.0,
+          "y_mm": 1360.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 1425.0,
+          "y_mm": 1575.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 1425.0,
+          "y_mm": 1625.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 1425.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 5,
+          "x_mm": 1425.0,
+          "y_mm": 1725.0
+        },
+        {
+          "waypoint_index": 6,
+          "x_mm": 1425.0,
+          "y_mm": 1775.0
+        },
+        {
+          "waypoint_index": 7,
+          "x_mm": 1425.0,
+          "y_mm": 1825.0
+        },
+        {
+          "waypoint_index": 8,
+          "x_mm": 1425.0,
+          "y_mm": 1875.0
+        },
+        {
+          "waypoint_index": 9,
+          "x_mm": 1425.0,
+          "y_mm": 1925.0
+        },
+        {
+          "waypoint_index": 10,
+          "x_mm": 1425.0,
+          "y_mm": 1975.0
+        },
+        {
+          "waypoint_index": 11,
+          "x_mm": 1425.0,
+          "y_mm": 2025.0
+        },
+        {
+          "waypoint_index": 12,
+          "x_mm": 1425.0,
+          "y_mm": 2075.0
+        },
+        {
+          "waypoint_index": 13,
+          "x_mm": 1425.0,
+          "y_mm": 2125.0
+        },
+        {
+          "waypoint_index": 14,
+          "x_mm": 1425.0,
+          "y_mm": 2175.0
+        },
+        {
+          "waypoint_index": 15,
+          "x_mm": 1425.0,
+          "y_mm": 2225.0
+        },
+        {
+          "waypoint_index": 16,
+          "x_mm": 1425.0,
+          "y_mm": 2275.0
+        },
+        {
+          "waypoint_index": 17,
+          "x_mm": 1425.0,
+          "y_mm": 2325.0
+        },
+        {
+          "waypoint_index": 18,
+          "x_mm": 1425.0,
+          "y_mm": 2375.0
+        },
+        {
+          "waypoint_index": 19,
+          "x_mm": 1425.0,
+          "y_mm": 2425.0
+        },
+        {
+          "waypoint_index": 20,
+          "x_mm": 1425.0,
+          "y_mm": 2475.0
+        },
+        {
+          "waypoint_index": 21,
+          "x_mm": 1425.0,
+          "y_mm": 2525.0
+        },
+        {
+          "waypoint_index": 22,
+          "x_mm": 1425.0,
+          "y_mm": 2575.0
+        },
+        {
+          "waypoint_index": 23,
+          "x_mm": 1425.0,
+          "y_mm": 2625.0
+        },
+        {
+          "waypoint_index": 24,
+          "x_mm": 1425.0,
+          "y_mm": 2675.0
+        },
+        {
+          "waypoint_index": 25,
+          "x_mm": 1425.0,
+          "y_mm": 2725.0
+        },
+        {
+          "waypoint_index": 26,
+          "x_mm": 1425.0,
+          "y_mm": 2775.0
+        },
+        {
+          "waypoint_index": 27,
+          "x_mm": 1425.0,
+          "y_mm": 2825.0
+        },
+        {
+          "waypoint_index": 28,
+          "x_mm": 1425.0,
+          "y_mm": 2875.0
+        },
+        {
+          "waypoint_index": 29,
+          "x_mm": 1425.0,
+          "y_mm": 2925.0
+        },
+        {
+          "waypoint_index": 30,
+          "x_mm": 1425.0,
+          "y_mm": 2975.0
+        },
+        {
+          "waypoint_index": 31,
+          "x_mm": 1425.0,
+          "y_mm": 3025.0
+        },
+        {
+          "waypoint_index": 32,
+          "x_mm": 1425.0,
+          "y_mm": 3075.0
+        },
+        {
+          "waypoint_index": 33,
+          "x_mm": 1425.0,
+          "y_mm": 3125.0
+        },
+        {
+          "waypoint_index": 34,
+          "x_mm": 1425.0,
+          "y_mm": 3175.0
+        },
+        {
+          "waypoint_index": 35,
+          "x_mm": 1425.0,
+          "y_mm": 3225.0
+        },
+        {
+          "waypoint_index": 36,
+          "x_mm": 1425.0,
+          "y_mm": 3275.0
+        },
+        {
+          "waypoint_index": 37,
+          "x_mm": 1425.0,
+          "y_mm": 3325.0
+        },
+        {
+          "waypoint_index": 38,
+          "x_mm": 1425.0,
+          "y_mm": 3375.0
+        },
+        {
+          "waypoint_index": 39,
+          "x_mm": 1425.0,
+          "y_mm": 3425.0
+        },
+        {
+          "waypoint_index": 40,
+          "x_mm": 1425.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 41,
+          "x_mm": 1425.0,
+          "y_mm": 3525.0
+        },
+        {
+          "waypoint_index": 42,
+          "x_mm": 1425.0,
+          "y_mm": 3575.0
+        },
+        {
+          "waypoint_index": 43,
+          "x_mm": 1425.0,
+          "y_mm": 3625.0
+        },
+        {
+          "waypoint_index": 44,
+          "x_mm": 1425.0,
+          "y_mm": 3675.0
+        },
+        {
+          "waypoint_index": 45,
+          "x_mm": 1425.0,
+          "y_mm": 3725.0
+        },
+        {
+          "waypoint_index": 46,
+          "x_mm": 1425.0,
+          "y_mm": 3775.0
+        },
+        {
+          "waypoint_index": 47,
+          "x_mm": 1425.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 48,
+          "x_mm": 1475.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 49,
+          "x_mm": 1525.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 50,
+          "x_mm": 1575.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 51,
+          "x_mm": 1625.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 52,
+          "x_mm": 1675.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 53,
+          "x_mm": 1725.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 54,
+          "x_mm": 1775.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 55,
+          "x_mm": 1825.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 56,
+          "x_mm": 1875.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 57,
+          "x_mm": 1925.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 58,
+          "x_mm": 1975.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 59,
+          "x_mm": 2025.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 60,
+          "x_mm": 2075.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 61,
+          "x_mm": 2125.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 62,
+          "x_mm": 2300.0,
+          "y_mm": 4040.0
+        },
+        {
+          "waypoint_index": 63,
+          "x_mm": 2300.0,
+          "y_mm": 4200.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 4860,
+        "grid_nodes_in_path": 60,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 3538.425651904491
+      },
+      "string_pulling_applied": false
+    },
+    {
+      "task_id": "T02",
+      "name": "raw_to_cnc_02",
+      "source": "RAW_BUFFER",
+      "target": "CNC_02",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_02",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 92,
+      "path_length_mm": 5258.426,
+      "straight_line_mm": 3905.125,
+      "detour_ratio": 1.347,
+      "min_clearance_mm": 160.0,
+      "min_required_margin_mm": 100.0,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 1200.0,
+        "start_access_y_mm": 1360.0,
+        "end_access_x_mm": 3700.0,
+        "end_access_y_mm": 4040.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 903.087,
+      "docking_end_margin_mm": 580.0,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "RAW_BUFFER",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0
+      },
+      "min_margin_at": {
+        "blocker_id": "RAW_BUFFER",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0,
+        "required_margin_mm": 60.0,
+        "margin_mm": 100.0
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 1200.0,
+          "y_mm": 1200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 1200.0,
+          "y_mm": 1360.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 1425.0,
+          "y_mm": 1575.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 1425.0,
+          "y_mm": 1625.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 1425.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 5,
+          "x_mm": 1425.0,
+          "y_mm": 1725.0
+        },
+        {
+          "waypoint_index": 6,
+          "x_mm": 1425.0,
+          "y_mm": 1775.0
+        },
+        {
+          "waypoint_index": 7,
+          "x_mm": 1425.0,
+          "y_mm": 1825.0
+        },
+        {
+          "waypoint_index": 8,
+          "x_mm": 1425.0,
+          "y_mm": 1875.0
+        },
+        {
+          "waypoint_index": 9,
+          "x_mm": 1425.0,
+          "y_mm": 1925.0
+        },
+        {
+          "waypoint_index": 10,
+          "x_mm": 1425.0,
+          "y_mm": 1975.0
+        },
+        {
+          "waypoint_index": 11,
+          "x_mm": 1425.0,
+          "y_mm": 2025.0
+        },
+        {
+          "waypoint_index": 12,
+          "x_mm": 1425.0,
+          "y_mm": 2075.0
+        },
+        {
+          "waypoint_index": 13,
+          "x_mm": 1425.0,
+          "y_mm": 2125.0
+        },
+        {
+          "waypoint_index": 14,
+          "x_mm": 1425.0,
+          "y_mm": 2175.0
+        },
+        {
+          "waypoint_index": 15,
+          "x_mm": 1425.0,
+          "y_mm": 2225.0
+        },
+        {
+          "waypoint_index": 16,
+          "x_mm": 1425.0,
+          "y_mm": 2275.0
+        },
+        {
+          "waypoint_index": 17,
+          "x_mm": 1425.0,
+          "y_mm": 2325.0
+        },
+        {
+          "waypoint_index": 18,
+          "x_mm": 1425.0,
+          "y_mm": 2375.0
+        },
+        {
+          "waypoint_index": 19,
+          "x_mm": 1425.0,
+          "y_mm": 2425.0
+        },
+        {
+          "waypoint_index": 20,
+          "x_mm": 1425.0,
+          "y_mm": 2475.0
+        },
+        {
+          "waypoint_index": 21,
+          "x_mm": 1425.0,
+          "y_mm": 2525.0
+        },
+        {
+          "waypoint_index": 22,
+          "x_mm": 1425.0,
+          "y_mm": 2575.0
+        },
+        {
+          "waypoint_index": 23,
+          "x_mm": 1425.0,
+          "y_mm": 2625.0
+        },
+        {
+          "waypoint_index": 24,
+          "x_mm": 1425.0,
+          "y_mm": 2675.0
+        },
+        {
+          "waypoint_index": 25,
+          "x_mm": 1425.0,
+          "y_mm": 2725.0
+        },
+        {
+          "waypoint_index": 26,
+          "x_mm": 1425.0,
+          "y_mm": 2775.0
+        },
+        {
+          "waypoint_index": 27,
+          "x_mm": 1425.0,
+          "y_mm": 2825.0
+        },
+        {
+          "waypoint_index": 28,
+          "x_mm": 1425.0,
+          "y_mm": 2875.0
+        },
+        {
+          "waypoint_index": 29,
+          "x_mm": 1425.0,
+          "y_mm": 2925.0
+        },
+        {
+          "waypoint_index": 30,
+          "x_mm": 1425.0,
+          "y_mm": 2975.0
+        },
+        {
+          "waypoint_index": 31,
+          "x_mm": 1425.0,
+          "y_mm": 3025.0
+        },
+        {
+          "waypoint_index": 32,
+          "x_mm": 1425.0,
+          "y_mm": 3075.0
+        },
+        {
+          "waypoint_index": 33,
+          "x_mm": 1425.0,
+          "y_mm": 3125.0
+        },
+        {
+          "waypoint_index": 34,
+          "x_mm": 1425.0,
+          "y_mm": 3175.0
+        },
+        {
+          "waypoint_index": 35,
+          "x_mm": 1425.0,
+          "y_mm": 3225.0
+        },
+        {
+          "waypoint_index": 36,
+          "x_mm": 1425.0,
+          "y_mm": 3275.0
+        },
+        {
+          "waypoint_index": 37,
+          "x_mm": 1425.0,
+          "y_mm": 3325.0
+        },
+        {
+          "waypoint_index": 38,
+          "x_mm": 1425.0,
+          "y_mm": 3375.0
+        },
+        {
+          "waypoint_index": 39,
+          "x_mm": 1425.0,
+          "y_mm": 3425.0
+        },
+        {
+          "waypoint_index": 40,
+          "x_mm": 1425.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 41,
+          "x_mm": 1425.0,
+          "y_mm": 3525.0
+        },
+        {
+          "waypoint_index": 42,
+          "x_mm": 1425.0,
+          "y_mm": 3575.0
+        },
+        {
+          "waypoint_index": 43,
+          "x_mm": 1425.0,
+          "y_mm": 3625.0
+        },
+        {
+          "waypoint_index": 44,
+          "x_mm": 1425.0,
+          "y_mm": 3675.0
+        },
+        {
+          "waypoint_index": 45,
+          "x_mm": 1425.0,
+          "y_mm": 3725.0
+        },
+        {
+          "waypoint_index": 46,
+          "x_mm": 1425.0,
+          "y_mm": 3775.0
+        },
+        {
+          "waypoint_index": 47,
+          "x_mm": 1425.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 48,
+          "x_mm": 1475.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 49,
+          "x_mm": 1525.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 50,
+          "x_mm": 1575.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 51,
+          "x_mm": 1625.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 52,
+          "x_mm": 1675.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 53,
+          "x_mm": 1725.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 54,
+          "x_mm": 1775.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 55,
+          "x_mm": 1825.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 56,
+          "x_mm": 1875.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 57,
+          "x_mm": 1925.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 58,
+          "x_mm": 1975.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 59,
+          "x_mm": 2025.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 60,
+          "x_mm": 2075.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 61,
+          "x_mm": 2125.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 62,
+          "x_mm": 2175.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 63,
+          "x_mm": 2225.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 64,
+          "x_mm": 2275.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 65,
+          "x_mm": 2325.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 66,
+          "x_mm": 2375.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 67,
+          "x_mm": 2425.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 68,
+          "x_mm": 2475.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 69,
+          "x_mm": 2525.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 70,
+          "x_mm": 2575.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 71,
+          "x_mm": 2625.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 72,
+          "x_mm": 2675.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 73,
+          "x_mm": 2725.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 74,
+          "x_mm": 2775.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 75,
+          "x_mm": 2825.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 76,
+          "x_mm": 2875.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 77,
+          "x_mm": 2925.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 78,
+          "x_mm": 2975.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 79,
+          "x_mm": 3025.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 80,
+          "x_mm": 3075.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 81,
+          "x_mm": 3125.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 82,
+          "x_mm": 3175.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 83,
+          "x_mm": 3225.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 84,
+          "x_mm": 3275.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 85,
+          "x_mm": 3325.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 86,
+          "x_mm": 3375.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 87,
+          "x_mm": 3425.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 88,
+          "x_mm": 3475.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 89,
+          "x_mm": 3525.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 90,
+          "x_mm": 3700.0,
+          "y_mm": 4040.0
+        },
+        {
+          "waypoint_index": 91,
+          "x_mm": 3700.0,
+          "y_mm": 4200.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 7756,
+        "grid_nodes_in_path": 88,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 4938.42565190449
+      },
+      "string_pulling_applied": false
+    },
+    {
+      "task_id": "T03",
+      "name": "raw_to_cnc_03",
+      "source": "RAW_BUFFER",
+      "target": "CNC_03",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_03",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 57,
+      "path_length_mm": 3425.758,
+      "straight_line_mm": 2459.675,
+      "detour_ratio": 1.393,
+      "min_clearance_mm": 75.0,
+      "min_required_margin_mm": 15.0,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 1200.0,
+        "start_access_y_mm": 1360.0,
+        "end_access_x_mm": 2300.0,
+        "end_access_y_mm": 3560.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 903.087,
+      "docking_end_margin_mm": 580.0,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 48,
+        "distance_mm": 75.0
+      },
+      "min_margin_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 48,
+        "distance_mm": 75.0,
+        "required_margin_mm": 60.0,
+        "margin_mm": 15.0
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 1200.0,
+          "y_mm": 1200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 1200.0,
+          "y_mm": 1360.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 1425.0,
+          "y_mm": 1575.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 1425.0,
+          "y_mm": 1625.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 1425.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 5,
+          "x_mm": 1425.0,
+          "y_mm": 1725.0
+        },
+        {
+          "waypoint_index": 6,
+          "x_mm": 1425.0,
+          "y_mm": 1775.0
+        },
+        {
+          "waypoint_index": 7,
+          "x_mm": 1425.0,
+          "y_mm": 1825.0
+        },
+        {
+          "waypoint_index": 8,
+          "x_mm": 1425.0,
+          "y_mm": 1875.0
+        },
+        {
+          "waypoint_index": 9,
+          "x_mm": 1425.0,
+          "y_mm": 1925.0
+        },
+        {
+          "waypoint_index": 10,
+          "x_mm": 1425.0,
+          "y_mm": 1975.0
+        },
+        {
+          "waypoint_index": 11,
+          "x_mm": 1425.0,
+          "y_mm": 2025.0
+        },
+        {
+          "waypoint_index": 12,
+          "x_mm": 1425.0,
+          "y_mm": 2075.0
+        },
+        {
+          "waypoint_index": 13,
+          "x_mm": 1425.0,
+          "y_mm": 2125.0
+        },
+        {
+          "waypoint_index": 14,
+          "x_mm": 1425.0,
+          "y_mm": 2175.0
+        },
+        {
+          "waypoint_index": 15,
+          "x_mm": 1425.0,
+          "y_mm": 2225.0
+        },
+        {
+          "waypoint_index": 16,
+          "x_mm": 1425.0,
+          "y_mm": 2275.0
+        },
+        {
+          "waypoint_index": 17,
+          "x_mm": 1425.0,
+          "y_mm": 2325.0
+        },
+        {
+          "waypoint_index": 18,
+          "x_mm": 1425.0,
+          "y_mm": 2375.0
+        },
+        {
+          "waypoint_index": 19,
+          "x_mm": 1425.0,
+          "y_mm": 2425.0
+        },
+        {
+          "waypoint_index": 20,
+          "x_mm": 1425.0,
+          "y_mm": 2475.0
+        },
+        {
+          "waypoint_index": 21,
+          "x_mm": 1425.0,
+          "y_mm": 2525.0
+        },
+        {
+          "waypoint_index": 22,
+          "x_mm": 1425.0,
+          "y_mm": 2575.0
+        },
+        {
+          "waypoint_index": 23,
+          "x_mm": 1425.0,
+          "y_mm": 2625.0
+        },
+        {
+          "waypoint_index": 24,
+          "x_mm": 1425.0,
+          "y_mm": 2675.0
+        },
+        {
+          "waypoint_index": 25,
+          "x_mm": 1425.0,
+          "y_mm": 2725.0
+        },
+        {
+          "waypoint_index": 26,
+          "x_mm": 1425.0,
+          "y_mm": 2775.0
+        },
+        {
+          "waypoint_index": 27,
+          "x_mm": 1425.0,
+          "y_mm": 2825.0
+        },
+        {
+          "waypoint_index": 28,
+          "x_mm": 1425.0,
+          "y_mm": 2875.0
+        },
+        {
+          "waypoint_index": 29,
+          "x_mm": 1425.0,
+          "y_mm": 2925.0
+        },
+        {
+          "waypoint_index": 30,
+          "x_mm": 1425.0,
+          "y_mm": 2975.0
+        },
+        {
+          "waypoint_index": 31,
+          "x_mm": 1425.0,
+          "y_mm": 3025.0
+        },
+        {
+          "waypoint_index": 32,
+          "x_mm": 1425.0,
+          "y_mm": 3075.0
+        },
+        {
+          "waypoint_index": 33,
+          "x_mm": 1425.0,
+          "y_mm": 3125.0
+        },
+        {
+          "waypoint_index": 34,
+          "x_mm": 1425.0,
+          "y_mm": 3175.0
+        },
+        {
+          "waypoint_index": 35,
+          "x_mm": 1425.0,
+          "y_mm": 3225.0
+        },
+        {
+          "waypoint_index": 36,
+          "x_mm": 1425.0,
+          "y_mm": 3275.0
+        },
+        {
+          "waypoint_index": 37,
+          "x_mm": 1425.0,
+          "y_mm": 3325.0
+        },
+        {
+          "waypoint_index": 38,
+          "x_mm": 1425.0,
+          "y_mm": 3375.0
+        },
+        {
+          "waypoint_index": 39,
+          "x_mm": 1425.0,
+          "y_mm": 3425.0
+        },
+        {
+          "waypoint_index": 40,
+          "x_mm": 1425.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 41,
+          "x_mm": 1475.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 42,
+          "x_mm": 1525.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 43,
+          "x_mm": 1575.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 44,
+          "x_mm": 1625.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 45,
+          "x_mm": 1675.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 46,
+          "x_mm": 1725.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 47,
+          "x_mm": 1775.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 48,
+          "x_mm": 1825.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 49,
+          "x_mm": 1875.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 50,
+          "x_mm": 1925.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 51,
+          "x_mm": 1975.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 52,
+          "x_mm": 2025.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 53,
+          "x_mm": 2075.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 54,
+          "x_mm": 2125.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 55,
+          "x_mm": 2300.0,
+          "y_mm": 3560.0
+        },
+        {
+          "waypoint_index": 56,
+          "x_mm": 2300.0,
+          "y_mm": 3400.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 4020,
+        "grid_nodes_in_path": 53,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 3105.758090975346
+      },
+      "string_pulling_applied": false
+    },
+    {
+      "task_id": "T04",
+      "name": "raw_to_cnc_04",
+      "source": "RAW_BUFFER",
+      "target": "CNC_04",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_04",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 85,
+      "path_length_mm": 4825.758,
+      "straight_line_mm": 3330.165,
+      "detour_ratio": 1.449,
+      "min_clearance_mm": 75.0,
+      "min_required_margin_mm": 15.0,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 1200.0,
+        "start_access_y_mm": 1360.0,
+        "end_access_x_mm": 3700.0,
+        "end_access_y_mm": 3560.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 903.087,
+      "docking_end_margin_mm": 580.0,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 48,
+        "distance_mm": 75.0
+      },
+      "min_margin_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 48,
+        "distance_mm": 75.0,
+        "required_margin_mm": 60.0,
+        "margin_mm": 15.0
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 1200.0,
+          "y_mm": 1200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 1200.0,
+          "y_mm": 1360.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 1425.0,
+          "y_mm": 1575.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 1425.0,
+          "y_mm": 1625.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 1425.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 5,
+          "x_mm": 1425.0,
+          "y_mm": 1725.0
+        },
+        {
+          "waypoint_index": 6,
+          "x_mm": 1425.0,
+          "y_mm": 1775.0
+        },
+        {
+          "waypoint_index": 7,
+          "x_mm": 1425.0,
+          "y_mm": 1825.0
+        },
+        {
+          "waypoint_index": 8,
+          "x_mm": 1425.0,
+          "y_mm": 1875.0
+        },
+        {
+          "waypoint_index": 9,
+          "x_mm": 1425.0,
+          "y_mm": 1925.0
+        },
+        {
+          "waypoint_index": 10,
+          "x_mm": 1425.0,
+          "y_mm": 1975.0
+        },
+        {
+          "waypoint_index": 11,
+          "x_mm": 1425.0,
+          "y_mm": 2025.0
+        },
+        {
+          "waypoint_index": 12,
+          "x_mm": 1425.0,
+          "y_mm": 2075.0
+        },
+        {
+          "waypoint_index": 13,
+          "x_mm": 1425.0,
+          "y_mm": 2125.0
+        },
+        {
+          "waypoint_index": 14,
+          "x_mm": 1425.0,
+          "y_mm": 2175.0
+        },
+        {
+          "waypoint_index": 15,
+          "x_mm": 1425.0,
+          "y_mm": 2225.0
+        },
+        {
+          "waypoint_index": 16,
+          "x_mm": 1425.0,
+          "y_mm": 2275.0
+        },
+        {
+          "waypoint_index": 17,
+          "x_mm": 1425.0,
+          "y_mm": 2325.0
+        },
+        {
+          "waypoint_index": 18,
+          "x_mm": 1425.0,
+          "y_mm": 2375.0
+        },
+        {
+          "waypoint_index": 19,
+          "x_mm": 1425.0,
+          "y_mm": 2425.0
+        },
+        {
+          "waypoint_index": 20,
+          "x_mm": 1425.0,
+          "y_mm": 2475.0
+        },
+        {
+          "waypoint_index": 21,
+          "x_mm": 1425.0,
+          "y_mm": 2525.0
+        },
+        {
+          "waypoint_index": 22,
+          "x_mm": 1425.0,
+          "y_mm": 2575.0
+        },
+        {
+          "waypoint_index": 23,
+          "x_mm": 1425.0,
+          "y_mm": 2625.0
+        },
+        {
+          "waypoint_index": 24,
+          "x_mm": 1425.0,
+          "y_mm": 2675.0
+        },
+        {
+          "waypoint_index": 25,
+          "x_mm": 1425.0,
+          "y_mm": 2725.0
+        },
+        {
+          "waypoint_index": 26,
+          "x_mm": 1425.0,
+          "y_mm": 2775.0
+        },
+        {
+          "waypoint_index": 27,
+          "x_mm": 1425.0,
+          "y_mm": 2825.0
+        },
+        {
+          "waypoint_index": 28,
+          "x_mm": 1425.0,
+          "y_mm": 2875.0
+        },
+        {
+          "waypoint_index": 29,
+          "x_mm": 1425.0,
+          "y_mm": 2925.0
+        },
+        {
+          "waypoint_index": 30,
+          "x_mm": 1425.0,
+          "y_mm": 2975.0
+        },
+        {
+          "waypoint_index": 31,
+          "x_mm": 1425.0,
+          "y_mm": 3025.0
+        },
+        {
+          "waypoint_index": 32,
+          "x_mm": 1425.0,
+          "y_mm": 3075.0
+        },
+        {
+          "waypoint_index": 33,
+          "x_mm": 1425.0,
+          "y_mm": 3125.0
+        },
+        {
+          "waypoint_index": 34,
+          "x_mm": 1425.0,
+          "y_mm": 3175.0
+        },
+        {
+          "waypoint_index": 35,
+          "x_mm": 1425.0,
+          "y_mm": 3225.0
+        },
+        {
+          "waypoint_index": 36,
+          "x_mm": 1425.0,
+          "y_mm": 3275.0
+        },
+        {
+          "waypoint_index": 37,
+          "x_mm": 1425.0,
+          "y_mm": 3325.0
+        },
+        {
+          "waypoint_index": 38,
+          "x_mm": 1425.0,
+          "y_mm": 3375.0
+        },
+        {
+          "waypoint_index": 39,
+          "x_mm": 1425.0,
+          "y_mm": 3425.0
+        },
+        {
+          "waypoint_index": 40,
+          "x_mm": 1425.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 41,
+          "x_mm": 1475.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 42,
+          "x_mm": 1525.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 43,
+          "x_mm": 1575.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 44,
+          "x_mm": 1625.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 45,
+          "x_mm": 1675.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 46,
+          "x_mm": 1725.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 47,
+          "x_mm": 1775.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 48,
+          "x_mm": 1825.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 49,
+          "x_mm": 1875.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 50,
+          "x_mm": 1925.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 51,
+          "x_mm": 1975.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 52,
+          "x_mm": 2025.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 53,
+          "x_mm": 2075.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 54,
+          "x_mm": 2125.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 55,
+          "x_mm": 2175.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 56,
+          "x_mm": 2225.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 57,
+          "x_mm": 2275.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 58,
+          "x_mm": 2325.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 59,
+          "x_mm": 2375.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 60,
+          "x_mm": 2425.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 61,
+          "x_mm": 2475.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 62,
+          "x_mm": 2525.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 63,
+          "x_mm": 2575.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 64,
+          "x_mm": 2625.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 65,
+          "x_mm": 2675.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 66,
+          "x_mm": 2725.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 67,
+          "x_mm": 2775.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 68,
+          "x_mm": 2825.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 69,
+          "x_mm": 2875.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 70,
+          "x_mm": 2925.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 71,
+          "x_mm": 2975.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 72,
+          "x_mm": 3025.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 73,
+          "x_mm": 3075.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 74,
+          "x_mm": 3125.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 75,
+          "x_mm": 3175.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 76,
+          "x_mm": 3225.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 77,
+          "x_mm": 3275.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 78,
+          "x_mm": 3325.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 79,
+          "x_mm": 3375.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 80,
+          "x_mm": 3425.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 81,
+          "x_mm": 3475.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 82,
+          "x_mm": 3525.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 83,
+          "x_mm": 3700.0,
+          "y_mm": 3560.0
+        },
+        {
+          "waypoint_index": 84,
+          "x_mm": 3700.0,
+          "y_mm": 3400.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 6828,
+        "grid_nodes_in_path": 81,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 4505.758090975345
+      },
+      "string_pulling_applied": false
+    },
+    {
+      "task_id": "T05",
+      "name": "cnc_01_to_cmm",
+      "source": "CNC_01",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_01",
+      "target_port": "PORT_CMM_01",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 4,
+      "path_length_mm": 2996.416,
+      "straight_line_mm": 2863.564,
+      "detour_ratio": 1.046,
+      "min_clearance_mm": 160.0,
+      "min_required_margin_mm": 100.0,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 2300.0,
+        "start_access_y_mm": 4040.0,
+        "end_access_x_mm": 4940.0,
+        "end_access_y_mm": 3600.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 803.481,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0
+      },
+      "min_margin_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0,
+        "required_margin_mm": 60.0,
+        "margin_mm": 100.0
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 2300.0,
+          "y_mm": 4200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 2300.0,
+          "y_mm": 4040.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 4940.0,
+          "y_mm": 3600.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 5100.0,
+          "y_mm": 3600.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": true,
+        "expanded_nodes": 0,
+        "grid_nodes_in_path": 0,
+        "start_connector_cells": 0,
+        "goal_connector_cells": 0
+      },
+      "string_pulling_applied": false
+    },
+    {
+      "task_id": "T06",
+      "name": "cnc_02_to_cmm",
+      "source": "CNC_02",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_02",
+      "target_port": "PORT_CMM_01",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 4,
+      "path_length_mm": 1635.751,
+      "straight_line_mm": 1523.155,
+      "detour_ratio": 1.074,
+      "min_clearance_mm": 160.0,
+      "min_required_margin_mm": 100.0,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 3700.0,
+        "start_access_y_mm": 4040.0,
+        "end_access_x_mm": 4940.0,
+        "end_access_y_mm": 3600.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 803.481,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0
+      },
+      "min_margin_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0,
+        "required_margin_mm": 60.0,
+        "margin_mm": 100.0
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 3700.0,
+          "y_mm": 4200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 3700.0,
+          "y_mm": 4040.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 4940.0,
+          "y_mm": 3600.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 5100.0,
+          "y_mm": 3600.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": true,
+        "expanded_nodes": 0,
+        "grid_nodes_in_path": 0,
+        "start_connector_cells": 0,
+        "goal_connector_cells": 0
+      },
+      "string_pulling_applied": false
+    },
+    {
+      "task_id": "T07",
+      "name": "cnc_03_to_cmm",
+      "source": "CNC_03",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_03",
+      "target_port": "PORT_CMM_01",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 4,
+      "path_length_mm": 2960.303,
+      "straight_line_mm": 2807.134,
+      "detour_ratio": 1.055,
+      "min_clearance_mm": 160.0,
+      "min_required_margin_mm": 100.0,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 2300.0,
+        "start_access_y_mm": 3560.0,
+        "end_access_x_mm": 4940.0,
+        "end_access_y_mm": 3600.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 803.481,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0
+      },
+      "min_margin_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0,
+        "required_margin_mm": 60.0,
+        "margin_mm": 100.0
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 2300.0,
+          "y_mm": 3400.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 2300.0,
+          "y_mm": 3560.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 4940.0,
+          "y_mm": 3600.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 5100.0,
+          "y_mm": 3600.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": true,
+        "expanded_nodes": 0,
+        "grid_nodes_in_path": 0,
+        "start_connector_cells": 0,
+        "goal_connector_cells": 0
+      },
+      "string_pulling_applied": false
+    },
+    {
+      "task_id": "T08",
+      "name": "cnc_04_to_cmm",
+      "source": "CNC_04",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_04",
+      "target_port": "PORT_CMM_01",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 4,
+      "path_length_mm": 1560.645,
+      "straight_line_mm": 1414.214,
+      "detour_ratio": 1.104,
+      "min_clearance_mm": 160.0,
+      "min_required_margin_mm": 100.0,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 3700.0,
+        "start_access_y_mm": 3560.0,
+        "end_access_x_mm": 4940.0,
+        "end_access_y_mm": 3600.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 803.481,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0
+      },
+      "min_margin_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0,
+        "required_margin_mm": 60.0,
+        "margin_mm": 100.0
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 3700.0,
+          "y_mm": 3400.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 3700.0,
+          "y_mm": 3560.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 4940.0,
+          "y_mm": 3600.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 5100.0,
+          "y_mm": 3600.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": true,
+        "expanded_nodes": 0,
+        "grid_nodes_in_path": 0,
+        "start_connector_cells": 0,
+        "goal_connector_cells": 0
+      },
+      "string_pulling_applied": false
+    },
+    {
+      "task_id": "T09",
+      "name": "cmm_to_finished",
+      "source": "CMM_01",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CMM_01",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 56,
+      "path_length_mm": 3375.758,
+      "straight_line_mm": 2488.473,
+      "detour_ratio": 1.357,
+      "min_clearance_mm": 75.0,
+      "min_required_margin_mm": 15.0,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 4940.0,
+        "start_access_y_mm": 3600.0,
+        "end_access_x_mm": 6050.0,
+        "end_access_y_mm": 1460.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 803.481,
+      "docking_end_margin_mm": 827.278,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 75.0
+      },
+      "min_margin_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 75.0,
+        "required_margin_mm": 60.0,
+        "margin_mm": 15.0
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 5100.0,
+          "y_mm": 3600.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 4940.0,
+          "y_mm": 3600.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 5025.0,
+          "y_mm": 3425.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 5025.0,
+          "y_mm": 3375.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 5025.0,
+          "y_mm": 3325.0
+        },
+        {
+          "waypoint_index": 5,
+          "x_mm": 5025.0,
+          "y_mm": 3275.0
+        },
+        {
+          "waypoint_index": 6,
+          "x_mm": 5025.0,
+          "y_mm": 3225.0
+        },
+        {
+          "waypoint_index": 7,
+          "x_mm": 5025.0,
+          "y_mm": 3175.0
+        },
+        {
+          "waypoint_index": 8,
+          "x_mm": 5025.0,
+          "y_mm": 3125.0
+        },
+        {
+          "waypoint_index": 9,
+          "x_mm": 5025.0,
+          "y_mm": 3075.0
+        },
+        {
+          "waypoint_index": 10,
+          "x_mm": 5025.0,
+          "y_mm": 3025.0
+        },
+        {
+          "waypoint_index": 11,
+          "x_mm": 5025.0,
+          "y_mm": 2975.0
+        },
+        {
+          "waypoint_index": 12,
+          "x_mm": 5025.0,
+          "y_mm": 2925.0
+        },
+        {
+          "waypoint_index": 13,
+          "x_mm": 5025.0,
+          "y_mm": 2875.0
+        },
+        {
+          "waypoint_index": 14,
+          "x_mm": 5025.0,
+          "y_mm": 2825.0
+        },
+        {
+          "waypoint_index": 15,
+          "x_mm": 5025.0,
+          "y_mm": 2775.0
+        },
+        {
+          "waypoint_index": 16,
+          "x_mm": 5025.0,
+          "y_mm": 2725.0
+        },
+        {
+          "waypoint_index": 17,
+          "x_mm": 5025.0,
+          "y_mm": 2675.0
+        },
+        {
+          "waypoint_index": 18,
+          "x_mm": 5025.0,
+          "y_mm": 2625.0
+        },
+        {
+          "waypoint_index": 19,
+          "x_mm": 5025.0,
+          "y_mm": 2575.0
+        },
+        {
+          "waypoint_index": 20,
+          "x_mm": 5025.0,
+          "y_mm": 2525.0
+        },
+        {
+          "waypoint_index": 21,
+          "x_mm": 5025.0,
+          "y_mm": 2475.0
+        },
+        {
+          "waypoint_index": 22,
+          "x_mm": 5025.0,
+          "y_mm": 2425.0
+        },
+        {
+          "waypoint_index": 23,
+          "x_mm": 5025.0,
+          "y_mm": 2375.0
+        },
+        {
+          "waypoint_index": 24,
+          "x_mm": 5025.0,
+          "y_mm": 2325.0
+        },
+        {
+          "waypoint_index": 25,
+          "x_mm": 5025.0,
+          "y_mm": 2275.0
+        },
+        {
+          "waypoint_index": 26,
+          "x_mm": 5025.0,
+          "y_mm": 2225.0
+        },
+        {
+          "waypoint_index": 27,
+          "x_mm": 5025.0,
+          "y_mm": 2175.0
+        },
+        {
+          "waypoint_index": 28,
+          "x_mm": 5025.0,
+          "y_mm": 2125.0
+        },
+        {
+          "waypoint_index": 29,
+          "x_mm": 5025.0,
+          "y_mm": 2075.0
+        },
+        {
+          "waypoint_index": 30,
+          "x_mm": 5025.0,
+          "y_mm": 2025.0
+        },
+        {
+          "waypoint_index": 31,
+          "x_mm": 5025.0,
+          "y_mm": 1975.0
+        },
+        {
+          "waypoint_index": 32,
+          "x_mm": 5025.0,
+          "y_mm": 1925.0
+        },
+        {
+          "waypoint_index": 33,
+          "x_mm": 5025.0,
+          "y_mm": 1875.0
+        },
+        {
+          "waypoint_index": 34,
+          "x_mm": 5025.0,
+          "y_mm": 1825.0
+        },
+        {
+          "waypoint_index": 35,
+          "x_mm": 5025.0,
+          "y_mm": 1775.0
+        },
+        {
+          "waypoint_index": 36,
+          "x_mm": 5025.0,
+          "y_mm": 1725.0
+        },
+        {
+          "waypoint_index": 37,
+          "x_mm": 5025.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 38,
+          "x_mm": 5075.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 39,
+          "x_mm": 5125.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 40,
+          "x_mm": 5175.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 41,
+          "x_mm": 5225.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 42,
+          "x_mm": 5275.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 43,
+          "x_mm": 5325.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 44,
+          "x_mm": 5375.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 45,
+          "x_mm": 5425.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 46,
+          "x_mm": 5475.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 47,
+          "x_mm": 5525.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 48,
+          "x_mm": 5575.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 49,
+          "x_mm": 5625.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 50,
+          "x_mm": 5675.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 51,
+          "x_mm": 5725.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 52,
+          "x_mm": 5775.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 53,
+          "x_mm": 5825.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 54,
+          "x_mm": 6050.0,
+          "y_mm": 1460.0
+        },
+        {
+          "waypoint_index": 55,
+          "x_mm": 6050.0,
+          "y_mm": 1300.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 5770,
+        "grid_nodes_in_path": 52,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 3055.758090975346
+      },
+      "string_pulling_applied": false
+    },
+    {
+      "task_id": "T10",
+      "name": "cnc_01_to_finished",
+      "source": "CNC_01",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_01",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 114,
+      "path_length_mm": 6392.415,
+      "straight_line_mm": 4740.517,
+      "detour_ratio": 1.348,
+      "min_clearance_mm": 75.0,
+      "min_required_margin_mm": 15.0,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 2300.0,
+        "start_access_y_mm": 4040.0,
+        "end_access_x_mm": 6050.0,
+        "end_access_y_mm": 1460.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 827.278,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 7,
+        "distance_mm": 75.0
+      },
+      "min_margin_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 7,
+        "distance_mm": 75.0,
+        "required_margin_mm": 60.0,
+        "margin_mm": 15.0
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 2300.0,
+          "y_mm": 4200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 2300.0,
+          "y_mm": 4040.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 2525.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 2525.0,
+          "y_mm": 3775.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 2525.0,
+          "y_mm": 3725.0
+        },
+        {
+          "waypoint_index": 5,
+          "x_mm": 2525.0,
+          "y_mm": 3675.0
+        },
+        {
+          "waypoint_index": 6,
+          "x_mm": 2525.0,
+          "y_mm": 3625.0
+        },
+        {
+          "waypoint_index": 7,
+          "x_mm": 2525.0,
+          "y_mm": 3575.0
+        },
+        {
+          "waypoint_index": 8,
+          "x_mm": 2525.0,
+          "y_mm": 3525.0
+        },
+        {
+          "waypoint_index": 9,
+          "x_mm": 2525.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 10,
+          "x_mm": 2575.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 11,
+          "x_mm": 2625.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 12,
+          "x_mm": 2675.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 13,
+          "x_mm": 2725.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 14,
+          "x_mm": 2775.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 15,
+          "x_mm": 2775.0,
+          "y_mm": 3425.0
+        },
+        {
+          "waypoint_index": 16,
+          "x_mm": 2775.0,
+          "y_mm": 3375.0
+        },
+        {
+          "waypoint_index": 17,
+          "x_mm": 2775.0,
+          "y_mm": 3325.0
+        },
+        {
+          "waypoint_index": 18,
+          "x_mm": 2775.0,
+          "y_mm": 3275.0
+        },
+        {
+          "waypoint_index": 19,
+          "x_mm": 2775.0,
+          "y_mm": 3225.0
+        },
+        {
+          "waypoint_index": 20,
+          "x_mm": 2775.0,
+          "y_mm": 3175.0
+        },
+        {
+          "waypoint_index": 21,
+          "x_mm": 2775.0,
+          "y_mm": 3125.0
+        },
+        {
+          "waypoint_index": 22,
+          "x_mm": 2775.0,
+          "y_mm": 3075.0
+        },
+        {
+          "waypoint_index": 23,
+          "x_mm": 2775.0,
+          "y_mm": 3025.0
+        },
+        {
+          "waypoint_index": 24,
+          "x_mm": 2775.0,
+          "y_mm": 2975.0
+        },
+        {
+          "waypoint_index": 25,
+          "x_mm": 2775.0,
+          "y_mm": 2925.0
+        },
+        {
+          "waypoint_index": 26,
+          "x_mm": 2775.0,
+          "y_mm": 2875.0
+        },
+        {
+          "waypoint_index": 27,
+          "x_mm": 2775.0,
+          "y_mm": 2825.0
+        },
+        {
+          "waypoint_index": 28,
+          "x_mm": 2775.0,
+          "y_mm": 2775.0
+        },
+        {
+          "waypoint_index": 29,
+          "x_mm": 2775.0,
+          "y_mm": 2725.0
+        },
+        {
+          "waypoint_index": 30,
+          "x_mm": 2775.0,
+          "y_mm": 2675.0
+        },
+        {
+          "waypoint_index": 31,
+          "x_mm": 2775.0,
+          "y_mm": 2625.0
+        },
+        {
+          "waypoint_index": 32,
+          "x_mm": 2775.0,
+          "y_mm": 2575.0
+        },
+        {
+          "waypoint_index": 33,
+          "x_mm": 2775.0,
+          "y_mm": 2525.0
+        },
+        {
+          "waypoint_index": 34,
+          "x_mm": 2775.0,
+          "y_mm": 2475.0
+        },
+        {
+          "waypoint_index": 35,
+          "x_mm": 2775.0,
+          "y_mm": 2425.0
+        },
+        {
+          "waypoint_index": 36,
+          "x_mm": 2775.0,
+          "y_mm": 2375.0
+        },
+        {
+          "waypoint_index": 37,
+          "x_mm": 2775.0,
+          "y_mm": 2325.0
+        },
+        {
+          "waypoint_index": 38,
+          "x_mm": 2775.0,
+          "y_mm": 2275.0
+        },
+        {
+          "waypoint_index": 39,
+          "x_mm": 2775.0,
+          "y_mm": 2225.0
+        },
+        {
+          "waypoint_index": 40,
+          "x_mm": 2775.0,
+          "y_mm": 2175.0
+        },
+        {
+          "waypoint_index": 41,
+          "x_mm": 2775.0,
+          "y_mm": 2125.0
+        },
+        {
+          "waypoint_index": 42,
+          "x_mm": 2775.0,
+          "y_mm": 2075.0
+        },
+        {
+          "waypoint_index": 43,
+          "x_mm": 2775.0,
+          "y_mm": 2025.0
+        },
+        {
+          "waypoint_index": 44,
+          "x_mm": 2775.0,
+          "y_mm": 1975.0
+        },
+        {
+          "waypoint_index": 45,
+          "x_mm": 2775.0,
+          "y_mm": 1925.0
+        },
+        {
+          "waypoint_index": 46,
+          "x_mm": 2775.0,
+          "y_mm": 1875.0
+        },
+        {
+          "waypoint_index": 47,
+          "x_mm": 2775.0,
+          "y_mm": 1825.0
+        },
+        {
+          "waypoint_index": 48,
+          "x_mm": 2775.0,
+          "y_mm": 1775.0
+        },
+        {
+          "waypoint_index": 49,
+          "x_mm": 2775.0,
+          "y_mm": 1725.0
+        },
+        {
+          "waypoint_index": 50,
+          "x_mm": 2775.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 51,
+          "x_mm": 2825.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 52,
+          "x_mm": 2875.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 53,
+          "x_mm": 2925.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 54,
+          "x_mm": 2975.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 55,
+          "x_mm": 3025.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 56,
+          "x_mm": 3075.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 57,
+          "x_mm": 3125.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 58,
+          "x_mm": 3175.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 59,
+          "x_mm": 3225.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 60,
+          "x_mm": 3275.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 61,
+          "x_mm": 3325.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 62,
+          "x_mm": 3375.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 63,
+          "x_mm": 3425.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 64,
+          "x_mm": 3475.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 65,
+          "x_mm": 3525.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 66,
+          "x_mm": 3575.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 67,
+          "x_mm": 3625.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 68,
+          "x_mm": 3675.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 69,
+          "x_mm": 3725.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 70,
+          "x_mm": 3775.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 71,
+          "x_mm": 3825.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 72,
+          "x_mm": 3875.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 73,
+          "x_mm": 3925.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 74,
+          "x_mm": 3975.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 75,
+          "x_mm": 4025.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 76,
+          "x_mm": 4075.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 77,
+          "x_mm": 4125.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 78,
+          "x_mm": 4175.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 79,
+          "x_mm": 4225.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 80,
+          "x_mm": 4275.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 81,
+          "x_mm": 4325.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 82,
+          "x_mm": 4375.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 83,
+          "x_mm": 4425.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 84,
+          "x_mm": 4475.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 85,
+          "x_mm": 4525.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 86,
+          "x_mm": 4575.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 87,
+          "x_mm": 4625.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 88,
+          "x_mm": 4675.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 89,
+          "x_mm": 4725.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 90,
+          "x_mm": 4775.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 91,
+          "x_mm": 4825.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 92,
+          "x_mm": 4875.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 93,
+          "x_mm": 4925.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 94,
+          "x_mm": 4975.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 95,
+          "x_mm": 5025.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 96,
+          "x_mm": 5075.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 97,
+          "x_mm": 5125.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 98,
+          "x_mm": 5175.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 99,
+          "x_mm": 5225.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 100,
+          "x_mm": 5275.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 101,
+          "x_mm": 5325.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 102,
+          "x_mm": 5375.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 103,
+          "x_mm": 5425.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 104,
+          "x_mm": 5475.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 105,
+          "x_mm": 5525.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 106,
+          "x_mm": 5575.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 107,
+          "x_mm": 5625.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 108,
+          "x_mm": 5675.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 109,
+          "x_mm": 5725.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 110,
+          "x_mm": 5775.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 111,
+          "x_mm": 5825.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 112,
+          "x_mm": 6050.0,
+          "y_mm": 1460.0
+        },
+        {
+          "waypoint_index": 113,
+          "x_mm": 6050.0,
+          "y_mm": 1300.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 11553,
+        "grid_nodes_in_path": 110,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 6072.414652783817
+      },
+      "string_pulling_applied": false
+    },
+    {
+      "task_id": "T11",
+      "name": "cnc_02_to_finished",
+      "source": "CNC_02",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_02",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 4,
+      "path_length_mm": 3809.828,
+      "straight_line_mm": 3732.626,
+      "detour_ratio": 1.021,
+      "min_clearance_mm": 135.25,
+      "min_required_margin_mm": 75.25,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 3700.0,
+        "start_access_y_mm": 4040.0,
+        "end_access_x_mm": 6050.0,
+        "end_access_y_mm": 1460.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 827.278,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_04",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 135.25021569020504
+      },
+      "min_margin_at": {
+        "blocker_id": "CNC_04",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 135.25021569020504,
+        "required_margin_mm": 60.0,
+        "margin_mm": 75.25021569020504
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 3700.0,
+          "y_mm": 4200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 3700.0,
+          "y_mm": 4040.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 6050.0,
+          "y_mm": 1460.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 6050.0,
+          "y_mm": 1300.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": true,
+        "expanded_nodes": 0,
+        "grid_nodes_in_path": 0,
+        "start_connector_cells": 0,
+        "goal_connector_cells": 0
+      },
+      "string_pulling_applied": false
+    },
+    {
+      "task_id": "T12",
+      "name": "cnc_03_to_finished",
+      "source": "CNC_03",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_03",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 107,
+      "path_length_mm": 5971.728,
+      "straight_line_mm": 4297.965,
+      "detour_ratio": 1.389,
+      "min_clearance_mm": 75.0,
+      "min_required_margin_mm": 15.0,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 2300.0,
+        "start_access_y_mm": 3560.0,
+        "end_access_x_mm": 6050.0,
+        "end_access_y_mm": 1460.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 827.278,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 75.0
+      },
+      "min_margin_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 75.0,
+        "required_margin_mm": 60.0,
+        "margin_mm": 15.0
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 2300.0,
+          "y_mm": 3400.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 2300.0,
+          "y_mm": 3560.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 2525.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 2575.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 2625.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 5,
+          "x_mm": 2675.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 6,
+          "x_mm": 2725.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 7,
+          "x_mm": 2775.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 8,
+          "x_mm": 2775.0,
+          "y_mm": 3425.0
+        },
+        {
+          "waypoint_index": 9,
+          "x_mm": 2775.0,
+          "y_mm": 3375.0
+        },
+        {
+          "waypoint_index": 10,
+          "x_mm": 2775.0,
+          "y_mm": 3325.0
+        },
+        {
+          "waypoint_index": 11,
+          "x_mm": 2775.0,
+          "y_mm": 3275.0
+        },
+        {
+          "waypoint_index": 12,
+          "x_mm": 2775.0,
+          "y_mm": 3225.0
+        },
+        {
+          "waypoint_index": 13,
+          "x_mm": 2775.0,
+          "y_mm": 3175.0
+        },
+        {
+          "waypoint_index": 14,
+          "x_mm": 2775.0,
+          "y_mm": 3125.0
+        },
+        {
+          "waypoint_index": 15,
+          "x_mm": 2775.0,
+          "y_mm": 3075.0
+        },
+        {
+          "waypoint_index": 16,
+          "x_mm": 2775.0,
+          "y_mm": 3025.0
+        },
+        {
+          "waypoint_index": 17,
+          "x_mm": 2775.0,
+          "y_mm": 2975.0
+        },
+        {
+          "waypoint_index": 18,
+          "x_mm": 2775.0,
+          "y_mm": 2925.0
+        },
+        {
+          "waypoint_index": 19,
+          "x_mm": 2775.0,
+          "y_mm": 2875.0
+        },
+        {
+          "waypoint_index": 20,
+          "x_mm": 2775.0,
+          "y_mm": 2825.0
+        },
+        {
+          "waypoint_index": 21,
+          "x_mm": 2775.0,
+          "y_mm": 2775.0
+        },
+        {
+          "waypoint_index": 22,
+          "x_mm": 2775.0,
+          "y_mm": 2725.0
+        },
+        {
+          "waypoint_index": 23,
+          "x_mm": 2775.0,
+          "y_mm": 2675.0
+        },
+        {
+          "waypoint_index": 24,
+          "x_mm": 2775.0,
+          "y_mm": 2625.0
+        },
+        {
+          "waypoint_index": 25,
+          "x_mm": 2775.0,
+          "y_mm": 2575.0
+        },
+        {
+          "waypoint_index": 26,
+          "x_mm": 2775.0,
+          "y_mm": 2525.0
+        },
+        {
+          "waypoint_index": 27,
+          "x_mm": 2775.0,
+          "y_mm": 2475.0
+        },
+        {
+          "waypoint_index": 28,
+          "x_mm": 2775.0,
+          "y_mm": 2425.0
+        },
+        {
+          "waypoint_index": 29,
+          "x_mm": 2775.0,
+          "y_mm": 2375.0
+        },
+        {
+          "waypoint_index": 30,
+          "x_mm": 2775.0,
+          "y_mm": 2325.0
+        },
+        {
+          "waypoint_index": 31,
+          "x_mm": 2775.0,
+          "y_mm": 2275.0
+        },
+        {
+          "waypoint_index": 32,
+          "x_mm": 2775.0,
+          "y_mm": 2225.0
+        },
+        {
+          "waypoint_index": 33,
+          "x_mm": 2775.0,
+          "y_mm": 2175.0
+        },
+        {
+          "waypoint_index": 34,
+          "x_mm": 2775.0,
+          "y_mm": 2125.0
+        },
+        {
+          "waypoint_index": 35,
+          "x_mm": 2775.0,
+          "y_mm": 2075.0
+        },
+        {
+          "waypoint_index": 36,
+          "x_mm": 2775.0,
+          "y_mm": 2025.0
+        },
+        {
+          "waypoint_index": 37,
+          "x_mm": 2775.0,
+          "y_mm": 1975.0
+        },
+        {
+          "waypoint_index": 38,
+          "x_mm": 2775.0,
+          "y_mm": 1925.0
+        },
+        {
+          "waypoint_index": 39,
+          "x_mm": 2775.0,
+          "y_mm": 1875.0
+        },
+        {
+          "waypoint_index": 40,
+          "x_mm": 2775.0,
+          "y_mm": 1825.0
+        },
+        {
+          "waypoint_index": 41,
+          "x_mm": 2775.0,
+          "y_mm": 1775.0
+        },
+        {
+          "waypoint_index": 42,
+          "x_mm": 2775.0,
+          "y_mm": 1725.0
+        },
+        {
+          "waypoint_index": 43,
+          "x_mm": 2775.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 44,
+          "x_mm": 2825.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 45,
+          "x_mm": 2875.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 46,
+          "x_mm": 2925.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 47,
+          "x_mm": 2975.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 48,
+          "x_mm": 3025.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 49,
+          "x_mm": 3075.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 50,
+          "x_mm": 3125.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 51,
+          "x_mm": 3175.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 52,
+          "x_mm": 3225.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 53,
+          "x_mm": 3275.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 54,
+          "x_mm": 3325.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 55,
+          "x_mm": 3375.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 56,
+          "x_mm": 3425.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 57,
+          "x_mm": 3475.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 58,
+          "x_mm": 3525.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 59,
+          "x_mm": 3575.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 60,
+          "x_mm": 3625.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 61,
+          "x_mm": 3675.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 62,
+          "x_mm": 3725.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 63,
+          "x_mm": 3775.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 64,
+          "x_mm": 3825.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 65,
+          "x_mm": 3875.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 66,
+          "x_mm": 3925.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 67,
+          "x_mm": 3975.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 68,
+          "x_mm": 4025.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 69,
+          "x_mm": 4075.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 70,
+          "x_mm": 4125.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 71,
+          "x_mm": 4175.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 72,
+          "x_mm": 4225.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 73,
+          "x_mm": 4275.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 74,
+          "x_mm": 4325.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 75,
+          "x_mm": 4375.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 76,
+          "x_mm": 4425.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 77,
+          "x_mm": 4475.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 78,
+          "x_mm": 4525.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 79,
+          "x_mm": 4575.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 80,
+          "x_mm": 4625.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 81,
+          "x_mm": 4675.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 82,
+          "x_mm": 4725.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 83,
+          "x_mm": 4775.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 84,
+          "x_mm": 4825.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 85,
+          "x_mm": 4875.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 86,
+          "x_mm": 4925.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 87,
+          "x_mm": 4975.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 88,
+          "x_mm": 5025.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 89,
+          "x_mm": 5075.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 90,
+          "x_mm": 5125.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 91,
+          "x_mm": 5175.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 92,
+          "x_mm": 5225.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 93,
+          "x_mm": 5275.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 94,
+          "x_mm": 5325.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 95,
+          "x_mm": 5375.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 96,
+          "x_mm": 5425.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 97,
+          "x_mm": 5475.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 98,
+          "x_mm": 5525.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 99,
+          "x_mm": 5575.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 100,
+          "x_mm": 5625.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 101,
+          "x_mm": 5675.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 102,
+          "x_mm": 5725.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 103,
+          "x_mm": 5775.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 104,
+          "x_mm": 5825.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 105,
+          "x_mm": 6050.0,
+          "y_mm": 1460.0
+        },
+        {
+          "waypoint_index": 106,
+          "x_mm": 6050.0,
+          "y_mm": 1300.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 11377,
+        "grid_nodes_in_path": 103,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 5651.727595808023
+      },
+      "string_pulling_applied": false
+    },
+    {
+      "task_id": "T13",
+      "name": "cnc_04_to_finished",
+      "source": "CNC_04",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_04",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 79,
+      "path_length_mm": 4571.728,
+      "straight_line_mm": 3151.587,
+      "detour_ratio": 1.451,
+      "min_clearance_mm": 75.0,
+      "min_required_margin_mm": 15.0,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 3700.0,
+        "start_access_y_mm": 3560.0,
+        "end_access_x_mm": 6050.0,
+        "end_access_y_mm": 1460.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 827.278,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_04",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 75.0
+      },
+      "min_margin_at": {
+        "blocker_id": "CNC_04",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 75.0,
+        "required_margin_mm": 60.0,
+        "margin_mm": 15.0
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 3700.0,
+          "y_mm": 3400.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 3700.0,
+          "y_mm": 3560.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 3925.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 3975.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 4025.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 5,
+          "x_mm": 4075.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 6,
+          "x_mm": 4125.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 7,
+          "x_mm": 4175.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 8,
+          "x_mm": 4175.0,
+          "y_mm": 3425.0
+        },
+        {
+          "waypoint_index": 9,
+          "x_mm": 4175.0,
+          "y_mm": 3375.0
+        },
+        {
+          "waypoint_index": 10,
+          "x_mm": 4175.0,
+          "y_mm": 3325.0
+        },
+        {
+          "waypoint_index": 11,
+          "x_mm": 4175.0,
+          "y_mm": 3275.0
+        },
+        {
+          "waypoint_index": 12,
+          "x_mm": 4175.0,
+          "y_mm": 3225.0
+        },
+        {
+          "waypoint_index": 13,
+          "x_mm": 4175.0,
+          "y_mm": 3175.0
+        },
+        {
+          "waypoint_index": 14,
+          "x_mm": 4175.0,
+          "y_mm": 3125.0
+        },
+        {
+          "waypoint_index": 15,
+          "x_mm": 4175.0,
+          "y_mm": 3075.0
+        },
+        {
+          "waypoint_index": 16,
+          "x_mm": 4175.0,
+          "y_mm": 3025.0
+        },
+        {
+          "waypoint_index": 17,
+          "x_mm": 4175.0,
+          "y_mm": 2975.0
+        },
+        {
+          "waypoint_index": 18,
+          "x_mm": 4175.0,
+          "y_mm": 2925.0
+        },
+        {
+          "waypoint_index": 19,
+          "x_mm": 4175.0,
+          "y_mm": 2875.0
+        },
+        {
+          "waypoint_index": 20,
+          "x_mm": 4175.0,
+          "y_mm": 2825.0
+        },
+        {
+          "waypoint_index": 21,
+          "x_mm": 4175.0,
+          "y_mm": 2775.0
+        },
+        {
+          "waypoint_index": 22,
+          "x_mm": 4175.0,
+          "y_mm": 2725.0
+        },
+        {
+          "waypoint_index": 23,
+          "x_mm": 4175.0,
+          "y_mm": 2675.0
+        },
+        {
+          "waypoint_index": 24,
+          "x_mm": 4175.0,
+          "y_mm": 2625.0
+        },
+        {
+          "waypoint_index": 25,
+          "x_mm": 4175.0,
+          "y_mm": 2575.0
+        },
+        {
+          "waypoint_index": 26,
+          "x_mm": 4175.0,
+          "y_mm": 2525.0
+        },
+        {
+          "waypoint_index": 27,
+          "x_mm": 4175.0,
+          "y_mm": 2475.0
+        },
+        {
+          "waypoint_index": 28,
+          "x_mm": 4175.0,
+          "y_mm": 2425.0
+        },
+        {
+          "waypoint_index": 29,
+          "x_mm": 4175.0,
+          "y_mm": 2375.0
+        },
+        {
+          "waypoint_index": 30,
+          "x_mm": 4175.0,
+          "y_mm": 2325.0
+        },
+        {
+          "waypoint_index": 31,
+          "x_mm": 4175.0,
+          "y_mm": 2275.0
+        },
+        {
+          "waypoint_index": 32,
+          "x_mm": 4175.0,
+          "y_mm": 2225.0
+        },
+        {
+          "waypoint_index": 33,
+          "x_mm": 4175.0,
+          "y_mm": 2175.0
+        },
+        {
+          "waypoint_index": 34,
+          "x_mm": 4175.0,
+          "y_mm": 2125.0
+        },
+        {
+          "waypoint_index": 35,
+          "x_mm": 4175.0,
+          "y_mm": 2075.0
+        },
+        {
+          "waypoint_index": 36,
+          "x_mm": 4175.0,
+          "y_mm": 2025.0
+        },
+        {
+          "waypoint_index": 37,
+          "x_mm": 4175.0,
+          "y_mm": 1975.0
+        },
+        {
+          "waypoint_index": 38,
+          "x_mm": 4175.0,
+          "y_mm": 1925.0
+        },
+        {
+          "waypoint_index": 39,
+          "x_mm": 4175.0,
+          "y_mm": 1875.0
+        },
+        {
+          "waypoint_index": 40,
+          "x_mm": 4175.0,
+          "y_mm": 1825.0
+        },
+        {
+          "waypoint_index": 41,
+          "x_mm": 4175.0,
+          "y_mm": 1775.0
+        },
+        {
+          "waypoint_index": 42,
+          "x_mm": 4175.0,
+          "y_mm": 1725.0
+        },
+        {
+          "waypoint_index": 43,
+          "x_mm": 4175.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 44,
+          "x_mm": 4225.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 45,
+          "x_mm": 4275.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 46,
+          "x_mm": 4325.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 47,
+          "x_mm": 4375.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 48,
+          "x_mm": 4425.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 49,
+          "x_mm": 4475.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 50,
+          "x_mm": 4525.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 51,
+          "x_mm": 4575.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 52,
+          "x_mm": 4625.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 53,
+          "x_mm": 4675.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 54,
+          "x_mm": 4725.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 55,
+          "x_mm": 4775.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 56,
+          "x_mm": 4825.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 57,
+          "x_mm": 4875.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 58,
+          "x_mm": 4925.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 59,
+          "x_mm": 4975.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 60,
+          "x_mm": 5025.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 61,
+          "x_mm": 5075.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 62,
+          "x_mm": 5125.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 63,
+          "x_mm": 5175.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 64,
+          "x_mm": 5225.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 65,
+          "x_mm": 5275.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 66,
+          "x_mm": 5325.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 67,
+          "x_mm": 5375.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 68,
+          "x_mm": 5425.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 69,
+          "x_mm": 5475.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 70,
+          "x_mm": 5525.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 71,
+          "x_mm": 5575.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 72,
+          "x_mm": 5625.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 73,
+          "x_mm": 5675.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 74,
+          "x_mm": 5725.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 75,
+          "x_mm": 5775.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 76,
+          "x_mm": 5825.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 77,
+          "x_mm": 6050.0,
+          "y_mm": 1460.0
+        },
+        {
+          "waypoint_index": 78,
+          "x_mm": 6050.0,
+          "y_mm": 1300.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 10019,
+        "grid_nodes_in_path": 75,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 4251.727595808023
+      },
+      "string_pulling_applied": false
+    }
+  ]
+}
