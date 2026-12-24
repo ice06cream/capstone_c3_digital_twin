@@ -1,0 +1,1031 @@
+{
+  "schema_version": "v1.0",
+  "project": {
+    "name": "数字孪生车间：箱体加工产线",
+    "name_en": "Digital Twin Workshop for Box Machining",
+    "course": "Capstone C3",
+    "group_name": "人人人人人组",
+    "object": "box",
+    "object_label": "箱体"
+  },
+  "source": {
+    "dxf": "CAD_Models/factory_layout.dxf",
+    "dxf_sha256": "f7a7325a7e82063d0f3cc501937a3039104f3979d40fef7732506d8f88d3bf61",
+    "dxf_version": "AC1032",
+    "xdata_app_id": "C3_FACTORY",
+    "xdata_prefix": "J|",
+    "extractor": "Python_Scripts/dxf_extractor.py",
+    "extracted_at": "2026-12-24T05:36:12Z"
+  },
+  "floor": {
+    "x_min": 0.0,
+    "y_min": 0.0,
+    "x_max": 7000.0,
+    "y_max": 6000.0,
+    "width_mm": 7000.0,
+    "height_mm": 6000.0,
+    "unit": "mm",
+    "safety_zone": {
+      "id": "SAFETY_ZONE",
+      "x_min": 100.0,
+      "y_min": 100.0,
+      "x_max": 6900.0,
+      "y_max": 5900.0,
+      "margin_mm": 100.0
+    }
+  },
+  "machines": [
+    {
+      "id": "CMM_01",
+      "type": "cmm",
+      "name": "三坐标检测机 CMM_01",
+      "x_min": 5100.0,
+      "y_min": 3200.0,
+      "x_max": 5900.0,
+      "y_max": 4000.0,
+      "width_mm": 800.0,
+      "height_mm": 800.0,
+      "center_x_mm": 5500.0,
+      "center_y_mm": 3600.0,
+      "x_mm": 5500.0,
+      "y_mm": 3600.0,
+      "port_id": "PORT_CMM_01",
+      "port_x_mm": 5100.0,
+      "port_y_mm": 3600.0,
+      "port_side": "west"
+    },
+    {
+      "id": "CNC_01",
+      "type": "cnc",
+      "name": "CNC 加工中心 01",
+      "x_min": 1900.0,
+      "y_min": 4200.0,
+      "x_max": 2700.0,
+      "y_max": 5000.0,
+      "width_mm": 800.0,
+      "height_mm": 800.0,
+      "center_x_mm": 2300.0,
+      "center_y_mm": 4600.0,
+      "x_mm": 2300.0,
+      "y_mm": 4600.0,
+      "port_id": "PORT_CNC_01",
+      "port_x_mm": 2300.0,
+      "port_y_mm": 4200.0,
+      "port_side": "south"
+    },
+    {
+      "id": "CNC_02",
+      "type": "cnc",
+      "name": "CNC 加工中心 02",
+      "x_min": 3300.0,
+      "y_min": 4200.0,
+      "x_max": 4100.0,
+      "y_max": 5000.0,
+      "width_mm": 800.0,
+      "height_mm": 800.0,
+      "center_x_mm": 3700.0,
+      "center_y_mm": 4600.0,
+      "x_mm": 3700.0,
+      "y_mm": 4600.0,
+      "port_id": "PORT_CNC_02",
+      "port_x_mm": 3700.0,
+      "port_y_mm": 4200.0,
+      "port_side": "south"
+    },
+    {
+      "id": "CNC_03",
+      "type": "cnc",
+      "name": "CNC 加工中心 03",
+      "x_min": 1900.0,
+      "y_min": 2600.0,
+      "x_max": 2700.0,
+      "y_max": 3400.0,
+      "width_mm": 800.0,
+      "height_mm": 800.0,
+      "center_x_mm": 2300.0,
+      "center_y_mm": 3000.0,
+      "x_mm": 2300.0,
+      "y_mm": 3000.0,
+      "port_id": "PORT_CNC_03",
+      "port_x_mm": 2300.0,
+      "port_y_mm": 3400.0,
+      "port_side": "north"
+    },
+    {
+      "id": "CNC_04",
+      "type": "cnc",
+      "name": "CNC 加工中心 04",
+      "x_min": 3300.0,
+      "y_min": 2600.0,
+      "x_max": 4100.0,
+      "y_max": 3400.0,
+      "width_mm": 800.0,
+      "height_mm": 800.0,
+      "center_x_mm": 3700.0,
+      "center_y_mm": 3000.0,
+      "x_mm": 3700.0,
+      "y_mm": 3000.0,
+      "port_id": "PORT_CNC_04",
+      "port_x_mm": 3700.0,
+      "port_y_mm": 3400.0,
+      "port_side": "north"
+    },
+    {
+      "id": "FINISHED_CONVEYOR",
+      "type": "finished_conveyor",
+      "name": "成品输送线",
+      "x_min": 5500.0,
+      "y_min": 700.0,
+      "x_max": 6600.0,
+      "y_max": 1300.0,
+      "width_mm": 1100.0,
+      "height_mm": 600.0,
+      "center_x_mm": 6050.0,
+      "center_y_mm": 1000.0,
+      "x_mm": 6050.0,
+      "y_mm": 1000.0,
+      "port_id": "PORT_FINISHED_CONVEYOR",
+      "port_x_mm": 6050.0,
+      "port_y_mm": 1300.0,
+      "port_side": "north"
+    },
+    {
+      "id": "RAW_BUFFER",
+      "type": "raw_buffer",
+      "name": "毛坯缓冲区",
+      "x_min": 700.0,
+      "y_min": 500.0,
+      "x_max": 1700.0,
+      "y_max": 1200.0,
+      "width_mm": 1000.0,
+      "height_mm": 700.0,
+      "center_x_mm": 1200.0,
+      "center_y_mm": 850.0,
+      "x_mm": 1200.0,
+      "y_mm": 850.0,
+      "port_id": "PORT_RAW_BUFFER",
+      "port_x_mm": 1200.0,
+      "port_y_mm": 1200.0,
+      "port_side": "north"
+    }
+  ],
+  "ports": [
+    {
+      "id": "PORT_CMM_01",
+      "port_id": "PORT_CMM_01",
+      "machine_id": "CMM_01",
+      "x_mm": 5100.0,
+      "y_mm": 3600.0,
+      "side": "west",
+      "radius_mm": 60.0
+    },
+    {
+      "id": "PORT_CNC_01",
+      "port_id": "PORT_CNC_01",
+      "machine_id": "CNC_01",
+      "x_mm": 2300.0,
+      "y_mm": 4200.0,
+      "side": "south",
+      "radius_mm": 60.0
+    },
+    {
+      "id": "PORT_CNC_02",
+      "port_id": "PORT_CNC_02",
+      "machine_id": "CNC_02",
+      "x_mm": 3700.0,
+      "y_mm": 4200.0,
+      "side": "south",
+      "radius_mm": 60.0
+    },
+    {
+      "id": "PORT_CNC_03",
+      "port_id": "PORT_CNC_03",
+      "machine_id": "CNC_03",
+      "x_mm": 2300.0,
+      "y_mm": 3400.0,
+      "side": "north",
+      "radius_mm": 60.0
+    },
+    {
+      "id": "PORT_CNC_04",
+      "port_id": "PORT_CNC_04",
+      "machine_id": "CNC_04",
+      "x_mm": 3700.0,
+      "y_mm": 3400.0,
+      "side": "north",
+      "radius_mm": 60.0
+    },
+    {
+      "id": "PORT_FINISHED_CONVEYOR",
+      "port_id": "PORT_FINISHED_CONVEYOR",
+      "machine_id": "FINISHED_CONVEYOR",
+      "x_mm": 6050.0,
+      "y_mm": 1300.0,
+      "side": "north",
+      "radius_mm": 60.0
+    },
+    {
+      "id": "PORT_RAW_BUFFER",
+      "port_id": "PORT_RAW_BUFFER",
+      "machine_id": "RAW_BUFFER",
+      "x_mm": 1200.0,
+      "y_mm": 1200.0,
+      "side": "north",
+      "radius_mm": 60.0
+    }
+  ],
+  "sensors": [
+    {
+      "sensor_id": "cmm_01_status",
+      "machine_id": "CMM_01",
+      "type": "status",
+      "unit": "state",
+      "warning_threshold": null,
+      "alarm_threshold": null,
+      "x_mm": 5260.0,
+      "y_mm": 3284.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "cmm_01_temperature",
+      "machine_id": "CMM_01",
+      "type": "temperature",
+      "unit": "deg_c",
+      "warning_threshold": 70.0,
+      "alarm_threshold": 80.0,
+      "x_mm": 5500.0,
+      "y_mm": 3284.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "cmm_01_vibration",
+      "machine_id": "CMM_01",
+      "type": "vibration",
+      "unit": "mm/s",
+      "warning_threshold": 4.5,
+      "alarm_threshold": 7.0,
+      "x_mm": 5740.0,
+      "y_mm": 3284.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "cnc_01_status",
+      "machine_id": "CNC_01",
+      "type": "status",
+      "unit": "state",
+      "warning_threshold": null,
+      "alarm_threshold": null,
+      "x_mm": 2060.0,
+      "y_mm": 4284.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "cnc_01_temperature",
+      "machine_id": "CNC_01",
+      "type": "temperature",
+      "unit": "deg_c",
+      "warning_threshold": 70.0,
+      "alarm_threshold": 80.0,
+      "x_mm": 2300.0,
+      "y_mm": 4424.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "cnc_01_vibration",
+      "machine_id": "CNC_01",
+      "type": "vibration",
+      "unit": "mm/s",
+      "warning_threshold": 4.5,
+      "alarm_threshold": 7.0,
+      "x_mm": 2540.0,
+      "y_mm": 4284.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "cnc_02_status",
+      "machine_id": "CNC_02",
+      "type": "status",
+      "unit": "state",
+      "warning_threshold": null,
+      "alarm_threshold": null,
+      "x_mm": 3460.0,
+      "y_mm": 4284.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "cnc_02_temperature",
+      "machine_id": "CNC_02",
+      "type": "temperature",
+      "unit": "deg_c",
+      "warning_threshold": 70.0,
+      "alarm_threshold": 80.0,
+      "x_mm": 3700.0,
+      "y_mm": 4424.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "cnc_02_vibration",
+      "machine_id": "CNC_02",
+      "type": "vibration",
+      "unit": "mm/s",
+      "warning_threshold": 4.5,
+      "alarm_threshold": 7.0,
+      "x_mm": 3940.0,
+      "y_mm": 4284.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "cnc_03_status",
+      "machine_id": "CNC_03",
+      "type": "status",
+      "unit": "state",
+      "warning_threshold": null,
+      "alarm_threshold": null,
+      "x_mm": 2060.0,
+      "y_mm": 2684.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "cnc_03_temperature",
+      "machine_id": "CNC_03",
+      "type": "temperature",
+      "unit": "deg_c",
+      "warning_threshold": 70.0,
+      "alarm_threshold": 80.0,
+      "x_mm": 2300.0,
+      "y_mm": 2684.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "cnc_03_vibration",
+      "machine_id": "CNC_03",
+      "type": "vibration",
+      "unit": "mm/s",
+      "warning_threshold": 4.5,
+      "alarm_threshold": 7.0,
+      "x_mm": 2540.0,
+      "y_mm": 2684.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "cnc_04_status",
+      "machine_id": "CNC_04",
+      "type": "status",
+      "unit": "state",
+      "warning_threshold": null,
+      "alarm_threshold": null,
+      "x_mm": 3460.0,
+      "y_mm": 2684.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "cnc_04_temperature",
+      "machine_id": "CNC_04",
+      "type": "temperature",
+      "unit": "deg_c",
+      "warning_threshold": 70.0,
+      "alarm_threshold": 80.0,
+      "x_mm": 3700.0,
+      "y_mm": 2684.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "cnc_04_vibration",
+      "machine_id": "CNC_04",
+      "type": "vibration",
+      "unit": "mm/s",
+      "warning_threshold": 4.5,
+      "alarm_threshold": 7.0,
+      "x_mm": 3940.0,
+      "y_mm": 2684.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "finished_conveyor_status",
+      "machine_id": "FINISHED_CONVEYOR",
+      "type": "status",
+      "unit": "state",
+      "warning_threshold": null,
+      "alarm_threshold": null,
+      "x_mm": 5720.0,
+      "y_mm": 763.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "finished_conveyor_temperature",
+      "machine_id": "FINISHED_CONVEYOR",
+      "type": "temperature",
+      "unit": "deg_c",
+      "warning_threshold": 70.0,
+      "alarm_threshold": 80.0,
+      "x_mm": 6050.0,
+      "y_mm": 763.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "finished_conveyor_vibration",
+      "machine_id": "FINISHED_CONVEYOR",
+      "type": "vibration",
+      "unit": "mm/s",
+      "warning_threshold": 4.5,
+      "alarm_threshold": 7.0,
+      "x_mm": 6380.0,
+      "y_mm": 763.0,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "raw_buffer_status",
+      "machine_id": "RAW_BUFFER",
+      "type": "status",
+      "unit": "state",
+      "warning_threshold": null,
+      "alarm_threshold": null,
+      "x_mm": 900.0,
+      "y_mm": 573.5,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "raw_buffer_temperature",
+      "machine_id": "RAW_BUFFER",
+      "type": "temperature",
+      "unit": "deg_c",
+      "warning_threshold": 70.0,
+      "alarm_threshold": 80.0,
+      "x_mm": 1200.0,
+      "y_mm": 573.5,
+      "radius_mm": 45.0
+    },
+    {
+      "sensor_id": "raw_buffer_vibration",
+      "machine_id": "RAW_BUFFER",
+      "type": "vibration",
+      "unit": "mm/s",
+      "warning_threshold": 4.5,
+      "alarm_threshold": 7.0,
+      "x_mm": 1500.0,
+      "y_mm": 573.5,
+      "radius_mm": 45.0
+    }
+  ],
+  "obstacles": [
+    {
+      "id": "OBST_01",
+      "name": "结构柱 C1",
+      "shape": "rectangle",
+      "x_min": 120.0,
+      "y_min": 120.0,
+      "x_max": 420.0,
+      "y_max": 420.0,
+      "keep_out_mm": 200.0,
+      "keep_out_zone": {
+        "x_min": -80.0,
+        "y_min": -80.0,
+        "x_max": 620.0,
+        "y_max": 620.0
+      },
+      "polygon": [
+        [
+          120.0,
+          120.0
+        ],
+        [
+          420.0,
+          120.0
+        ],
+        [
+          420.0,
+          420.0
+        ],
+        [
+          120.0,
+          420.0
+        ]
+      ]
+    },
+    {
+      "id": "OBST_02",
+      "name": "结构柱 C2",
+      "shape": "rectangle",
+      "x_min": 120.0,
+      "y_min": 5580.0,
+      "x_max": 420.0,
+      "y_max": 5880.0,
+      "keep_out_mm": 200.0,
+      "keep_out_zone": {
+        "x_min": -80.0,
+        "y_min": 5380.0,
+        "x_max": 620.0,
+        "y_max": 6080.0
+      },
+      "polygon": [
+        [
+          120.0,
+          5580.0
+        ],
+        [
+          420.0,
+          5580.0
+        ],
+        [
+          420.0,
+          5880.0
+        ],
+        [
+          120.0,
+          5880.0
+        ]
+      ]
+    },
+    {
+      "id": "OBST_03",
+      "name": "结构柱 C3",
+      "shape": "rectangle",
+      "x_min": 6580.0,
+      "y_min": 5580.0,
+      "x_max": 6880.0,
+      "y_max": 5880.0,
+      "keep_out_mm": 200.0,
+      "keep_out_zone": {
+        "x_min": 6380.0,
+        "y_min": 5380.0,
+        "x_max": 7080.0,
+        "y_max": 6080.0
+      },
+      "polygon": [
+        [
+          6580.0,
+          5580.0
+        ],
+        [
+          6880.0,
+          5580.0
+        ],
+        [
+          6880.0,
+          5880.0
+        ],
+        [
+          6580.0,
+          5880.0
+        ]
+      ]
+    },
+    {
+      "id": "OBST_04",
+      "name": "结构柱 C4",
+      "shape": "rectangle",
+      "x_min": 6580.0,
+      "y_min": 120.0,
+      "x_max": 6880.0,
+      "y_max": 420.0,
+      "keep_out_mm": 200.0,
+      "keep_out_zone": {
+        "x_min": 6380.0,
+        "y_min": -80.0,
+        "x_max": 7080.0,
+        "y_max": 620.0
+      },
+      "polygon": [
+        [
+          6580.0,
+          120.0
+        ],
+        [
+          6880.0,
+          120.0
+        ],
+        [
+          6880.0,
+          420.0
+        ],
+        [
+          6580.0,
+          420.0
+        ]
+      ]
+    },
+    {
+      "id": "OBST_05",
+      "name": "靠墙料架 R1",
+      "shape": "rectangle",
+      "x_min": 120.0,
+      "y_min": 2400.0,
+      "x_max": 360.0,
+      "y_max": 3600.0,
+      "keep_out_mm": 200.0,
+      "keep_out_zone": {
+        "x_min": -80.0,
+        "y_min": 2200.0,
+        "x_max": 560.0,
+        "y_max": 3800.0
+      },
+      "polygon": [
+        [
+          120.0,
+          2400.0
+        ],
+        [
+          360.0,
+          2400.0
+        ],
+        [
+          360.0,
+          3600.0
+        ],
+        [
+          120.0,
+          3600.0
+        ]
+      ]
+    },
+    {
+      "id": "OBST_06",
+      "name": "底部立柱 P1",
+      "shape": "rectangle",
+      "x_min": 3350.0,
+      "y_min": 120.0,
+      "x_max": 3650.0,
+      "y_max": 420.0,
+      "keep_out_mm": 200.0,
+      "keep_out_zone": {
+        "x_min": 3150.0,
+        "y_min": -80.0,
+        "x_max": 3850.0,
+        "y_max": 620.0
+      },
+      "polygon": [
+        [
+          3350.0,
+          120.0
+        ],
+        [
+          3650.0,
+          120.0
+        ],
+        [
+          3650.0,
+          420.0
+        ],
+        [
+          3350.0,
+          420.0
+        ]
+      ]
+    },
+    {
+      "id": "OBST_07",
+      "name": "顶部工具柜 R2",
+      "shape": "rectangle",
+      "x_min": 2500.0,
+      "y_min": 5620.0,
+      "x_max": 4500.0,
+      "y_max": 5880.0,
+      "keep_out_mm": 150.0,
+      "keep_out_zone": {
+        "x_min": 2350.0,
+        "y_min": 5470.0,
+        "x_max": 4650.0,
+        "y_max": 6030.0
+      },
+      "polygon": [
+        [
+          2500.0,
+          5620.0
+        ],
+        [
+          4500.0,
+          5620.0
+        ],
+        [
+          4500.0,
+          5880.0
+        ],
+        [
+          2500.0,
+          5880.0
+        ]
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "T01",
+      "name": "raw_to_cnc_01",
+      "source": "RAW_BUFFER",
+      "target": "CNC_01",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_01",
+      "source_x_mm": 1200.0,
+      "source_y_mm": 1200.0,
+      "target_x_mm": 2300.0,
+      "target_y_mm": 4200.0,
+      "marker_x_mm": 1750.0,
+      "marker_y_mm": 2700.0,
+      "prerequisites": [],
+      "process_step": "raw_to_cnc"
+    },
+    {
+      "task_id": "T02",
+      "name": "raw_to_cnc_02",
+      "source": "RAW_BUFFER",
+      "target": "CNC_02",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_02",
+      "source_x_mm": 1200.0,
+      "source_y_mm": 1200.0,
+      "target_x_mm": 3700.0,
+      "target_y_mm": 4200.0,
+      "marker_x_mm": 2450.0,
+      "marker_y_mm": 2450.0,
+      "prerequisites": [],
+      "process_step": "raw_to_cnc"
+    },
+    {
+      "task_id": "T03",
+      "name": "raw_to_cnc_03",
+      "source": "RAW_BUFFER",
+      "target": "CNC_03",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_03",
+      "source_x_mm": 1200.0,
+      "source_y_mm": 1200.0,
+      "target_x_mm": 2300.0,
+      "target_y_mm": 3400.0,
+      "marker_x_mm": 1750.0,
+      "marker_y_mm": 2300.0,
+      "prerequisites": [],
+      "process_step": "raw_to_cnc"
+    },
+    {
+      "task_id": "T04",
+      "name": "raw_to_cnc_04",
+      "source": "RAW_BUFFER",
+      "target": "CNC_04",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_04",
+      "source_x_mm": 1200.0,
+      "source_y_mm": 1200.0,
+      "target_x_mm": 3700.0,
+      "target_y_mm": 3400.0,
+      "marker_x_mm": 2700.0,
+      "marker_y_mm": 2300.0,
+      "prerequisites": [],
+      "process_step": "raw_to_cnc"
+    },
+    {
+      "task_id": "T05",
+      "name": "cnc_01_to_cmm",
+      "source": "CNC_01",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_01",
+      "target_port": "PORT_CMM_01",
+      "source_x_mm": 2300.0,
+      "source_y_mm": 4200.0,
+      "target_x_mm": 5100.0,
+      "target_y_mm": 3600.0,
+      "marker_x_mm": 3700.0,
+      "marker_y_mm": 3900.0,
+      "prerequisites": [
+        "T01"
+      ],
+      "process_step": "cnc_to_cmm"
+    },
+    {
+      "task_id": "T06",
+      "name": "cnc_02_to_cmm",
+      "source": "CNC_02",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_02",
+      "target_port": "PORT_CMM_01",
+      "source_x_mm": 3700.0,
+      "source_y_mm": 4200.0,
+      "target_x_mm": 5100.0,
+      "target_y_mm": 3600.0,
+      "marker_x_mm": 4400.0,
+      "marker_y_mm": 3900.0,
+      "prerequisites": [
+        "T02"
+      ],
+      "process_step": "cnc_to_cmm"
+    },
+    {
+      "task_id": "T07",
+      "name": "cnc_03_to_cmm",
+      "source": "CNC_03",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_03",
+      "target_port": "PORT_CMM_01",
+      "source_x_mm": 2300.0,
+      "source_y_mm": 3400.0,
+      "target_x_mm": 5100.0,
+      "target_y_mm": 3600.0,
+      "marker_x_mm": 3950.0,
+      "marker_y_mm": 3750.0,
+      "prerequisites": [
+        "T03"
+      ],
+      "process_step": "cnc_to_cmm"
+    },
+    {
+      "task_id": "T08",
+      "name": "cnc_04_to_cmm",
+      "source": "CNC_04",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_04",
+      "target_port": "PORT_CMM_01",
+      "source_x_mm": 3700.0,
+      "source_y_mm": 3400.0,
+      "target_x_mm": 5100.0,
+      "target_y_mm": 3600.0,
+      "marker_x_mm": 4400.0,
+      "marker_y_mm": 3500.0,
+      "prerequisites": [
+        "T04"
+      ],
+      "process_step": "cnc_to_cmm"
+    },
+    {
+      "task_id": "T09",
+      "name": "cmm_to_finished",
+      "source": "CMM_01",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CMM_01",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "source_x_mm": 5100.0,
+      "source_y_mm": 3600.0,
+      "target_x_mm": 6050.0,
+      "target_y_mm": 1300.0,
+      "marker_x_mm": 5575.0,
+      "marker_y_mm": 2450.0,
+      "prerequisites": [
+        "T05",
+        "T06",
+        "T07",
+        "T08"
+      ],
+      "process_step": "cmm_to_finished"
+    },
+    {
+      "task_id": "T10",
+      "name": "cnc_01_to_finished",
+      "source": "CNC_01",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_01",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "source_x_mm": 2300.0,
+      "source_y_mm": 4200.0,
+      "target_x_mm": 6050.0,
+      "target_y_mm": 1300.0,
+      "marker_x_mm": 4425.0,
+      "marker_y_mm": 2750.0,
+      "prerequisites": [
+        "T01"
+      ],
+      "process_step": "cnc_to_finished"
+    },
+    {
+      "task_id": "T11",
+      "name": "cnc_02_to_finished",
+      "source": "CNC_02",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_02",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "source_x_mm": 3700.0,
+      "source_y_mm": 4200.0,
+      "target_x_mm": 6050.0,
+      "target_y_mm": 1300.0,
+      "marker_x_mm": 4875.0,
+      "marker_y_mm": 2750.0,
+      "prerequisites": [
+        "T02"
+      ],
+      "process_step": "cnc_to_finished"
+    },
+    {
+      "task_id": "T12",
+      "name": "cnc_03_to_finished",
+      "source": "CNC_03",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_03",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "source_x_mm": 2300.0,
+      "source_y_mm": 3400.0,
+      "target_x_mm": 6050.0,
+      "target_y_mm": 1300.0,
+      "marker_x_mm": 4175.0,
+      "marker_y_mm": 2350.0,
+      "prerequisites": [
+        "T03"
+      ],
+      "process_step": "cnc_to_finished"
+    },
+    {
+      "task_id": "T13",
+      "name": "cnc_04_to_finished",
+      "source": "CNC_04",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_04",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "source_x_mm": 3700.0,
+      "source_y_mm": 3400.0,
+      "target_x_mm": 6050.0,
+      "target_y_mm": 1300.0,
+      "marker_x_mm": 4875.0,
+      "marker_y_mm": 2350.0,
+      "prerequisites": [
+        "T04"
+      ],
+      "process_step": "cnc_to_finished"
+    }
+  ],
+  "aisles": [
+    {
+      "id": "AISLE_H1",
+      "name": "主通道（中区横）",
+      "x1_mm": 1700.0,
+      "y1_mm": 3800.0,
+      "x2_mm": 4700.0,
+      "y2_mm": 3800.0,
+      "width_mm": 800.0
+    },
+    {
+      "id": "AISLE_H2",
+      "name": "底部通道",
+      "x1_mm": 1700.0,
+      "y1_mm": 1800.0,
+      "x2_mm": 5400.0,
+      "y2_mm": 1800.0,
+      "width_mm": 700.0
+    },
+    {
+      "id": "AISLE_V1",
+      "name": "主通道（中区纵）",
+      "x1_mm": 4600.0,
+      "y1_mm": 1600.0,
+      "x2_mm": 4600.0,
+      "y2_mm": 5400.0,
+      "width_mm": 800.0
+    }
+  ],
+  "thresholds": {
+    "temperature": {
+      "unit": "deg_c",
+      "warning": 70.0,
+      "alarm": 80.0
+    },
+    "vibration": {
+      "unit": "mm/s",
+      "warning": 4.5,
+      "alarm": 7.0
+    },
+    "status": {
+      "unit": "state",
+      "states": [
+        "idle",
+        "running",
+        "fault"
+      ],
+      "warning": null,
+      "alarm": null
+    }
+  },
+  "rules": {
+    "safety_clearance_min_mm": 60.0,
+    "max_detour_ratio": 3.0,
+    "machine_min_gap_mm": 400.0,
+    "navigation_algorithm": "Dijkstra",
+    "process_route_algorithm": "A_star",
+    "navigation_algorithm_column": "Dijkstra",
+    "sensor_types": [
+      "status",
+      "temperature",
+      "vibration"
+    ],
+    "sensor_association_required_ratio": 1.0,
+    "sensors_per_machine": 3,
+    "thresholds_single_source": "Python_Scripts/factory_rules.py",
+    "alert_levels": [
+      "NORMAL",
+      "WARNING",
+      "ALARM",
+      "REROUTED"
+    ],
+    "status_fault_level": "ALARM",
+    "floor_width_mm": 7000.0,
+    "floor_height_mm": 6000.0,
+    "expected_machine_count": 7,
+    "expected_port_count": 7,
+    "expected_sensor_count": 21,
+    "expected_obstacle_count": 7,
+    "expected_task_count": 13,
+    "process_variant": "direct_to_finished"
+  },
+  "counts": {
+    "machines": 7,
+    "ports": 7,
+    "sensors": 21,
+    "obstacles": 7,
+    "tasks": 13,
+    "aisles": 3
+  }
+}

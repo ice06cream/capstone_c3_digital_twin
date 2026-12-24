@@ -4,7 +4,7 @@
 > 组名：**人人人人人组**　组长：**丁**（兼 P5/R5）  
 > 成员与岗位：郭 P1/R1 · 全 P2/R2 · 李 P3/R3 · 王 P4/R4 · 丁 P5/R5  
 > 仓库链接：<https://github.com/ice06cream/capstone_c3_digital_twin>  
-> 当前状态：**H57 立项材料已上传 GitHub（README + WBS 截图 + 角色分工表 + 四目录）；T3 工厂布局 DXF 已生成并通过 37/37 审计（本地 `D:\CAD作业\Capstone_GroupX`，待上传 GitHub）**；W15–W16 按 WBS 推进 T4–T12 脚本、联调与最终交付。  
+> 当前状态：**H57 立项材料已上传 GitHub（README + WBS 截图 + 角色分工表 + 四目录）；T3 工厂布局 37/37 审计 PASS，T4 `factory_data.json` 提取 32/32 审计 PASS（本地 `D:\CAD作业\Capstone_GroupX`，T3/T4 新增文件待上传 GitHub）**；W15–W16 按 WBS 推进 T5–T12 脚本、联调与最终交付。  
 
 ## 1. 项目一句话
 
@@ -62,6 +62,8 @@ capstone_c3_digital_twin/   # GitHub 仓库根目录（建议名）
 | [`Documentation/mqtt_spec.md`](Documentation/mqtt_spec.md) | MQTT 主题 / 消息 / Broker 模式规范（草案） |
 | [`Documentation/data_spec.md`](Documentation/data_spec.md) | 数据规范、DXF/XDATA 字段约定与目录映射 |
 | [`Documentation/evidence/layout_preview.png`](Documentation/evidence/layout_preview.png) | T3 工厂布局渲染预览（源文件 `layout_preview.svg`） |
+| [`Output_Data/factory_data.json`](Output_Data/factory_data.json) | T4 DXF/XDATA 提取结果（P3/P4/P5 统一输入） |
+| [`Output_Data/logs/extraction_audit.json`](Output_Data/logs/extraction_audit.json) | T4 提取与空间关联审计（32/32 通过） |
 | `Documentation/capstone3_report.pdf` | 最终 Capstone Report PDF（W16 前生成，含双语标题 + Prompt Log） |
 
 ## 6. 运行方式（W15 起逐步补齐）
@@ -87,7 +89,7 @@ py -3.12 Python_Scripts/run_digital_twin.py --mode full --broker-host 127.0.0.1 
 py -3.12 Python_Scripts/dashboard.py
 ```
 
-> **当前进度**：T3 已实现——`Python_Scripts/layout_generator.py` 生成 `CAD_Models/factory_layout.dxf`、`Output_Data/logs/cad_update_audit.json`（37/37 PASS，DXF audit 0 errors）与 `Documentation/evidence/layout_preview.svg` / `.png`；XDATA 约定见 `Documentation/data_spec.md` 第 2.1 节。其余入口（`dxf_extractor.py`、`run_digital_twin.py`、`dashboard.py` 等）随 T4–T11 逐步补齐。
+> **当前进度**：T3 已实现——`Python_Scripts/layout_generator.py` 生成 `CAD_Models/factory_layout.dxf`、`Output_Data/logs/cad_update_audit.json`（37/37 PASS，DXF audit 0 errors）与 `Documentation/evidence/layout_preview.svg` / `.png`。T4 已实现——`Python_Scripts/dxf_extractor.py`（配合 `domain_model.py`、`factory_rules.py`）从 XDATA 提取 `Output_Data/factory_data.json`，输出 `Output_Data/logs/extraction_audit.json`（32/32 PASS：60/60 实体几何一致、21/21 传感器关联、13/13 任务引用一致）；字段结构见 `Documentation/data_spec.md` 第 2.2 节。其余入口（`kinematics.py`、`path_planner.py`、`run_digital_twin.py`、`dashboard.py` 等）随 T5–T11 逐步补齐。
 
 ## 7. 交付提醒
 

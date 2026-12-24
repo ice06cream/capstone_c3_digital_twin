@@ -1,0 +1,276 @@
+{
+  "schema_version": "v1.0",
+  "artifact": "extraction_audit",
+  "generated_at": "2026-12-24T05:36:12Z",
+  "author_role": "P2/R2",
+  "extractor": {
+    "script": "Python_Scripts/dxf_extractor.py",
+    "version": "v1.0"
+  },
+  "dxf": {
+    "path": "CAD_Models/factory_layout.dxf",
+    "exists": true,
+    "size_bytes": 107203,
+    "sha256": "f7a7325a7e82063d0f3cc501937a3039104f3979d40fef7732506d8f88d3bf61",
+    "dxf_version": "AC1032",
+    "audit_errors": 0,
+    "audit_fixes": 0
+  },
+  "output": {
+    "path": "Output_Data/factory_data.json",
+    "written": true,
+    "size_bytes": 24348,
+    "sha256": "5a52d9011173dfaef8773f2579a55043c968e5783c781d6573e2b04a3295bf05"
+  },
+  "summary": {
+    "group_name": "人人人人人组",
+    "project_object": "box",
+    "floor_mm": {
+      "width": 7000.0,
+      "height": 6000.0,
+      "unit": "mm"
+    },
+    "machine_count": 7,
+    "port_count": 7,
+    "sensor_count": 21,
+    "obstacle_count": 7,
+    "task_count": 13,
+    "aisle_count": 3,
+    "label_count": 20,
+    "sensor_machine_association": "21/21",
+    "port_machine_association": "7/7",
+    "task_reference_consistency": "13/13",
+    "machine_ids": [
+      "CMM_01",
+      "CNC_01",
+      "CNC_02",
+      "CNC_03",
+      "CNC_04",
+      "FINISHED_CONVEYOR",
+      "RAW_BUFFER"
+    ],
+    "sensor_ids_unique": 21,
+    "task_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13"
+    ],
+    "obstacle_ids": [
+      "OBST_01",
+      "OBST_02",
+      "OBST_03",
+      "OBST_04",
+      "OBST_05",
+      "OBST_06",
+      "OBST_07"
+    ],
+    "thresholds": {
+      "temperature": {
+        "unit": "deg_c",
+        "warning": 70.0,
+        "alarm": 80.0
+      },
+      "vibration": {
+        "unit": "mm/s",
+        "warning": 4.5,
+        "alarm": 7.0
+      },
+      "status": {
+        "unit": "state",
+        "states": [
+          "idle",
+          "running",
+          "fault"
+        ],
+        "warning": null,
+        "alarm": null
+      }
+    },
+    "machine_min_clear_gap_mm": 600.0,
+    "dxf_audit_errors": 0,
+    "xdata_decode_stats": {
+      "entities_in_modelspace": 99,
+      "entities_with_appid": 80,
+      "invalid_json": 0,
+      "unknown_kind": 0,
+      "decoded_total": 80
+    }
+  },
+  "checks": [
+    {
+      "check_id": "dxf_file_exists",
+      "passed": true,
+      "detail": "107203 bytes, sha256=f7a7325a7e82063d..."
+    },
+    {
+      "check_id": "dxf_audit_zero_errors",
+      "passed": true,
+      "detail": "0 errors, 0 fixes"
+    },
+    {
+      "check_id": "dxf_units_mm_insunits_4",
+      "passed": true,
+      "detail": "$INSUNITS=4 (4=mm)"
+    },
+    {
+      "check_id": "xdata_json_decode_all_entities",
+      "passed": true,
+      "detail": "with_appid=80, decoded=80, invalid_json=0, unknown_kind=0"
+    },
+    {
+      "check_id": "xdata_core_entity_count_60_of_60",
+      "passed": true,
+      "detail": "core decoded 60/60 (floor+safety+aisle+machine+port+sensor+obstacle+task)"
+    },
+    {
+      "check_id": "xdata_total_tagged_count_80_of_80",
+      "passed": true,
+      "detail": "decoded 80/80; labels 20/20"
+    },
+    {
+      "check_id": "entity_counts_floor1_safety1_aisle3_machine7_port7_sensor21_obstacle7_task13",
+      "passed": true,
+      "detail": "floor=1/1; safety_zone=1/1; aisle=3/3; machine=7/7; port=7/7; sensor=21/21; obstacle=7/7; task=13/13"
+    },
+    {
+      "check_id": "entity_geometry_matches_xdata_60_of_60",
+      "passed": true,
+      "detail": "floor=1/1, safety_zone=1/1, aisle=3/3, machine=7/7, port=7/7, sensor=21/21, obstacle=7/7, task=13/13"
+    },
+    {
+      "check_id": "domain_model_objects_built_from_xdata",
+      "passed": true,
+      "detail": "all 60 core payloads converted"
+    },
+    {
+      "check_id": "floor_dimensions_7000x6000_mm",
+      "passed": true,
+      "detail": "x=(0.0,7000.0), y=(0.0,6000.0), width=7000.0, height=6000.0, unit=mm"
+    },
+    {
+      "check_id": "safety_zone_inside_floor",
+      "passed": true,
+      "detail": "safety_zone=(100,100)-(6900,5900), margin=100 mm"
+    },
+    {
+      "check_id": "machine_ids_7_unique_and_expected",
+      "passed": true,
+      "detail": "ids=['CMM_01', 'CNC_01', 'CNC_02', 'CNC_03', 'CNC_04', 'FINISHED_CONVEYOR', 'RAW_BUFFER']"
+    },
+    {
+      "check_id": "ids_unique_ports_obstacles_tasks_sensors",
+      "passed": true,
+      "detail": "ports=7/7, obstacles=7/7, tasks=13/13, sensors_unique=21/21"
+    },
+    {
+      "check_id": "machines_inside_floor_7_of_7",
+      "passed": true,
+      "detail": "7/7"
+    },
+    {
+      "check_id": "machines_no_overlap_0_pairs",
+      "passed": true,
+      "detail": "0 overlapping pairs"
+    },
+    {
+      "check_id": "machine_min_clear_gap_ge_400_mm",
+      "passed": true,
+      "detail": "min clear gap=600.0 mm (rule >= 400 mm)"
+    },
+    {
+      "check_id": "port_machine_association_7_of_7",
+      "passed": true,
+      "detail": "7/7 ports on owning machine boundary; one port per machine=True"
+    },
+    {
+      "check_id": "sensor_machine_association_21_of_21",
+      "passed": true,
+      "detail": "21/21 sensor markers inside their owning machine; each machine has status+temperature+vibration=True"
+    },
+    {
+      "check_id": "sensor_ids_naming_21_of_21",
+      "passed": true,
+      "detail": "21/21 sensor_id == {machine_id.lower()}_{type}"
+    },
+    {
+      "check_id": "sensor_thresholds_single_source_21_of_21",
+      "passed": true,
+      "detail": "21/21 match factory_rules.THRESHOLDS (temperature 70/80 deg_c, vibration 4.5/7.0 mm/s, status null)"
+    },
+    {
+      "check_id": "obstacles_inside_floor_7_of_7",
+      "passed": true,
+      "detail": "7/7"
+    },
+    {
+      "check_id": "obstacles_no_overlap_0_pairs",
+      "passed": true,
+      "detail": "0 overlapping obstacle pairs"
+    },
+    {
+      "check_id": "obstacles_no_overlap_machines_0_pairs",
+      "passed": true,
+      "detail": "0 obstacle-machine overlaps"
+    },
+    {
+      "check_id": "obstacle_keep_out_zones_clear_of_machines_0_pairs",
+      "passed": true,
+      "detail": "0 keep-out zone-machine overlaps"
+    },
+    {
+      "check_id": "task_port_machine_references_13_of_13",
+      "passed": true,
+      "detail": "13/13 tasks use exact source/target port coordinates and consistent machine/port ids"
+    },
+    {
+      "check_id": "task_prerequisites_valid_unique_acyclic",
+      "passed": true,
+      "detail": "13/13 valid prerequisite lists; no self/duplicate/unknown refs; acyclic=True"
+    },
+    {
+      "check_id": "task_prerequisites_match_direct_to_finished_variant",
+      "passed": true,
+      "detail": "reference variant A: CNC may go directly to FINISHED_CONVEYOR (T10-T13 <- T01-T04); change TASKS + rerun if every box must pass CMM"
+    },
+    {
+      "check_id": "aisle_centerlines_3_present",
+      "passed": true,
+      "detail": "aisles=['AISLE_H1', 'AISLE_H2', 'AISLE_V1']"
+    },
+    {
+      "check_id": "aisle_centerline_endpoints_inside_floor",
+      "passed": true,
+      "detail": "3 aisles, endpoints inside=True"
+    },
+    {
+      "check_id": "thresholds_single_source_factory_rules",
+      "passed": true,
+      "detail": "factory_data.json thresholds/rules copied from Python_Scripts/factory_rules.py (single source of truth)"
+    },
+    {
+      "check_id": "json_keys_lower_snake_case",
+      "passed": true,
+      "detail": "0 bad keys"
+    },
+    {
+      "check_id": "factory_data_json_written_readable",
+      "passed": true,
+      "detail": "Output_Data/factory_data.json (24348 bytes, sha256=5a52d9011173dfae...); json.loads roundtrip equal=True"
+    }
+  ],
+  "check_count": 32,
+  "passed_count": 32,
+  "failed_count": 0,
+  "failures": [],
+  "overall": "PASS"
+}

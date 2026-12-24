@@ -1,14 +1,14 @@
 # 交付物索引（H57 今晚可交成一串链接）
 
 > 用法：GitHub 仓库建好后，把 `待补` 换成实际链接；H57 今晚只需要“仓库链接 + WBS 截图 + 角色分工表”，可直接复制下面“提交文案”发到提交入口/群里。  
-> 当前（2026-12-24）：GitHub 仓库已创建并上传 H57 材料：<https://github.com/ice06cream/capstone_c3_digital_twin>；本地项目已迁至 `D:\CAD作业\Capstone_GroupX`，T3 工厂布局已生成并通过 37/37 审计，后续按第 0 节把新增文件上传到仓库。  
+> 当前（2026-12-24）：GitHub 仓库已创建并上传 H57 材料：<https://github.com/ice06cream/capstone_c3_digital_twin>；本地项目已迁至 `D:\CAD作业\Capstone_GroupX`，T3 工厂布局（37/37 审计）与 T4 数据提取（32/32 审计）已在本地通过，下一步把 T3/T4 新增文件上传到仓库。  
 > 最终 W16（H63）前仍按 H57 要求补 ZIP + Capstone Report PDF（双语标题 + Prompt Log）。
 
 ## 0. 还没有 GitHub 链接时，先做这 4 步
 
 1. **仓库已创建并已上传 H57 材料**：<https://github.com/ice06cream/capstone_c3_digital_twin>（Public，默认分支 `main`，当前 2 个 commit）。本机项目位于 `D:\CAD作业\Capstone_GroupX\`。  
-2. 后续更新（如 T3 新增的脚本/DXF/审计/预览）：在仓库首页点 **Add file → Upload files**。  
-3. 打开本机 `D:\CAD作业\Capstone_GroupX`，选中里面的 **四个目录（`CAD_Models`、`Python_Scripts`、`Output_Data`、`Documentation`）和 `README.md`** 一起拖进上传框（不要把外层的 `Capstone_GroupX` 文件夹拖进去，否则会多套一层）→ 等上传完 → Commit message 填 `feat: add T3 factory layout generator and dxf audit` → **Commit changes**。  
+2. 后续更新（T3 布局 + T4 提取等新增文件）：在仓库首页点 **Add file → Upload files**。  
+3. 打开本机 `D:\CAD作业\Capstone_GroupX`，选中里面的 **四个目录（`CAD_Models`、`Python_Scripts`、`Output_Data`、`Documentation`）和 `README.md`** 一起拖进上传框（不要把外层的 `Capstone_GroupX` 文件夹拖进去，否则会多套一层）→ 等上传完 → Commit message 填 `feat: add T3/T4 layout generator, extractor and factory data` → **Commit changes**。  
 4. 打开仓库确认顶层仍是 4 个目录 + README，且目录名一字不差：`CAD_Models/`、`Python_Scripts/`、`Output_Data/`、`Documentation/`；新文件路径正确即可。
 
 > H57 备份包：`D:\CAD作业\Capstone_GroupX_h57_plan.zip`（H57 快照，约 900 KB，不再随 T3 更新；最终 ZIP 由 T12 重新打包）。  
@@ -38,7 +38,7 @@ WBS 截图：https://github.com/ice06cream/capstone_c3_digital_twin/blob/main/Do
 | H57 今晚 | 角色分工表 | `Documentation/team_roles.md` | 已填：人人人人人组；郭 P1/R1、全 P2/R2、李 P3/R3、王 P4/R4、丁 P5/R5（组长） |
 | H57 今晚 | Project 看板（可选） | GitHub Projects | 待建（建仓库后按 `wbs.md` 建列与卡片） |
 | W15–W16 | 工厂布局 DXF + audit（T3） | `Python_Scripts/layout_generator.py`、`CAD_Models/factory_layout.dxf`、`Output_Data/logs/cad_update_audit.json`、`Documentation/evidence/layout_preview.png` | **已完成**：37/37 检查 PASS、DXF audit 0 错误；待上传 GitHub |
-| W15–W16 | 数据提取结果 | `Output_Data/factory_data.json` | 待实现（T4） |
+| W15–W16 | 数据提取结果（T4） | `Python_Scripts/dxf_extractor.py`、`domain_model.py`、`factory_rules.py`、`Output_Data/factory_data.json`、`Output_Data/logs/extraction_audit.json` | **已完成**：32/32 检查 PASS、60/60 实体几何一致、21/21 传感器关联、13/13 任务引用一致；待上传 GitHub |
 | W15–W16 | 导航与 A\* 工艺路线 | `Output_Data/robot_path.csv`、`process_route_astar.csv`、日志 | 待实现（T5/T6） |
 | W15–W16 | MQTT 与重规划证据 | `Output_Data/mqtt_session.json`、`sensor_log.csv`、`reroute_log.csv`、`logs/*` | 待实现（T7/T8） |
 | W15–W16 | 控制台与验证 | `Python_Scripts/dashboard.py`、`validate_system.py`、`validation_report.txt`、`Documentation/evidence/*` | 待实现（T9–T11） |
