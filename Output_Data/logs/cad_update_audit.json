@@ -1,0 +1,273 @@
+{
+  "schema_version": "v1.0",
+  "artifact": "factory_layout_audit",
+  "generated_at": "2026-12-24T05:27:10Z",
+  "group_name": "人人人人人组",
+  "project_object": "box",
+  "author_role": "P1/R1",
+  "generator": {
+    "script": "Python_Scripts/layout_generator.py",
+    "dxf_version": "R2018",
+    "ezdxf_version": "1.4.5"
+  },
+  "dxf": {
+    "path": "CAD_Models/factory_layout.dxf",
+    "size_bytes": 107203,
+    "sha256": "f7a7325a7e82063d0f3cc501937a3039104f3979d40fef7732506d8f88d3bf61",
+    "insunits": 4,
+    "audit_errors": 0,
+    "audit_fixes": 0
+  },
+  "summary": {
+    "floor": {
+      "width_mm": 7000.0,
+      "height_mm": 6000.0,
+      "unit": "mm"
+    },
+    "machine_count": 7,
+    "port_count": 7,
+    "sensor_count": 21,
+    "obstacle_count": 7,
+    "task_count": 13,
+    "aisle_count": 3,
+    "label_count": 20,
+    "layer_count": 13,
+    "machine_ids": [
+      "CMM_01",
+      "CNC_01",
+      "CNC_02",
+      "CNC_03",
+      "CNC_04",
+      "FINISHED_CONVEYOR",
+      "RAW_BUFFER"
+    ],
+    "task_ids": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13"
+    ],
+    "thresholds": {
+      "temperature": {
+        "unit": "deg_c",
+        "warning": 70.0,
+        "alarm": 80.0
+      },
+      "vibration": {
+        "unit": "mm/s",
+        "warning": 4.5,
+        "alarm": 7.0
+      },
+      "status": {
+        "states": [
+          "idle",
+          "running",
+          "fault"
+        ],
+        "warning": null,
+        "alarm": null
+      }
+    }
+  },
+  "checks": [
+    {
+      "check_id": "dxf_file_exists",
+      "passed": true,
+      "detail": "107203 bytes, sha256=f7a7325a7e82063d..."
+    },
+    {
+      "check_id": "dxf_audit_zero_errors",
+      "passed": true,
+      "detail": "0 errors, 0 fixes"
+    },
+    {
+      "check_id": "floor_dimensions_7000x6000_mm",
+      "passed": true,
+      "detail": "bbox=(0,0)-(7000,6000) mm"
+    },
+    {
+      "check_id": "safety_zone_inside_floor",
+      "passed": true,
+      "detail": "bbox=(100,100)-(6900,5900) mm"
+    },
+    {
+      "check_id": "machine_count_is_7",
+      "passed": true,
+      "detail": "7 machine entities, 7 unique ids"
+    },
+    {
+      "check_id": "machine_ids_complete",
+      "passed": true,
+      "detail": "ids=['CMM_01', 'CNC_01', 'CNC_02', 'CNC_03', 'CNC_04', 'FINISHED_CONVEYOR', 'RAW_BUFFER']"
+    },
+    {
+      "check_id": "machine_geometry_matches_xdata_7_of_7",
+      "passed": true,
+      "detail": "7/7"
+    },
+    {
+      "check_id": "machines_inside_floor_7_of_7",
+      "passed": true,
+      "detail": "7/7"
+    },
+    {
+      "check_id": "port_count_is_7",
+      "passed": true,
+      "detail": "7 port entities, 7 unique ids"
+    },
+    {
+      "check_id": "port_machine_association_7_of_7",
+      "passed": true,
+      "detail": "7/7 on machine boundary and payload consistent"
+    },
+    {
+      "check_id": "sensor_count_is_21",
+      "passed": true,
+      "detail": "21 sensor entities"
+    },
+    {
+      "check_id": "sensor_ids_unique",
+      "passed": true,
+      "detail": "21 unique ids"
+    },
+    {
+      "check_id": "sensor_machine_association_21_of_21",
+      "passed": true,
+      "detail": "21/21 markers inside correct machine; each machine has 3 types=True"
+    },
+    {
+      "check_id": "sensor_thresholds_match_spec",
+      "passed": true,
+      "detail": "21/21 (temperature 70/80 deg_c; vibration 4.5/7.0 mm/s; status no threshold)"
+    },
+    {
+      "check_id": "obstacle_count_is_7",
+      "passed": true,
+      "detail": "7 obstacle entities"
+    },
+    {
+      "check_id": "obstacle_ids_complete",
+      "passed": true,
+      "detail": "ids=['OBST_01', 'OBST_02', 'OBST_03', 'OBST_04', 'OBST_05', 'OBST_06', 'OBST_07']"
+    },
+    {
+      "check_id": "obstacle_geometry_matches_xdata_7_of_7",
+      "passed": true,
+      "detail": "7/7"
+    },
+    {
+      "check_id": "obstacles_inside_floor_7_of_7",
+      "passed": true,
+      "detail": "7/7"
+    },
+    {
+      "check_id": "no_machine_overlap_0_pairs",
+      "passed": true,
+      "detail": "0 overlapping machine pairs"
+    },
+    {
+      "check_id": "machine_min_gap_ge_400_mm",
+      "passed": true,
+      "detail": "min clear gap = 600.0 mm (threshold 400 mm)"
+    },
+    {
+      "check_id": "no_obstacle_machine_overlap_0_pairs",
+      "passed": true,
+      "detail": "0 overlapping obstacle-machine pairs"
+    },
+    {
+      "check_id": "obstacle_keep_out_no_machine_overlap_0_pairs",
+      "passed": true,
+      "detail": "0 keep-out zone-machine overlaps"
+    },
+    {
+      "check_id": "no_obstacle_overlap_0_pairs",
+      "passed": true,
+      "detail": "0 overlapping obstacle pairs"
+    },
+    {
+      "check_id": "task_count_is_13",
+      "passed": true,
+      "detail": "13 task entities, 13 unique ids"
+    },
+    {
+      "check_id": "task_ids_complete",
+      "passed": true,
+      "detail": "ids=['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08', 'T09', 'T10', 'T11', 'T12', 'T13']"
+    },
+    {
+      "check_id": "task_port_references_13_of_13",
+      "passed": true,
+      "detail": "13/13 consistent port/source/target references"
+    },
+    {
+      "check_id": "task_prerequisites_valid_and_acyclic",
+      "passed": true,
+      "detail": "13/13 valid prerequisite lists; acyclic=True"
+    },
+    {
+      "check_id": "task_prerequisites_match_reference",
+      "passed": true,
+      "detail": "reference direct-to-finished variant (T05-T08 <- T01-T04; T09 <- T05-T08; T10-T13 <- T01-T04)"
+    },
+    {
+      "check_id": "task_markers_clear_of_machines_and_obstacles_13_of_13",
+      "passed": true,
+      "detail": "13/13 markers clear by >=5 mm"
+    },
+    {
+      "check_id": "label_count_is_20",
+      "passed": true,
+      "detail": "20 labels (7 machine + 13 task)"
+    },
+    {
+      "check_id": "labels_inside_floor_20_of_20",
+      "passed": true,
+      "detail": "20/20 label boxes inside floor"
+    },
+    {
+      "check_id": "labels_no_overlap_20_of_20",
+      "passed": true,
+      "detail": "0 overlapping label pairs: []"
+    },
+    {
+      "check_id": "aisle_count_is_3",
+      "passed": true,
+      "detail": "3 aisle centerlines"
+    },
+    {
+      "check_id": "xdata_json_roundtrip_60_of_60",
+      "passed": true,
+      "detail": "60/60 core entities decoded; invalid_json=0; unknown_kind=0; labels=20"
+    },
+    {
+      "check_id": "required_layers_present",
+      "passed": true,
+      "detail": "11 required layers; missing=[]"
+    },
+    {
+      "check_id": "units_mm_insunits_4",
+      "passed": true,
+      "detail": "$INSUNITS=4 (4=mm)"
+    },
+    {
+      "check_id": "a4_layout_configured",
+      "passed": true,
+      "detail": "paper=297.0x210.0 mm, viewports=2"
+    }
+  ],
+  "check_count": 37,
+  "passed_count": 37,
+  "failed_count": 0,
+  "failures": [],
+  "overall": "PASS"
+}

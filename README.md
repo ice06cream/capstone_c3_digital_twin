@@ -4,16 +4,16 @@
 > 组名：**人人人人人组**　组长：**丁**（兼 P5/R5）  
 > 成员与岗位：郭 P1/R1 · 全 P2/R2 · 李 P3/R3 · 王 P4/R4 · 丁 P5/R5  
 > 仓库链接：<https://github.com/ice06cream/capstone_c3_digital_twin>  
-> 当前状态：**H57 立项材料已上传 GitHub（README + WBS 截图 + 角色分工表 + 四目录），可提交仓库链接**；W15–W16 按 WBS 推进脚本、联调与最终交付。  
+> 当前状态：**H57 立项材料已上传 GitHub（README + WBS 截图 + 角色分工表 + 四目录）；T3 工厂布局 DXF 已生成并通过 37/37 审计（本地 `D:\CAD作业\Capstone_GroupX`，待上传 GitHub）**；W15–W16 按 WBS 推进 T4–T12 脚本、联调与最终交付。  
 
 ## 1. 项目一句话
 
 用 **DXF 工厂布局 + 数据提取 + Dijkstra 场内导航 + A\* 工艺路线优化 + MQTT 实时监控与告警重规划 + Flask 控制台**，为箱体加工产线做一个会随传感器数据变化的数字孪生车间。
 
-> 项目对象：**箱体**。参考工艺主线：毛坯入库 → CNC 加工箱体 → CMM 检测 → 成品输送（是否每件箱体都必须经 CMM 检测，在 T2 范围锁定）。  
+> 项目对象：**箱体**。参考工艺主线：毛坯入库 → CNC 加工箱体 → CMM 检测 → 成品输送。箱体是否每件都必须经 CMM 检测仍需向老师确认；**当前布局暂按参考口径 A 生成**：CNC 可直接去成品输送（T10–T13 仅依赖 T01–T04）；若老师要求全检，只改 `TASKS` 的 `prerequisites` 并重跑。  
 > 技术参考：<https://cad.qr4t.cn/capstone/task3/>（公开参考实现，仅借鉴结构、口径与验收思路；所有数字为样例，不是老师评分标准，也不代表本组结果）。
 
-## 2. 参考规模（T2 待老师确认）
+## 2. 参考规模（当前已按此口径生成 T3 布局；老师若要求调整再改参数）
 
 | 项目 | 参考口径（样例） | 说明 |
 |---|---|---|
@@ -60,7 +60,8 @@ capstone_c3_digital_twin/   # GitHub 仓库根目录（建议名）
 | [`Documentation/deliverables.md`](Documentation/deliverables.md) | 交付物链接索引、H57 提交文案、无 GitHub 时的上传步骤 |
 | [`Documentation/prompt_log.md`](Documentation/prompt_log.md) | Prompt Log（从第一次使用 AI 起记录） |
 | [`Documentation/mqtt_spec.md`](Documentation/mqtt_spec.md) | MQTT 主题 / 消息 / Broker 模式规范（草案） |
-| [`Documentation/data_spec.md`](Documentation/data_spec.md) | 数据规范与目录映射（草案） |
+| [`Documentation/data_spec.md`](Documentation/data_spec.md) | 数据规范、DXF/XDATA 字段约定与目录映射 |
+| [`Documentation/evidence/layout_preview.png`](Documentation/evidence/layout_preview.png) | T3 工厂布局渲染预览（源文件 `layout_preview.svg`） |
 | `Documentation/capstone3_report.pdf` | 最终 Capstone Report PDF（W16 前生成，含双语标题 + Prompt Log） |
 
 ## 6. 运行方式（W15 起逐步补齐）
@@ -86,7 +87,7 @@ py -3.12 Python_Scripts/run_digital_twin.py --mode full --broker-host 127.0.0.1 
 py -3.12 Python_Scripts/dashboard.py
 ```
 
-> 以上入口为计划接口，脚本随 WBS 的 T3–T11 逐步实现；当前阶段（H57）先交计划：仓库骨架 + README + WBS 截图 + 角色分工表。
+> **当前进度**：T3 已实现——`Python_Scripts/layout_generator.py` 生成 `CAD_Models/factory_layout.dxf`、`Output_Data/logs/cad_update_audit.json`（37/37 PASS，DXF audit 0 errors）与 `Documentation/evidence/layout_preview.svg` / `.png`；XDATA 约定见 `Documentation/data_spec.md` 第 2.1 节。其余入口（`dxf_extractor.py`、`run_digital_twin.py`、`dashboard.py` 等）随 T4–T11 逐步补齐。
 
 ## 7. 交付提醒
 

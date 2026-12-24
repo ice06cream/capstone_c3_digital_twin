@@ -1,18 +1,18 @@
 # 交付物索引（H57 今晚可交成一串链接）
 
 > 用法：GitHub 仓库建好后，把 `待补` 换成实际链接；H57 今晚只需要“仓库链接 + WBS 截图 + 角色分工表”，可直接复制下面“提交文案”发到提交入口/群里。  
-> 当前（2026-12-24）：GitHub 空仓库已创建：<https://github.com/ice06cream/capstone_c3_digital_twin>；本地骨架、README、WBS 截图、角色分工表已就绪，按第 0 节把文件上传进去即可。  
+> 当前（2026-12-24）：GitHub 仓库已创建并上传 H57 材料：<https://github.com/ice06cream/capstone_c3_digital_twin>；本地项目已迁至 `D:\CAD作业\Capstone_GroupX`，T3 工厂布局已生成并通过 37/37 审计，后续按第 0 节把新增文件上传到仓库。  
 > 最终 W16（H63）前仍按 H57 要求补 ZIP + Capstone Report PDF（双语标题 + Prompt Log）。
 
 ## 0. 还没有 GitHub 链接时，先做这 4 步
 
-1. **仓库已创建**：<https://github.com/ice06cream/capstone_c3_digital_twin>（Public，空仓库，默认分支 `main`）。本机文件夹仍叫 `Capstone_GroupX/`（只是本地目录名，不用改）。  
-2. 在仓库首页 Quick setup 框里点蓝色链接 **uploading an existing file**（或 **Add file → Upload files**）。  
-3. 打开本机 `C:\Users\DingQian\Documents\Default Project\Capstone_GroupX`，选中里面的 **四个目录（`CAD_Models`、`Python_Scripts`、`Output_Data`、`Documentation`）和 `README.md`** 一起拖进上传框（不要把外层的 `Capstone_GroupX` 文件夹拖进去，否则会多套一层；`wbs.png` 必须在 `Documentation/` 下）→ 等上传完 → Commit message 填 `chore: add H57 project plan package` → **Commit changes**。  
-4. 打开仓库确认顶层直接看到这四个目录 + README，且目录名一字不差：`CAD_Models/`、`Python_Scripts/`、`Output_Data/`、`Documentation/`；README 里的仓库链接已填好，直接复制下面文案提交。
+1. **仓库已创建并已上传 H57 材料**：<https://github.com/ice06cream/capstone_c3_digital_twin>（Public，默认分支 `main`，当前 2 个 commit）。本机项目位于 `D:\CAD作业\Capstone_GroupX\`。  
+2. 后续更新（如 T3 新增的脚本/DXF/审计/预览）：在仓库首页点 **Add file → Upload files**。  
+3. 打开本机 `D:\CAD作业\Capstone_GroupX`，选中里面的 **四个目录（`CAD_Models`、`Python_Scripts`、`Output_Data`、`Documentation`）和 `README.md`** 一起拖进上传框（不要把外层的 `Capstone_GroupX` 文件夹拖进去，否则会多套一层）→ 等上传完 → Commit message 填 `feat: add T3 factory layout generator and dxf audit` → **Commit changes**。  
+4. 打开仓库确认顶层仍是 4 个目录 + README，且目录名一字不差：`CAD_Models/`、`Python_Scripts/`、`Output_Data/`、`Documentation/`；新文件路径正确即可。
 
-> 如果今晚来不及建仓库：根目录已备好临时备份 `Capstone_GroupX_h57_plan.zip`（与当前文件夹一致，约 888 KB），可先发老师确认；但 H57 要求仓库链接，最终仍要补 GitHub。  
-> 说明：本机当前没有 `git` 命令，用 GitHub 网页拖拽上传最省事；后续装 Git 后再用命令行推送。
+> H57 备份包：`D:\CAD作业\Capstone_GroupX_h57_plan.zip`（H57 快照，约 900 KB，不再随 T3 更新；最终 ZIP 由 T12 重新打包）。  
+> 说明：本机当前没有 `git` 命令，用 GitHub 网页拖拽上传最省事；后续如安装 Git 可改用命令行推送。
 
 ## 1. H57 今晚提交文案（模板）
 
@@ -33,11 +33,11 @@ WBS 截图：https://github.com/ice06cream/capstone_c3_digital_twin/blob/main/Do
 
 | 阶段 | 交付物 | 仓库位置 | 状态 |
 |---|---|---|---|
-| H57 今晚 | GitHub 仓库（四目录一字不差）+ README | 仓库根目录 | 本地骨架已建；**待建远端仓库并上传** |
+| H57 今晚 | GitHub 仓库（四目录一字不差）+ README | 仓库根目录 | **已建并上传 H57 材料**：<https://github.com/ice06cream/capstone_c3_digital_twin> |
 | H57 今晚 | WBS 截图（≥8 任务 + 4 里程碑 + 工时） | `Documentation/wbs.png` | **已生成**（源文件 `Documentation/wbs.html`，12 任务 / 4 里程碑 / 50h） |
 | H57 今晚 | 角色分工表 | `Documentation/team_roles.md` | 已填：人人人人人组；郭 P1/R1、全 P2/R2、李 P3/R3、王 P4/R4、丁 P5/R5（组长） |
 | H57 今晚 | Project 看板（可选） | GitHub Projects | 待建（建仓库后按 `wbs.md` 建列与卡片） |
-| W15–W16 | 工厂布局 DXF + audit | `CAD_Models/factory_layout.dxf`、`Output_Data/logs/cad_update_audit.json` | 待实现（T3） |
+| W15–W16 | 工厂布局 DXF + audit（T3） | `Python_Scripts/layout_generator.py`、`CAD_Models/factory_layout.dxf`、`Output_Data/logs/cad_update_audit.json`、`Documentation/evidence/layout_preview.png` | **已完成**：37/37 检查 PASS、DXF audit 0 错误；待上传 GitHub |
 | W15–W16 | 数据提取结果 | `Output_Data/factory_data.json` | 待实现（T4） |
 | W15–W16 | 导航与 A\* 工艺路线 | `Output_Data/robot_path.csv`、`process_route_astar.csv`、日志 | 待实现（T5/T6） |
 | W15–W16 | MQTT 与重规划证据 | `Output_Data/mqtt_session.json`、`sensor_log.csv`、`reroute_log.csv`、`logs/*` | 待实现（T7/T8） |
