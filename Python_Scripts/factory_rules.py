@@ -78,6 +78,40 @@ FACTORY_RULES: dict[str, Any] = {
 }
 
 
+# T8 告警 + 热区排除 + 重规划规则（P4/R4 使用；阈值仍只取 THRESHOLDS / classify_reading）。
+# 注意：不要把本字典并进 FACTORY_RULES —— FACTORY_RULES 会被 dxf_extractor 原样写入 factory_data.json，
+# 新增键会让 T4 产物与当前数据不一致；T8 规则只在本模块维护，T8/T9 从这里读取。
+ALARM_REROUTE_RULES: dict[str, Any] = {
+    "hot_zone_margin_mm": 200.0,  # 热区 = 告警机台物理矩形外扩 200 mm；告警后本次任务内保持隔离
+    "substitute_rule": "nearest_healthy_cnc_by_center_distance",
+    "substitute_candidate_prefix": "CNC_",
+    "trigger_edge_only": True,  # 同一传感器持续 ALARM 只在 NORMAL/WARNING -> ALARM 跳变时触发一次告警事件
+    "robot_id": "R001",
+    "reroute_algorithm": "Dijkstra",
+    "alarm_level": "ALARM",
+    "reroute_level": "REROUTED",
+    "warning_level": "WARNING",
+    "normal_level": "NORMAL",
+    "reasons": {
+        "temperature": "temperature_overlimit",
+        "vibration": "vibration_overlimit",
+        "status_fault": "machine_fault",
+    },
+}
+
+
+def alarm_reason_for(sensor_type: str, value: Any) -> str:
+    """把触发 ALARM 的传感器读数映射为告警原因代码（lower_snake_case）。"""
+    if sensor_type == "status":
+        return str(ALARM_REROUTE_RULES["reasons"]["status_fault"])
+    if sensor_type == "temperature":
+        return str(ALARM_REROUTE_RULES["reasons"]["temperature"])
+    if sensor_type == "vibration":
+        return str(ALARM_REROUTE_RULES["reasons"]["vibration"])
+    _ = value
+    return "unknown_alarm"
+
+
 def thresholds_for_sensor(sensor_type: str) -> dict[str, Any]:
     """按传感器类型返回阈值配置；未知类型抛 KeyError。"""
     if sensor_type not in THRESHOLDS:

@@ -14,7 +14,7 @@
 | P1 / R1 CAD / 图纸 | 工厂布局 DXF：7000×6000 mm、7 机 / 21 传感器 / 7 障碍 / 13 任务点、安全区/通道、GB/T 图层 + A4 图框 + 标题栏 + DXF audit | `CAD_Models/factory_layout.dxf` + `Output_Data/logs/cad_update_audit.json` + 布局审计/渲染输出 | A 工厂布局 CAD 工程师 | CAD 建模负责人 |
 | P2 / R2 数据提取 | DXF/XDATA 提取 + 工厂规则（阈值、载荷、安全）：`dxf_extractor.py`、`domain_model.py`、`factory_rules.py`；21/21 传感器-机台关联 | `Output_Data/factory_data.json` + 空间关联/提取审计输出 | B 数据提取与工厂规则工程师 | Python 开发负责人（部分） |
 | P3 / R3 数据组织 | 运动学（2-DOF FK/IK）+ **Dijkstra 场内导航** + RAPID 导出 + **A\* 工艺路线/加工顺序**；算法边界：Dijkstra 只导航，A* 只排工序 | `Output_Data/robot_path.csv` + `robot_program.mod` + `logs/kinematics_validation.json`、`paths_initial.json`、`paths_final.json`、`planner_stats.json` + `process_route_astar.csv` | C 运动学、Dijkstra 导航与 A* 工艺路线工程师 | Python 开发负责人（部分） |
-| P4 / R4 MQTT 通信 | MQTT 传输（传感器 + 机器人位姿）+ 告警阈值判定 + 热区排除 + 全任务 Dijkstra 重规划（保留 revision） | `Documentation/mqtt_spec.md` + `Output_Data/sensor_log.csv`、`reroute_log.csv`、`mqtt_session.json`、`logs/events.json`、`logs/mission_summary.json`、`logs/robot_position_log.csv` | D MQTT 与告警重规划工程师 | Python 开发负责人（部分） |
+| P4 / R4 MQTT 通信 | MQTT 传输（传感器 + 机器人位姿）+ 告警阈值判定 + 热区排除 + 全任务 Dijkstra 重规划（保留 revision；本组实测 2 告警 / RR-01～RR-10） | `Python_Scripts/mqtt_transport.py`、`alarm_reroute.py` + `Documentation/mqtt_spec.md` + `Output_Data/sensor_log.csv`、`reroute_log.csv`、`mqtt_session.json`、`logs/events.json`、`logs/reroute_paths.json`、`logs/mission_summary.json`、`logs/robot_position_log.csv` | D MQTT 与告警重规划工程师 | Python 开发负责人（部分） |
 | P5 / R5 管道 / 看板集成 | 应用服务/后端 API + Flask 控制台/GUI + 参数化图形 + 系统验证 + 演示证据 + 汇总提交 | `Python_Scripts/application_service.py`、`dashboard.py`、`validate_system.py`、`gui/` + `validation_report.txt` + 三态截图/演示视频 + `Documentation/capstone3_report.pdf` | E 仪表板、GUI 与系统验证工程师 | 组长/架构师 + Python 开发负责人（部分） |
 | AI（不设岗） | 文档、汇报、测试自动化 | README、Prompt Log、报告、检查清单 | — | H57“文档/展示负责人”仅参考；`team_division.docx` 也写明文档/测试由 AI 承担 |
 
@@ -35,10 +35,10 @@
 | T2 | C3 范围锁定与验收清单 | P5/R5 | 全员 | 2h | 一页纸：规模（7 机 / 21 传感器 / 7 障碍 / 13 任务，待确认）、算法边界（Dijkstra 导航 / A* 工序）、阈值、MQTT 主题字段、演示脚本 | — |
 | T3 | 工厂布局 DXF 与 DXF audit | P1/R1 | P2 | 5h | `CAD_Models/factory_layout.dxf`（7000×6000 mm；7 机 / 21 传感器 / 7 障碍 / 13 任务点；GB/T 图层、A4 图框、标题栏、标签无重叠）+ `Output_Data/logs/cad_update_audit.json` + 布局渲染/审计输出 | T2 |
 | T4 | DXF/XDATA 提取 + `factory_data.json` + 工厂规则 | P2/R2 | P1 | 4h | `Python_Scripts/dxf_extractor.py`、`domain_model.py`、`factory_rules.py`；`Output_Data/factory_data.json`；21/21 传感器-机台关联；阈值 70/80 °C、4.5/7.0 mm/s；字段/几何与 DXF 一致 | T3 |
-| T5 | 运动学 + Dijkstra 场内导航 + RAPID 导出 | P3/R3 | P2/P5 | 8h | `Python_Scripts/kinematics.py`、`path_planner.py`；`Output_Data/robot_path.csv`（13 条路径、170 航点、最小间隙 ≥60 mm、最大绕行比 <3、algorithm 全为 Dijkstra）；`robot_program.mod`（增强/看要求）；`logs/kinematics_validation.json`、`paths_initial.json`、`paths_final.json`、`planner_stats.json` | T4 |
+| T5 | 运动学 + Dijkstra 场内导航 + RAPID 导出 | P3/R3 | P2/P5 | 8h | `Python_Scripts/kinematics.py`、`path_planner.py`；`Output_Data/robot_path.csv`（13 条路径全部通过，本组实测 62 航点；最小间隙 ≥60 mm、最大绕行比 <3、algorithm 全为 Dijkstra）；`robot_program.mod`（增强/看要求）；`logs/kinematics_validation.json`、`paths_initial.json`、`paths_final.json`、`planner_stats.json` | T4 |
 | T6 | A* 工艺路线 / 加工顺序优化 | P3/R3 | P2/P5 | 4h | 13 条搬运/工序任务；工艺先后约束（毛坯→CNC→CMM/成品）；目标 = 总搬运路径最短；`process_route_astar.csv` + 基线 vs A* 对比（总长度、节省 %、展开节点）+ GUI 页签数据；**A* 不用于场内寻路** | T5 |
 | T7 | MQTT 传输与消息规范 | P4/R4 | P3/P5 | 4h | `Python_Scripts/mqtt_transport.py`；`Documentation/mqtt_spec.md`；主题/QoS/消息格式（传感器 + 机器人位姿）；`Output_Data/mqtt_session.json`；真实 MQTT 会话的发布=接收证据（不能只靠 GUI 进程内回放） | T4, T5 |
-| T8 | 告警判定 + 热区排除 + 全任务重规划 | P4/R4 | P3/P5 | 6h | 阈值分级 NORMAL/WARNING/ALARM/REROUTED；参考场景 CNC_02 超温 + CNC_04 FAULT（待确认）；RR-01～RR-06 保留 revision；热区排除后全任务 Dijkstra 重算，受影响旧路径全部避开热区；`Output_Data/sensor_log.csv`、`reroute_log.csv`、`logs/events.json`、`logs/mission_summary.json`、`logs/robot_position_log.csv` | T5, T6, T7 |
+| T8 | 告警判定 + 热区排除 + 全任务重规划 | P4/R4 | P3/P5 | 6h | 阈值分级 NORMAL/WARNING/ALARM/REROUTED；本组实测 CNC_02 超温 + CNC_04 fault → 2 条告警（ALM-01/02）；热区 = 机台矩形外扩 200 mm、任务内持续隔离；2 轮 revision 各 13 条任务全量 Dijkstra 重算（A* 不参与寻路）、RR-01～RR-10（改派 6 + 热区避让 4），受影响旧路径全部避开热区；`Output_Data/sensor_log.csv`、`reroute_log.csv`、`logs/events.json`、`logs/reroute_paths.json`、`logs/mission_summary.json`、`logs/robot_position_log.csv`、任务会话 `mqtt_session.json` | T5, T6, T7 |
 | T9 | 应用服务 / 后端 API 与状态缓存 | P5/R5 | P4/P3 | 3h | `Python_Scripts/application_service.py`（plan_initial / validate_kinematics / run_mission / handle_reroute）；状态缓存/API；可重复运行、退出码 0、无残留线程/锁 | T6, T8 |
 | T10 | Dashboard / Flask 控制台 | P5/R5 | P1/P3/P4 | 6h | 页签：概览与设备状态、任务与 Dijkstra 路径、传感器趋势、告警与重规划日志、验证证据、A* 工艺路线；（增强：参数化图形页、角色页）；设备状态/路径/趋势/日志渲染正确 | T6, T9 |
 | T11 | 端到端联调 + 系统验证 + 演示证据 | P5/R5 | 全员 | 4h | `Python_Scripts/validate_system.py`；正常 + 边界（Broker 断线/超时/坏字段/不可达目标/空任务）测试；重复运行与清理；`Output_Data/logs/validation_summary.json` + `validation_report.txt`；三态截图/演示视频（增强） | T7–T10 |
@@ -49,8 +49,8 @@
 | 里程碑 | 判定标准 | 时间点（建议） | 依赖 |
 |---|---|---|---|
 | M1 立项与骨架 | GitHub 仓库链接 + WBS 截图（≥8 任务 + 4 里程碑 + 工时）+ 角色分工表提交 | H57 当晚 | T1, T2 |
-| M2 数据与导航基线冻结 | DXF audit 0 错误；`factory_data.json` 21/21 关联；13 条 Dijkstra 路径（170 航点、间隙 ≥60 mm、绕行比 <3）通过；A* 工序顺序与基线对比产出 | W15 中段 | T3–T6 |
-| M3 实时监控与告警重规划跑通 | 真实 MQTT 发布=接收；约 30 s mission 日志；告警 → 热区排除 → 全任务 Dijkstra 重规划（参考样例：2 告警 / 6 重规划），revision 保留 | W15 末 | T7–T9 |
+| M2 数据与导航基线冻结 | DXF audit 0 错误；`factory_data.json` 21/21 关联；13 条 Dijkstra 路径全部通过（本组实测 62 航点、间隙 ≥60 mm、绕行比 <3）；A* 工序顺序与基线对比产出 | W15 中段 | T3–T6 |
+| M3 实时监控与告警重规划跑通 | 真实 MQTT 发布=接收（T8 任务会话 155/155）；4 个传感器快照（84 行）+ 67 行位姿日志（mission_t_s 0–16.9 s）；告警 → 热区排除 → 全任务 Dijkstra 重规划（本组实测：2 告警 / 10 条 RR / 2 条重规划批次消息），revision 保留 | W15 末 | T7–T9 |
 | M4 端到端演示与交付 | Flask GUI/API 可演示 + 验证报告（写真实通过/失败数）+ 双语标题报告 PDF（含 Prompt Log）+ ZIP | W16 H63 前 | T10–T12 |
 
 ## 3. 工时与角色负荷提示
@@ -65,7 +65,7 @@
 
 - [ ] DXF：7 机 / 21 传感器 / 7 障碍 / 13 任务计数准确；DXF audit 0 错误；图层/图框/标题栏/标签无重叠。
 - [ ] 数据：`factory_data.json` 字段完整；21/21 传感器-机台关联正确；与 DXF/XDATA 一致；提取脚本可重复运行。
-- [ ] 运动学：30 点 IK 往返、6/6 不可达拒绝、7/7 装载口、170/170 航点 PASS（按我们最终规模调整目标数）。
+- [ ] 运动学：30 点 IK 往返、6/6 不可达拒绝、7/7 装载口 PASS；路径航点全部通过（本组实测 62 航点，不照抄参考样例的 170 航点）。
 - [ ] Dijkstra：13 条路径避障；最小间隙 ≥60 mm；最大绕行比 <3；`algorithm` 列全部 Dijkstra（Dijkstra-only）。
 - [ ] A*：13 个任务全部满足先后约束；总搬运路径长度低于基线；A* 未用于场内导航；页签/CSV 有基线与优化对比。
 - [ ] MQTT：真实 broker 会话（paho + broker）发布=接收；传感器与机器人位姿消息字段符合 `mqtt_spec.md`；保留会话日志。

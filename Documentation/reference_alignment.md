@@ -30,11 +30,11 @@ H57 只给了大方向：
 | 数据提取 | DXF/XDATA → `factory_data.json`；**21/21 传感器-机台关联正确**；字段/几何与 DXF 一致 | 工厂规则：阈值、载荷、安全规则 |
 | 传感器 | 每台机器 3 类：**status / temperature / vibration**；共 21 个 | 温度 warning 70 °C / alarm 80 °C；振动 warning 4.5 / alarm 7.0 mm/s |
 | 机器人运动学 | 2-DOF FK/IK、不可达拒绝；30 点 IK 往返、6/6 不可达拒绝、7/7 装载口 PASS | 我们最初完全没排这项 |
-| 场内导航 | **只用 Dijkstra**：栅格搜索 + string pulling；13 条路径、170 航点；最小间隙 ≥60 mm；最大绕行比 <3 | `robot_path.csv` 的 algorithm 列必须全是 Dijkstra |
+| 场内导航 | **只用 Dijkstra**：栅格搜索 + string pulling；13 条路径（参考样例 170 航点；本组实测 62 航点）；最小间隙 ≥60 mm；最大绕行比 <3 | `robot_path.csv` 的 algorithm 列必须全是 Dijkstra |
 | RAPID 导出 | 生成 FANUC `robot_program.mod`，程序结构/工具/工件/程序点正确，C0/C7 Dijkstra 重算误差 ≤1 mm | 可选/增强项，看老师是否要求 |
 | 工艺路线优化 | **A\***：对 13 条搬运/工序任务排加工顺序；约束是毛坯→CNC→CMM/成品；目标是**总搬运路径最短** | 参考结果：基线 T01→T13 `51,699.26 mm` → A* `37,122.12 mm`，省 `28.2%` |
 | 算法边界 | **Dijkstra 只做场内机器人导航；A\* 只做工艺路线/加工顺序，不用于场内寻路** | 和 Capstone 4 的 A* 同口径，最容易混的一点 |
-| MQTT 与告警 | embedded MQTT 3.1.1 broker + paho；传传感器 + 机器人位姿；参考 mission 30 s、**2 个告警、6 次重规划**、630 行传感器数据、798 次发布=接收 | 告警样例：CNC_02 超温、CNC_04 FAULT；RR-01～RR-06 保留 revision |
+| MQTT 与告警 | embedded MQTT 3.1.1 broker + paho；传传感器 + 机器人位姿；参考 mission 30 s、**2 个告警、6 次重规划**、630 行传感器数据、798 次发布=接收 | 参考样例：CNC_02 超温、CNC_04 FAULT、RR-01～RR-06 保留 revision；**本组 T8 实测**：CNC_02 超温 + CNC_04 fault → 2 告警 / 2 条重规划批次消息 / 10 条 RR（6 改派 + 4 热区避让），84 行传感器日志 + 67 行位姿，155 条发布=接收（sensor 84 + pose 67 + alarm 2 + reroute 2），revision 保留 |
 | 重规划 | 热区排除后**全任务 Dijkstra 重算**；参考：6/6 受影响旧路径全部避开热区，热区间隙 79.12 mm | 不是只把设备标红，是要“真的改路” |
 | Dashboard / GUI | Flask 深色控制台，页签：概览与设备状态 / 任务与 Dijkstra 路径 / 传感器趋势 / 告警与重规划日志 / 验证证据 / 参数化图形 / A* 工艺路线 / 团队分工（2–5 人） | 参考是 **2D DXF + Flask**，不是 3D 大屏 |
 | 演示证据 | 三态截图；演示视频 30 s / 300 帧 / 1280×720；验证报告 + GUI 自动化测试 | 增强项，看时间 |

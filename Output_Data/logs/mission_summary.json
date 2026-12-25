@@ -1,0 +1,1191 @@
+{
+  "schema_version": "v1.0",
+  "artifact": "mission_summary",
+  "generated_at": "2026-12-24T10:11:49Z",
+  "ts": "2026-12-24T10:11:49Z",
+  "author_role": "P4/R4",
+  "group_name": "人人人人人组",
+  "project_object": "box",
+  "mission_id": "mission-20261224T101149Z-f7284c",
+  "scenario_name": "cnc_02_overheat_and_cnc_04_fault",
+  "robot_id": "R001",
+  "alert_levels": [
+    "NORMAL",
+    "WARNING",
+    "ALARM",
+    "REROUTED"
+  ],
+  "hot_zone_margin_mm": 200.0,
+  "hot_machines": [
+    "CNC_02",
+    "CNC_04"
+  ],
+  "hot_zones": [
+    {
+      "hot_zone_id": "HZ_CNC_02",
+      "machine_id": "CNC_02",
+      "margin_mm": 200.0,
+      "x_min_mm": 3100.0,
+      "y_min_mm": 4000.0,
+      "x_max_mm": 4300.0,
+      "y_max_mm": 5200.0,
+      "machine_x_min_mm": 3300.0,
+      "machine_y_min_mm": 4200.0,
+      "machine_x_max_mm": 4100.0,
+      "machine_y_max_mm": 5000.0,
+      "status": "active",
+      "isolation_rule": "active_for_whole_mission_until_manual_reset"
+    },
+    {
+      "hot_zone_id": "HZ_CNC_04",
+      "machine_id": "CNC_04",
+      "margin_mm": 200.0,
+      "x_min_mm": 3100.0,
+      "y_min_mm": 2400.0,
+      "x_max_mm": 4300.0,
+      "y_max_mm": 3600.0,
+      "machine_x_min_mm": 3300.0,
+      "machine_y_min_mm": 2600.0,
+      "machine_x_max_mm": 4100.0,
+      "machine_y_max_mm": 3400.0,
+      "status": "active",
+      "isolation_rule": "active_for_whole_mission_until_manual_reset"
+    }
+  ],
+  "substitutes": [
+    {
+      "failed_machine": "CNC_02",
+      "substitute_machine": "CNC_01",
+      "rule": "nearest_healthy_cnc_by_center_distance",
+      "candidates": [
+        {
+          "machine_id": "CNC_01",
+          "center_distance_mm": 1400.0
+        },
+        {
+          "machine_id": "CNC_03",
+          "center_distance_mm": 2126.029
+        }
+      ]
+    },
+    {
+      "failed_machine": "CNC_04",
+      "substitute_machine": "CNC_03",
+      "rule": "nearest_healthy_cnc_by_center_distance",
+      "candidates": [
+        {
+          "machine_id": "CNC_03",
+          "center_distance_mm": 1400.0
+        },
+        {
+          "machine_id": "CNC_01",
+          "center_distance_mm": 2126.029
+        }
+      ]
+    }
+  ],
+  "revision_count": 2,
+  "revisions": [
+    {
+      "revision": 1,
+      "ts": "2026-12-24T10:11:50Z",
+      "alarm_event_id": "ALM-01",
+      "trigger_machine": "CNC_02",
+      "trigger_reason": "temperature_overlimit",
+      "hot_machines": [
+        "CNC_02"
+      ],
+      "hot_zone_ids": [
+        "HZ_CNC_02"
+      ],
+      "substitutes": [
+        {
+          "failed_machine": "CNC_02",
+          "substitute_machine": "CNC_01",
+          "rule": "nearest_healthy_cnc_by_center_distance",
+          "candidates": [
+            {
+              "machine_id": "CNC_01",
+              "center_distance_mm": 1400.0
+            },
+            {
+              "machine_id": "CNC_04",
+              "center_distance_mm": 1600.0
+            },
+            {
+              "machine_id": "CNC_03",
+              "center_distance_mm": 2126.029
+            }
+          ]
+        }
+      ],
+      "replanned_task_count": 13,
+      "paths_ok_count": 13,
+      "all_paths_ok": true,
+      "algorithm": "Dijkstra",
+      "a_star_used_for_navigation": false,
+      "grid_free_node_count": 11974,
+      "extra_blocker_ids": [
+        "HZ_CNC_02"
+      ],
+      "active_total_length_mm": 47355.887,
+      "active_total_waypoint_count": 64,
+      "active_min_clearance_mm": 78.32,
+      "active_max_detour_ratio": 1.322,
+      "active_min_distance_to_hot_zones_mm": 92.063,
+      "all_active_paths_avoid_hot_zones": true,
+      "affected_count": 3,
+      "affected_task_ids": [
+        "T02",
+        "T06",
+        "T11"
+      ],
+      "reassigned_task_ids": [
+        "T02",
+        "T06",
+        "T11"
+      ],
+      "hot_zone_avoidance_task_ids": [],
+      "path_changed_task_ids": [
+        "T02",
+        "T06",
+        "T11"
+      ],
+      "length_delta_vs_previous_revision_mm": 1678.38,
+      "elapsed_ms": 248.77
+    },
+    {
+      "revision": 2,
+      "ts": "2026-12-24T10:11:51Z",
+      "alarm_event_id": "ALM-02",
+      "trigger_machine": "CNC_04",
+      "trigger_reason": "machine_fault",
+      "hot_machines": [
+        "CNC_02",
+        "CNC_04"
+      ],
+      "hot_zone_ids": [
+        "HZ_CNC_02",
+        "HZ_CNC_04"
+      ],
+      "substitutes": [
+        {
+          "failed_machine": "CNC_02",
+          "substitute_machine": "CNC_01",
+          "rule": "nearest_healthy_cnc_by_center_distance",
+          "candidates": [
+            {
+              "machine_id": "CNC_01",
+              "center_distance_mm": 1400.0
+            },
+            {
+              "machine_id": "CNC_03",
+              "center_distance_mm": 2126.029
+            }
+          ]
+        },
+        {
+          "failed_machine": "CNC_04",
+          "substitute_machine": "CNC_03",
+          "rule": "nearest_healthy_cnc_by_center_distance",
+          "candidates": [
+            {
+              "machine_id": "CNC_03",
+              "center_distance_mm": 1400.0
+            },
+            {
+              "machine_id": "CNC_01",
+              "center_distance_mm": 2126.029
+            }
+          ]
+        }
+      ],
+      "replanned_task_count": 13,
+      "paths_ok_count": 13,
+      "all_paths_ok": true,
+      "algorithm": "Dijkstra",
+      "a_star_used_for_navigation": false,
+      "grid_free_node_count": 11722,
+      "extra_blocker_ids": [
+        "HZ_CNC_02",
+        "HZ_CNC_04"
+      ],
+      "active_total_length_mm": 49942.438,
+      "active_total_waypoint_count": 67,
+      "active_min_clearance_mm": 78.446,
+      "active_max_detour_ratio": 1.269,
+      "active_min_distance_to_hot_zones_mm": 0.783,
+      "all_active_paths_avoid_hot_zones": true,
+      "affected_count": 7,
+      "affected_task_ids": [
+        "T07",
+        "T12",
+        "T11",
+        "T10",
+        "T04",
+        "T08",
+        "T13"
+      ],
+      "reassigned_task_ids": [
+        "T04",
+        "T08",
+        "T13"
+      ],
+      "hot_zone_avoidance_task_ids": [
+        "T07",
+        "T12",
+        "T11",
+        "T10"
+      ],
+      "path_changed_task_ids": [
+        "T07",
+        "T12",
+        "T11",
+        "T10",
+        "T04",
+        "T08",
+        "T13"
+      ],
+      "length_delta_vs_previous_revision_mm": 2586.551,
+      "elapsed_ms": 255.71
+    }
+  ],
+  "alarm_count": 2,
+  "alarms": [
+    {
+      "event_id": "ALM-01",
+      "alarm_id": "ALM-01",
+      "machine_id": "CNC_02",
+      "sensor_id": "cnc_02_temperature",
+      "sensor_type": "temperature",
+      "reason": "temperature_overlimit",
+      "level": "ALARM",
+      "handling_status": "REROUTED",
+      "value": 84.0,
+      "threshold": 80.0,
+      "threshold_warning": 70.0,
+      "unit": "deg_c",
+      "ts": "2026-12-24T10:11:50Z",
+      "tick": 1,
+      "mission_t_s": 1.1,
+      "revision": 1,
+      "hot_zone_id": "HZ_CNC_02",
+      "hot_zone_margin_mm": 200.0,
+      "reroute_ids": [
+        "RR-01",
+        "RR-02",
+        "RR-03"
+      ],
+      "reroute_message_id": "RB-01",
+      "mqtt_topic": "capstone/group5/c3/alarm",
+      "handling_note": "hot zone excluded; all 13 tasks re-planned with Dijkstra; affected tasks rerouted"
+    },
+    {
+      "event_id": "ALM-02",
+      "alarm_id": "ALM-02",
+      "machine_id": "CNC_04",
+      "sensor_id": "cnc_04_status",
+      "sensor_type": "status",
+      "reason": "machine_fault",
+      "level": "ALARM",
+      "handling_status": "REROUTED",
+      "value": "fault",
+      "threshold": null,
+      "threshold_warning": null,
+      "unit": "state",
+      "ts": "2026-12-24T10:11:51Z",
+      "tick": 2,
+      "mission_t_s": 2.1,
+      "revision": 2,
+      "hot_zone_id": "HZ_CNC_04",
+      "hot_zone_margin_mm": 200.0,
+      "reroute_ids": [
+        "RR-04",
+        "RR-05",
+        "RR-06",
+        "RR-07",
+        "RR-08",
+        "RR-09",
+        "RR-10"
+      ],
+      "reroute_message_id": "RB-02",
+      "mqtt_topic": "capstone/group5/c3/alarm",
+      "handling_note": "hot zone excluded; all 13 tasks re-planned with Dijkstra; affected tasks rerouted"
+    }
+  ],
+  "reroute_count": 10,
+  "reroutes": [
+    {
+      "reroute_id": "RR-01",
+      "revision": 1,
+      "ts": "2026-12-24T10:11:50Z",
+      "level": "REROUTED",
+      "alarm_event_id": "ALM-01",
+      "trigger_machine": "CNC_02",
+      "trigger_reason": "temperature_overlimit",
+      "task_id": "T02",
+      "cause": "machine_substitution",
+      "substitute_machine": "CNC_01",
+      "source_before": "RAW_BUFFER",
+      "target_before": "CNC_02",
+      "source_port_before": "PORT_RAW_BUFFER",
+      "target_port_before": "PORT_CNC_02",
+      "source_after": "RAW_BUFFER",
+      "target_after": "CNC_01",
+      "source_port_after": "PORT_RAW_BUFFER",
+      "target_port_after": "PORT_CNC_01",
+      "old_length_mm": 4677.38,
+      "new_length_mm": 3321.668,
+      "length_delta_mm": -1355.712,
+      "old_waypoint_count": 5,
+      "new_waypoint_count": 5,
+      "old_min_distance_to_hot_zone_mm": 0.0,
+      "new_min_distance_to_hot_zone_mm": 800.0,
+      "old_path_entered_hot_zone": true,
+      "new_path_avoided_hot_zone": true,
+      "algorithm": "Dijkstra",
+      "note": "substitute=CNC_01; revision=1"
+    },
+    {
+      "reroute_id": "RR-02",
+      "revision": 1,
+      "ts": "2026-12-24T10:11:50Z",
+      "level": "REROUTED",
+      "alarm_event_id": "ALM-01",
+      "trigger_machine": "CNC_02",
+      "trigger_reason": "temperature_overlimit",
+      "task_id": "T06",
+      "cause": "machine_substitution",
+      "substitute_machine": "CNC_01",
+      "source_before": "CNC_02",
+      "target_before": "CMM_01",
+      "source_port_before": "PORT_CNC_02",
+      "target_port_before": "PORT_CMM_01",
+      "source_after": "CNC_01",
+      "target_after": "CMM_01",
+      "source_port_after": "PORT_CNC_01",
+      "target_port_after": "PORT_CMM_01",
+      "old_length_mm": 1635.751,
+      "new_length_mm": 2996.416,
+      "length_delta_mm": 1360.665,
+      "old_waypoint_count": 4,
+      "new_waypoint_count": 4,
+      "old_min_distance_to_hot_zone_mm": 0.0,
+      "new_min_distance_to_hot_zone_mm": 92.063,
+      "old_path_entered_hot_zone": true,
+      "new_path_avoided_hot_zone": true,
+      "algorithm": "Dijkstra",
+      "note": "substitute=CNC_01; revision=1"
+    },
+    {
+      "reroute_id": "RR-03",
+      "revision": 1,
+      "ts": "2026-12-24T10:11:50Z",
+      "level": "REROUTED",
+      "alarm_event_id": "ALM-01",
+      "trigger_machine": "CNC_02",
+      "trigger_reason": "temperature_overlimit",
+      "task_id": "T11",
+      "cause": "machine_substitution",
+      "substitute_machine": "CNC_01",
+      "source_before": "CNC_02",
+      "target_before": "FINISHED_CONVEYOR",
+      "source_port_before": "PORT_CNC_02",
+      "target_port_before": "PORT_FINISHED_CONVEYOR",
+      "source_after": "CNC_01",
+      "target_after": "FINISHED_CONVEYOR",
+      "source_port_after": "PORT_CNC_01",
+      "target_port_after": "PORT_FINISHED_CONVEYOR",
+      "old_length_mm": 3809.828,
+      "new_length_mm": 5483.255,
+      "length_delta_mm": 1673.427,
+      "old_waypoint_count": 4,
+      "new_waypoint_count": 6,
+      "old_min_distance_to_hot_zone_mm": 0.0,
+      "new_min_distance_to_hot_zone_mm": 586.61,
+      "old_path_entered_hot_zone": true,
+      "new_path_avoided_hot_zone": true,
+      "algorithm": "Dijkstra",
+      "note": "substitute=CNC_01; revision=1"
+    },
+    {
+      "reroute_id": "RR-04",
+      "revision": 2,
+      "ts": "2026-12-24T10:11:51Z",
+      "level": "REROUTED",
+      "alarm_event_id": "ALM-02",
+      "trigger_machine": "CNC_04",
+      "trigger_reason": "machine_fault",
+      "task_id": "T07",
+      "cause": "hot_zone_avoidance",
+      "substitute_machine": "",
+      "source_before": "CNC_03",
+      "target_before": "CMM_01",
+      "source_port_before": "PORT_CNC_03",
+      "target_port_before": "PORT_CMM_01",
+      "source_after": "CNC_03",
+      "target_after": "CMM_01",
+      "source_port_after": "PORT_CNC_03",
+      "target_port_after": "PORT_CMM_01",
+      "old_length_mm": 2960.303,
+      "new_length_mm": 2961.885,
+      "length_delta_mm": 1.582,
+      "old_waypoint_count": 4,
+      "new_waypoint_count": 5,
+      "old_min_distance_to_hot_zone_mm": 0.0,
+      "new_min_distance_to_hot_zone_mm": 0.783,
+      "old_path_entered_hot_zone": true,
+      "new_path_avoided_hot_zone": true,
+      "algorithm": "Dijkstra",
+      "note": "old_path_entered=HZ_CNC_04; revision=2"
+    },
+    {
+      "reroute_id": "RR-05",
+      "revision": 2,
+      "ts": "2026-12-24T10:11:51Z",
+      "level": "REROUTED",
+      "alarm_event_id": "ALM-02",
+      "trigger_machine": "CNC_04",
+      "trigger_reason": "machine_fault",
+      "task_id": "T12",
+      "cause": "hot_zone_avoidance",
+      "substitute_machine": "",
+      "source_before": "CNC_03",
+      "target_before": "FINISHED_CONVEYOR",
+      "source_port_before": "PORT_CNC_03",
+      "target_port_before": "PORT_FINISHED_CONVEYOR",
+      "source_after": "CNC_03",
+      "target_after": "FINISHED_CONVEYOR",
+      "source_port_after": "PORT_CNC_03",
+      "target_port_after": "PORT_FINISHED_CONVEYOR",
+      "old_length_mm": 5227.661,
+      "new_length_mm": 5454.016,
+      "length_delta_mm": 226.355,
+      "old_waypoint_count": 6,
+      "new_waypoint_count": 6,
+      "old_min_distance_to_hot_zone_mm": 0.0,
+      "new_min_distance_to_hot_zone_mm": 25.426,
+      "old_path_entered_hot_zone": true,
+      "new_path_avoided_hot_zone": true,
+      "algorithm": "Dijkstra",
+      "note": "old_path_entered=HZ_CNC_04; revision=2"
+    },
+    {
+      "reroute_id": "RR-06",
+      "revision": 2,
+      "ts": "2026-12-24T10:11:51Z",
+      "level": "REROUTED",
+      "alarm_event_id": "ALM-02",
+      "trigger_machine": "CNC_04",
+      "trigger_reason": "machine_fault",
+      "task_id": "T11",
+      "cause": "hot_zone_avoidance",
+      "substitute_machine": "CNC_01",
+      "source_before": "CNC_01",
+      "target_before": "FINISHED_CONVEYOR",
+      "source_port_before": "PORT_CNC_01",
+      "target_port_before": "PORT_FINISHED_CONVEYOR",
+      "source_after": "CNC_01",
+      "target_after": "FINISHED_CONVEYOR",
+      "source_port_after": "PORT_CNC_01",
+      "target_port_after": "PORT_FINISHED_CONVEYOR",
+      "old_length_mm": 5483.255,
+      "new_length_mm": 5709.61,
+      "length_delta_mm": 226.355,
+      "old_waypoint_count": 6,
+      "new_waypoint_count": 6,
+      "old_min_distance_to_hot_zone_mm": 0.0,
+      "new_min_distance_to_hot_zone_mm": 25.426,
+      "old_path_entered_hot_zone": true,
+      "new_path_avoided_hot_zone": true,
+      "algorithm": "Dijkstra",
+      "note": "old_path_entered=HZ_CNC_04; revision=2"
+    },
+    {
+      "reroute_id": "RR-07",
+      "revision": 2,
+      "ts": "2026-12-24T10:11:51Z",
+      "level": "REROUTED",
+      "alarm_event_id": "ALM-02",
+      "trigger_machine": "CNC_04",
+      "trigger_reason": "machine_fault",
+      "task_id": "T10",
+      "cause": "hot_zone_avoidance",
+      "substitute_machine": "",
+      "source_before": "CNC_01",
+      "target_before": "FINISHED_CONVEYOR",
+      "source_port_before": "PORT_CNC_01",
+      "target_port_before": "PORT_FINISHED_CONVEYOR",
+      "source_after": "CNC_01",
+      "target_after": "FINISHED_CONVEYOR",
+      "source_port_after": "PORT_CNC_01",
+      "target_port_after": "PORT_FINISHED_CONVEYOR",
+      "old_length_mm": 5483.255,
+      "new_length_mm": 5709.61,
+      "length_delta_mm": 226.355,
+      "old_waypoint_count": 6,
+      "new_waypoint_count": 6,
+      "old_min_distance_to_hot_zone_mm": 0.0,
+      "new_min_distance_to_hot_zone_mm": 25.426,
+      "old_path_entered_hot_zone": true,
+      "new_path_avoided_hot_zone": true,
+      "algorithm": "Dijkstra",
+      "note": "old_path_entered=HZ_CNC_04; revision=2"
+    },
+    {
+      "reroute_id": "RR-08",
+      "revision": 2,
+      "ts": "2026-12-24T10:11:51Z",
+      "level": "REROUTED",
+      "alarm_event_id": "ALM-02",
+      "trigger_machine": "CNC_04",
+      "trigger_reason": "machine_fault",
+      "task_id": "T04",
+      "cause": "machine_substitution",
+      "substitute_machine": "CNC_03",
+      "source_before": "RAW_BUFFER",
+      "target_before": "CNC_04",
+      "source_port_before": "PORT_RAW_BUFFER",
+      "target_port_before": "PORT_CNC_04",
+      "source_after": "RAW_BUFFER",
+      "target_after": "CNC_03",
+      "source_port_after": "PORT_RAW_BUFFER",
+      "target_port_after": "PORT_CNC_03",
+      "old_length_mm": 4402.339,
+      "new_length_mm": 3007.959,
+      "length_delta_mm": -1394.38,
+      "old_waypoint_count": 5,
+      "new_waypoint_count": 5,
+      "old_min_distance_to_hot_zone_mm": 0.0,
+      "new_min_distance_to_hot_zone_mm": 800.0,
+      "old_path_entered_hot_zone": true,
+      "new_path_avoided_hot_zone": true,
+      "algorithm": "Dijkstra",
+      "note": "substitute=CNC_03; revision=2"
+    },
+    {
+      "reroute_id": "RR-09",
+      "revision": 2,
+      "ts": "2026-12-24T10:11:51Z",
+      "level": "REROUTED",
+      "alarm_event_id": "ALM-02",
+      "trigger_machine": "CNC_04",
+      "trigger_reason": "machine_fault",
+      "task_id": "T08",
+      "cause": "machine_substitution",
+      "substitute_machine": "CNC_03",
+      "source_before": "CNC_04",
+      "target_before": "CMM_01",
+      "source_port_before": "PORT_CNC_04",
+      "target_port_before": "PORT_CMM_01",
+      "source_after": "CNC_03",
+      "target_after": "CMM_01",
+      "source_port_after": "PORT_CNC_03",
+      "target_port_after": "PORT_CMM_01",
+      "old_length_mm": 1560.645,
+      "new_length_mm": 2961.885,
+      "length_delta_mm": 1401.24,
+      "old_waypoint_count": 4,
+      "new_waypoint_count": 5,
+      "old_min_distance_to_hot_zone_mm": 0.0,
+      "new_min_distance_to_hot_zone_mm": 0.783,
+      "old_path_entered_hot_zone": true,
+      "new_path_avoided_hot_zone": true,
+      "algorithm": "Dijkstra",
+      "note": "substitute=CNC_03; revision=2"
+    },
+    {
+      "reroute_id": "RR-10",
+      "revision": 2,
+      "ts": "2026-12-24T10:11:51Z",
+      "level": "REROUTED",
+      "alarm_event_id": "ALM-02",
+      "trigger_machine": "CNC_04",
+      "trigger_reason": "machine_fault",
+      "task_id": "T13",
+      "cause": "machine_substitution",
+      "substitute_machine": "CNC_03",
+      "source_before": "CNC_04",
+      "target_before": "FINISHED_CONVEYOR",
+      "source_port_before": "PORT_CNC_04",
+      "target_port_before": "PORT_FINISHED_CONVEYOR",
+      "source_after": "CNC_03",
+      "target_after": "FINISHED_CONVEYOR",
+      "source_port_after": "PORT_CNC_03",
+      "target_port_after": "PORT_FINISHED_CONVEYOR",
+      "old_length_mm": 3554.972,
+      "new_length_mm": 5454.016,
+      "length_delta_mm": 1899.044,
+      "old_waypoint_count": 5,
+      "new_waypoint_count": 6,
+      "old_min_distance_to_hot_zone_mm": 0.0,
+      "new_min_distance_to_hot_zone_mm": 25.426,
+      "old_path_entered_hot_zone": true,
+      "new_path_avoided_hot_zone": true,
+      "algorithm": "Dijkstra",
+      "note": "substitute=CNC_03; revision=2"
+    }
+  ],
+  "reroute_batch_count": 2,
+  "reroute_batches": [
+    {
+      "reroute_message_id": "RB-01",
+      "revision": 1,
+      "alarm_event_id": "ALM-01",
+      "trigger_machine": "CNC_02",
+      "trigger_reason": "temperature_overlimit",
+      "hot_zone_id": "HZ_CNC_02",
+      "affected_tasks": [
+        "T02",
+        "T06",
+        "T11"
+      ],
+      "reroute_ids": [
+        "RR-01",
+        "RR-02",
+        "RR-03"
+      ],
+      "ts": "2026-12-24T10:11:50Z",
+      "mqtt_topic": "capstone/group5/c3/reroute"
+    },
+    {
+      "reroute_message_id": "RB-02",
+      "revision": 2,
+      "alarm_event_id": "ALM-02",
+      "trigger_machine": "CNC_04",
+      "trigger_reason": "machine_fault",
+      "hot_zone_id": "HZ_CNC_04",
+      "affected_tasks": [
+        "T07",
+        "T12",
+        "T11",
+        "T10",
+        "T04",
+        "T08",
+        "T13"
+      ],
+      "reroute_ids": [
+        "RR-04",
+        "RR-05",
+        "RR-06",
+        "RR-07",
+        "RR-08",
+        "RR-09",
+        "RR-10"
+      ],
+      "ts": "2026-12-24T10:11:51Z",
+      "mqtt_topic": "capstone/group5/c3/reroute"
+    }
+  ],
+  "active_tasks": [
+    {
+      "task_id": "T03",
+      "name": "raw_to_cnc_03",
+      "original_source": "RAW_BUFFER",
+      "original_target": "CNC_03",
+      "source": "RAW_BUFFER",
+      "target": "CNC_03",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_03",
+      "substitute_machine": "",
+      "active_revision": 2,
+      "reroute_id": "",
+      "last_reroute_id": "",
+      "algorithm": "Dijkstra",
+      "path_length_mm": 3007.959,
+      "waypoint_count": 5,
+      "min_clearance_mm": 87.038,
+      "detour_ratio": 1.223,
+      "path_ok": true,
+      "min_distance_to_hot_zones_mm": 800.0,
+      "avoided_all_hot_zones": true
+    },
+    {
+      "task_id": "T07",
+      "name": "cnc_03_to_cmm",
+      "original_source": "CNC_03",
+      "original_target": "CMM_01",
+      "source": "CNC_03",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_03",
+      "target_port": "PORT_CMM_01",
+      "substitute_machine": "",
+      "active_revision": 2,
+      "reroute_id": "RR-04",
+      "last_reroute_id": "RR-04",
+      "algorithm": "Dijkstra",
+      "path_length_mm": 2961.885,
+      "waypoint_count": 5,
+      "min_clearance_mm": 160.0,
+      "detour_ratio": 1.055,
+      "path_ok": true,
+      "min_distance_to_hot_zones_mm": 0.783,
+      "avoided_all_hot_zones": true
+    },
+    {
+      "task_id": "T12",
+      "name": "cnc_03_to_finished",
+      "original_source": "CNC_03",
+      "original_target": "FINISHED_CONVEYOR",
+      "source": "CNC_03",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_03",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "substitute_machine": "",
+      "active_revision": 2,
+      "reroute_id": "RR-05",
+      "last_reroute_id": "RR-05",
+      "algorithm": "Dijkstra",
+      "path_length_mm": 5454.016,
+      "waypoint_count": 6,
+      "min_clearance_mm": 87.038,
+      "detour_ratio": 1.269,
+      "path_ok": true,
+      "min_distance_to_hot_zones_mm": 25.426,
+      "avoided_all_hot_zones": true
+    },
+    {
+      "task_id": "T02",
+      "name": "raw_to_cnc_02",
+      "original_source": "RAW_BUFFER",
+      "original_target": "CNC_02",
+      "source": "RAW_BUFFER",
+      "target": "CNC_01",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_01",
+      "substitute_machine": "CNC_01",
+      "active_revision": 2,
+      "reroute_id": "RR-01",
+      "last_reroute_id": "RR-01",
+      "algorithm": "Dijkstra",
+      "path_length_mm": 3321.668,
+      "waypoint_count": 5,
+      "min_clearance_mm": 95.937,
+      "detour_ratio": 1.04,
+      "path_ok": true,
+      "min_distance_to_hot_zones_mm": 800.0,
+      "avoided_all_hot_zones": true
+    },
+    {
+      "task_id": "T06",
+      "name": "cnc_02_to_cmm",
+      "original_source": "CNC_02",
+      "original_target": "CMM_01",
+      "source": "CNC_01",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_01",
+      "target_port": "PORT_CMM_01",
+      "substitute_machine": "CNC_01",
+      "active_revision": 2,
+      "reroute_id": "RR-02",
+      "last_reroute_id": "RR-02",
+      "algorithm": "Dijkstra",
+      "path_length_mm": 2996.416,
+      "waypoint_count": 4,
+      "min_clearance_mm": 160.0,
+      "detour_ratio": 1.046,
+      "path_ok": true,
+      "min_distance_to_hot_zones_mm": 92.063,
+      "avoided_all_hot_zones": true
+    },
+    {
+      "task_id": "T11",
+      "name": "cnc_02_to_finished",
+      "original_source": "CNC_02",
+      "original_target": "FINISHED_CONVEYOR",
+      "source": "CNC_01",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_01",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "substitute_machine": "CNC_01",
+      "active_revision": 2,
+      "reroute_id": "RR-03",
+      "last_reroute_id": "RR-06",
+      "algorithm": "Dijkstra",
+      "path_length_mm": 5709.61,
+      "waypoint_count": 6,
+      "min_clearance_mm": 92.337,
+      "detour_ratio": 1.204,
+      "path_ok": true,
+      "min_distance_to_hot_zones_mm": 25.426,
+      "avoided_all_hot_zones": true
+    },
+    {
+      "task_id": "T01",
+      "name": "raw_to_cnc_01",
+      "original_source": "RAW_BUFFER",
+      "original_target": "CNC_01",
+      "source": "RAW_BUFFER",
+      "target": "CNC_01",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_01",
+      "substitute_machine": "",
+      "active_revision": 2,
+      "reroute_id": "",
+      "last_reroute_id": "",
+      "algorithm": "Dijkstra",
+      "path_length_mm": 3321.668,
+      "waypoint_count": 5,
+      "min_clearance_mm": 95.937,
+      "detour_ratio": 1.04,
+      "path_ok": true,
+      "min_distance_to_hot_zones_mm": 800.0,
+      "avoided_all_hot_zones": true
+    },
+    {
+      "task_id": "T05",
+      "name": "cnc_01_to_cmm",
+      "original_source": "CNC_01",
+      "original_target": "CMM_01",
+      "source": "CNC_01",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_01",
+      "target_port": "PORT_CMM_01",
+      "substitute_machine": "",
+      "active_revision": 2,
+      "reroute_id": "",
+      "last_reroute_id": "",
+      "algorithm": "Dijkstra",
+      "path_length_mm": 2996.416,
+      "waypoint_count": 4,
+      "min_clearance_mm": 160.0,
+      "detour_ratio": 1.046,
+      "path_ok": true,
+      "min_distance_to_hot_zones_mm": 92.063,
+      "avoided_all_hot_zones": true
+    },
+    {
+      "task_id": "T10",
+      "name": "cnc_01_to_finished",
+      "original_source": "CNC_01",
+      "original_target": "FINISHED_CONVEYOR",
+      "source": "CNC_01",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_01",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "substitute_machine": "",
+      "active_revision": 2,
+      "reroute_id": "RR-07",
+      "last_reroute_id": "RR-07",
+      "algorithm": "Dijkstra",
+      "path_length_mm": 5709.61,
+      "waypoint_count": 6,
+      "min_clearance_mm": 92.337,
+      "detour_ratio": 1.204,
+      "path_ok": true,
+      "min_distance_to_hot_zones_mm": 25.426,
+      "avoided_all_hot_zones": true
+    },
+    {
+      "task_id": "T04",
+      "name": "raw_to_cnc_04",
+      "original_source": "RAW_BUFFER",
+      "original_target": "CNC_04",
+      "source": "RAW_BUFFER",
+      "target": "CNC_03",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_03",
+      "substitute_machine": "CNC_03",
+      "active_revision": 2,
+      "reroute_id": "RR-08",
+      "last_reroute_id": "RR-08",
+      "algorithm": "Dijkstra",
+      "path_length_mm": 3007.959,
+      "waypoint_count": 5,
+      "min_clearance_mm": 87.038,
+      "detour_ratio": 1.223,
+      "path_ok": true,
+      "min_distance_to_hot_zones_mm": 800.0,
+      "avoided_all_hot_zones": true
+    },
+    {
+      "task_id": "T08",
+      "name": "cnc_04_to_cmm",
+      "original_source": "CNC_04",
+      "original_target": "CMM_01",
+      "source": "CNC_03",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_03",
+      "target_port": "PORT_CMM_01",
+      "substitute_machine": "CNC_03",
+      "active_revision": 2,
+      "reroute_id": "RR-09",
+      "last_reroute_id": "RR-09",
+      "algorithm": "Dijkstra",
+      "path_length_mm": 2961.885,
+      "waypoint_count": 5,
+      "min_clearance_mm": 160.0,
+      "detour_ratio": 1.055,
+      "path_ok": true,
+      "min_distance_to_hot_zones_mm": 0.783,
+      "avoided_all_hot_zones": true
+    },
+    {
+      "task_id": "T09",
+      "name": "cmm_to_finished",
+      "original_source": "CMM_01",
+      "original_target": "FINISHED_CONVEYOR",
+      "source": "CMM_01",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CMM_01",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "substitute_machine": "",
+      "active_revision": 2,
+      "reroute_id": "",
+      "last_reroute_id": "",
+      "algorithm": "Dijkstra",
+      "path_length_mm": 3039.33,
+      "waypoint_count": 5,
+      "min_clearance_mm": 78.446,
+      "detour_ratio": 1.221,
+      "path_ok": true,
+      "min_distance_to_hot_zones_mm": 640.0,
+      "avoided_all_hot_zones": true
+    },
+    {
+      "task_id": "T13",
+      "name": "cnc_04_to_finished",
+      "original_source": "CNC_04",
+      "original_target": "FINISHED_CONVEYOR",
+      "source": "CNC_03",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_03",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "substitute_machine": "CNC_03",
+      "active_revision": 2,
+      "reroute_id": "RR-10",
+      "last_reroute_id": "RR-10",
+      "algorithm": "Dijkstra",
+      "path_length_mm": 5454.016,
+      "waypoint_count": 6,
+      "min_clearance_mm": 87.038,
+      "detour_ratio": 1.269,
+      "path_ok": true,
+      "min_distance_to_hot_zones_mm": 25.426,
+      "avoided_all_hot_zones": true
+    }
+  ],
+  "totals": {
+    "initial_total_length_mm": 45677.507,
+    "revision_1_total_length_mm": 47355.887,
+    "revision_2_total_length_mm": 49942.438,
+    "final_total_length_mm": 49942.438,
+    "delta_vs_initial_mm": 4264.931,
+    "delta_percent": 9.337,
+    "initial_total_waypoints": 62,
+    "final_total_waypoints": 67
+  },
+  "counts": {
+    "sensor_rows": 84,
+    "sensor_ticks": 4,
+    "normal_rows": 72,
+    "warning_rows": 8,
+    "alarm_rows": 4,
+    "alarm_events": 2,
+    "reroute_events": 10,
+    "reroute_revisions": 2,
+    "reroute_messages": 2,
+    "reassigned_tasks": 6,
+    "hot_zone_avoidance_tasks": 4,
+    "tasks_executed": 13,
+    "robot_position_rows": 67
+  },
+  "sensor_counts": {
+    "ticks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "tick_count": 4,
+    "sensor_rows": 84,
+    "normal_rows": 72,
+    "warning_rows": 8,
+    "alarm_rows": 4,
+    "alarm_events": 2,
+    "warning_only_rows": 8
+  },
+  "mqtt": {
+    "session_file": "Output_Data/mqtt_session.json",
+    "session_kind": "mission_t8",
+    "run_id": "mission_t8-20261224T101149Z-e0ed7f",
+    "broker_mode": "embedded",
+    "host": "127.0.0.1",
+    "port": 54694,
+    "qos": 1,
+    "topic_prefix": "capstone/group5/c3",
+    "pub_count": 155,
+    "recv_count": 155,
+    "lost_count": 0,
+    "duplicate_count": 0,
+    "payload_mismatch_count": 0,
+    "sensor_message_count": 84,
+    "robot_pose_message_count": 67,
+    "alarm_events": 2,
+    "alarm_message_count": 2,
+    "reroute_events": 10,
+    "reroute_message_count": 2,
+    "unique_topic_count": 24,
+    "evidence_valid": true,
+    "session_checks_passed": 18,
+    "session_check_count": 18,
+    "session_overall": "PASS"
+  },
+  "sources": {
+    "factory_data": "Output_Data/factory_data.json",
+    "factory_data_sha256": "5a52d9011173dfaef8773f2579a55043c968e5783c781d6573e2b04a3295bf05",
+    "paths_final": "Output_Data/logs/paths_final.json",
+    "paths_final_sha256": "65f4538d4da1061393128bdcb1c35485aeaef7ceb76d404dc8e5f5618a7d0351",
+    "route_csv": "Output_Data/process_route_astar.csv",
+    "route_csv_sha256": "ddab442290379b3c01cc6b12f566e53efcd095acea96742064c4ce70cab29198"
+  },
+  "outputs": {
+    "sensor_log_csv": {
+      "path": "Output_Data/sensor_log.csv",
+      "bytes": 11716,
+      "sha256": "f37131689cb7ef15feb584b0ff6e0b2edf6f541be9eb3bfc8690401099f8007c",
+      "rows": 84
+    },
+    "reroute_log_csv": {
+      "path": "Output_Data/reroute_log.csv",
+      "bytes": 3372,
+      "sha256": "70c31b1f70c808187e315b64f1e7a822e3dfeea3fe96a221e47f62c571be973f",
+      "rows": 10
+    },
+    "robot_position_log_csv": {
+      "path": "Output_Data/logs/robot_position_log.csv",
+      "bytes": 6807,
+      "sha256": "36bc465751b7e0c33c9922e65b255c2d0c82e62a8303198f8c5335066b8123ab",
+      "rows": 67
+    },
+    "events_json": {
+      "path": "Output_Data/logs/events.json",
+      "bytes": 28081,
+      "sha256": "a73c6026d7f8554c38bf29bb485a8ee8ebc963d8b2641b6c693273d1e7f2bf57"
+    },
+    "reroute_paths_json": {
+      "path": "Output_Data/logs/reroute_paths.json",
+      "bytes": 123542,
+      "sha256": "cfe0f9787bf446a3096ac586cec09cc4ed1bbfffb35d8ae23d92da3117cdebf4"
+    },
+    "mqtt_session_json": {
+      "path": "Output_Data/mqtt_session.json",
+      "bytes": 111194,
+      "sha256": "eb99cc0483ccd349c2e206405c8002f4a89d6dde182ae3c9750d78fc29d955f3"
+    }
+  },
+  "checks": [
+    {
+      "check_id": "inputs_available_and_astar_order_has_13_tasks",
+      "passed": true,
+      "detail": "astar_order=['T03', 'T07', 'T12', 'T02', 'T06', 'T11', 'T01', 'T05', 'T10', 'T04', 'T08', 'T09', 'T13']; input hashes recorded=True"
+    },
+    {
+      "check_id": "sensor_log_4_ticks_x_21_sensors",
+      "passed": true,
+      "detail": "rows=84/84, ticks=[0, 1, 2, 3], unique_tick_sensor_pairs=84/84"
+    },
+    {
+      "check_id": "sensor_status_matches_factory_rules_single_source",
+      "passed": true,
+      "detail": "status=classify_reading matched 84/84 (thresholds temperature 70/80 deg_c, vibration 4.5/7.0 mm/s, status fault->ALARM)"
+    },
+    {
+      "check_id": "alert_levels_normal_warning_alarm_rerouted_all_present",
+      "passed": true,
+      "detail": "observed_levels=['ALARM', 'NORMAL', 'REROUTED', 'WARNING']"
+    },
+    {
+      "check_id": "alarm_events_raised_for_scenario_with_factory_rules_thresholds",
+      "passed": true,
+      "detail": "alarms=[('ALM-01', 'CNC_02', 'temperature_overlimit', 84.0, 80.0), ('ALM-02', 'CNC_04', 'machine_fault', 'fault', None)]"
+    },
+    {
+      "check_id": "alarm_edge_triggered_no_duplicate_for_persistent_alarm",
+      "passed": true,
+      "detail": "event_ids_on_rows=['ALM-01', 'ALM-02'] (1 each), cnc_02_temperature ALARM rows=2 (ticks 1,2), cnc_04_status ALARM rows=2 (ticks 2,3), recovered normal rows=1"
+    },
+    {
+      "check_id": "hot_zones_equal_machine_rect_expanded_by_hot_zone_margin",
+      "passed": true,
+      "detail": "margin_mm=200.0; HZ_CNC_02=[3100,4000,4300,5200], HZ_CNC_04=[3100,2400,4300,3600]"
+    },
+    {
+      "check_id": "machine_substitution_nearest_healthy_cnc",
+      "passed": true,
+      "detail": "rev1_substitutes={'CNC_02': 'CNC_01'} (nearest healthy CNC to CNC_02); rev2_substitutes={'CNC_02': 'CNC_01', 'CNC_04': 'CNC_03'} (nearest healthy CNC to CNC_04, CNC_02 isolated)"
+    },
+    {
+      "check_id": "reroute_revisions_monotonic_and_rr_ids_sequential",
+      "passed": true,
+      "detail": "reroute_ids=['RR-01', 'RR-02', 'RR-03', 'RR-04', 'RR-05', 'RR-06', 'RR-07', 'RR-08', 'RR-09', 'RR-10']; revisions=[1, 1, 1, 2, 2, 2, 2, 2, 2, 2]; alarm_revisions=[1, 2]; rev1_tasks=['T02', 'T06', 'T11']; rev2_tasks=['T07', 'T12', 'T11', 'T10', 'T04', 'T08', 'T13']"
+    },
+    {
+      "check_id": "alarm_and_reroute_counts_consistent_across_events_reroute_log_and_mission",
+      "passed": true,
+      "detail": "alarms=2, reroute_entries=10 (rev1=3, rev2=7), reroute_messages=2; csv rows: sensor=84, reroute=10, robot=67"
+    },
+    {
+      "check_id": "all_13_tasks_replanned_with_dijkstra_in_every_revision",
+      "passed": true,
+      "detail": "rev1: tasks=13/13, algorithm=Dijkstra, free_nodes=11974, total=47355.887 mm, affected=3; rev2: tasks=13/13, algorithm=Dijkstra, free_nodes=11722, total=49942.438 mm, affected=7"
+    },
+    {
+      "check_id": "final_active_13_paths_ok_min_clearance_ge_60_and_detour_ratio_lt_3",
+      "passed": true,
+      "detail": "paths_ok=13/13; min_clearance_mm=78.446 (>=60); max_detour_ratio=1.269 (<3)"
+    },
+    {
+      "check_id": "all_active_paths_avoid_all_hot_zones",
+      "passed": true,
+      "detail": "hot_zones=['HZ_CNC_02', 'HZ_CNC_04']; enters_any=False; min_distance_to_hot_zone_mm=0.783; every_revision_avoided=True"
+    },
+    {
+      "check_id": "affected_old_paths_all_rerouted_and_new_paths_avoid_hot_zone",
+      "passed": true,
+      "detail": "reroute_entries=10, machine_substitution=6, hot_zone_avoidance=[('RR-04', 'T07', 'rev2'), ('RR-05', 'T12', 'rev2'), ('RR-06', 'T11', 'rev2'), ('RR-07', 'T10', 'rev2')]"
+    },
+    {
+      "check_id": "tasks_touching_faulty_machines_reassigned_to_healthy_substitutes",
+      "passed": true,
+      "detail": "expected_reassigned={'T02': 'CNC_01', 'T06': 'CNC_01', 'T11': 'CNC_01', 'T04': 'CNC_03', 'T08': 'CNC_03', 'T13': 'CNC_03'}; machine_substitution_reroutes=6; no_final_task_uses_hot_machine=True"
+    },
+    {
+      "check_id": "robot_position_log_covers_astar_order_and_final_waypoints",
+      "passed": true,
+      "detail": "tasks_executed=13/13 in A* order=True; position_rows=67, final_waypoint_total=67, robot_pose_messages=67"
+    },
+    {
+      "check_id": "reroute_paths_store_all_13_tasks_for_each_revision",
+      "passed": true,
+      "detail": "revisions=[(1, 13), (2, 13)]; final_active_tasks=13/13"
+    },
+    {
+      "check_id": "mqtt_mission_session_valid_with_alarm_and_reroute_events",
+      "passed": true,
+      "detail": "overall=PASS, checks=18/18, broker=embedded 127.0.0.1:54694, pub/recv=155/155, lost=0, dup=0, mismatch=0, alarm_events=2, reroute_events=10 (messages=2), unique_topics=24/24, evidence_valid=True"
+    },
+    {
+      "check_id": "outputs_readback_rows_csv_headers_and_sha256",
+      "passed": true,
+      "detail": "rows: sensor=84, reroute=10, robot=67; headers lower_snake_case=True; sensor_csv_status_matches_rules=True; reroute_csv_ok=True; robot_csv_ok=True; outputs=6/6"
+    },
+    {
+      "check_id": "all_json_keys_lower_snake_case",
+      "passed": true,
+      "detail": "checked 4 JSON documents; bad_keys=[]"
+    },
+    {
+      "check_id": "no_python_bytecode_cache_in_repo",
+      "passed": true,
+      "detail": "Python_Scripts/__pycache__ exists=False; pyc_files=0"
+    }
+  ],
+  "check_count": 21,
+  "passed_count": 21,
+  "failed_count": 0,
+  "failures": [],
+  "overall": "PASS",
+  "elapsed_ms": 722.33,
+  "note": "T8 alarm + hot-zone exclusion + full-task Dijkstra replanning; all numbers are produced by this run (not copied from the reference site)"
+}

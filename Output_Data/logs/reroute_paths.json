@@ -1,0 +1,3937 @@
+{
+  "schema_version": "v1.0",
+  "artifact": "reroute_paths",
+  "generated_at": "2026-12-24T10:11:49Z",
+  "ts": "2026-12-24T10:11:49Z",
+  "author_role": "P4/R4",
+  "group_name": "人人人人人组",
+  "project_object": "box",
+  "mission_id": "mission-20261224T101149Z-f7284c",
+  "algorithm": "Dijkstra",
+  "a_star_used_for_navigation": false,
+  "navigation_note": "all 13 tasks in every revision are planned by path_planner.GridPlanner Dijkstra; A* order only comes from T6",
+  "safety_clearance_min_mm": 60.0,
+  "max_detour_ratio": 3.0,
+  "hot_zone_margin_mm": 200.0,
+  "revision_count": 2,
+  "revisions": [
+    {
+      "revision": 1,
+      "alarm_event_id": "ALM-01",
+      "trigger_machine": "CNC_02",
+      "trigger_reason": "temperature_overlimit",
+      "hot_machines": [
+        "CNC_02"
+      ],
+      "hot_zones": [
+        {
+          "hot_zone_id": "HZ_CNC_02",
+          "machine_id": "CNC_02",
+          "margin_mm": 200.0,
+          "x_min_mm": 3100.0,
+          "y_min_mm": 4000.0,
+          "x_max_mm": 4300.0,
+          "y_max_mm": 5200.0,
+          "machine_x_min_mm": 3300.0,
+          "machine_y_min_mm": 4200.0,
+          "machine_x_max_mm": 4100.0,
+          "machine_y_max_mm": 5000.0,
+          "status": "active",
+          "isolation_rule": "active_for_whole_mission_until_manual_reset"
+        }
+      ],
+      "substitutes": [
+        {
+          "failed_machine": "CNC_02",
+          "substitute_machine": "CNC_01",
+          "rule": "nearest_healthy_cnc_by_center_distance",
+          "candidates": [
+            {
+              "machine_id": "CNC_01",
+              "center_distance_mm": 1400.0
+            },
+            {
+              "machine_id": "CNC_04",
+              "center_distance_mm": 1600.0
+            },
+            {
+              "machine_id": "CNC_03",
+              "center_distance_mm": 2126.029
+            }
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "task_id": "T03",
+          "name": "raw_to_cnc_03",
+          "source": "RAW_BUFFER",
+          "target": "CNC_03",
+          "source_port": "PORT_RAW_BUFFER",
+          "target_port": "PORT_CNC_03",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 5,
+          "path_length_mm": 3007.959,
+          "straight_line_mm": 2459.675,
+          "detour_ratio": 1.223,
+          "min_clearance_mm": 87.038,
+          "min_required_margin_mm": 27.038,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 1200.0,
+            "start_access_y_mm": 1360.0,
+            "end_access_x_mm": 2300.0,
+            "end_access_y_mm": 3560.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 903.087,
+          "docking_end_margin_mm": 580.0,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 87.0384541792023
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 87.0384541792023,
+            "required_margin_mm": 60.0,
+            "margin_mm": 27.038454179202304
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 1200.0,
+              "y_mm": 1200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 1200.0,
+              "y_mm": 1360.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 1825.0,
+              "y_mm": 3475.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 2300.0,
+              "y_mm": 3560.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 2300.0,
+              "y_mm": 3400.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 4020,
+            "grid_nodes_in_path": 53,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 3105.758090975346
+          },
+          "string_pulling_applied": true,
+          "revision": 1,
+          "reroute_id": "",
+          "original_source": "RAW_BUFFER",
+          "original_target": "CNC_03",
+          "reassigned_machine": "",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T07",
+          "name": "cnc_03_to_cmm",
+          "source": "CNC_03",
+          "target": "CMM_01",
+          "source_port": "PORT_CNC_03",
+          "target_port": "PORT_CMM_01",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 4,
+          "path_length_mm": 2960.303,
+          "straight_line_mm": 2807.134,
+          "detour_ratio": 1.055,
+          "min_clearance_mm": 160.0,
+          "min_required_margin_mm": 100.0,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 2300.0,
+            "start_access_y_mm": 3560.0,
+            "end_access_x_mm": 4940.0,
+            "end_access_y_mm": 3600.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 580.0,
+          "docking_end_margin_mm": 803.481,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 160.0
+          },
+          "min_margin_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 160.0,
+            "required_margin_mm": 60.0,
+            "margin_mm": 100.0
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 2300.0,
+              "y_mm": 3400.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 2300.0,
+              "y_mm": 3560.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 4940.0,
+              "y_mm": 3600.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 5100.0,
+              "y_mm": 3600.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": true,
+            "expanded_nodes": 0,
+            "grid_nodes_in_path": 0,
+            "start_connector_cells": 0,
+            "goal_connector_cells": 0
+          },
+          "string_pulling_applied": true,
+          "revision": 1,
+          "reroute_id": "",
+          "original_source": "CNC_03",
+          "original_target": "CMM_01",
+          "reassigned_machine": "",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T12",
+          "name": "cnc_03_to_finished",
+          "source": "CNC_03",
+          "target": "FINISHED_CONVEYOR",
+          "source_port": "PORT_CNC_03",
+          "target_port": "PORT_FINISHED_CONVEYOR",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 6,
+          "path_length_mm": 5227.661,
+          "straight_line_mm": 4297.965,
+          "detour_ratio": 1.216,
+          "min_clearance_mm": 87.038,
+          "min_required_margin_mm": 27.038,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 2300.0,
+            "start_access_y_mm": 3560.0,
+            "end_access_x_mm": 6050.0,
+            "end_access_y_mm": 1460.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 580.0,
+          "docking_end_margin_mm": 827.278,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 87.03845417920226
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 87.03845417920226,
+            "required_margin_mm": 60.0,
+            "margin_mm": 27.03845417920226
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 2300.0,
+              "y_mm": 3400.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 2300.0,
+              "y_mm": 3560.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 2775.0,
+              "y_mm": 3475.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 3625.0,
+              "y_mm": 1675.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 6050.0,
+              "y_mm": 1460.0
+            },
+            {
+              "waypoint_index": 5,
+              "x_mm": 6050.0,
+              "y_mm": 1300.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 11125,
+            "grid_nodes_in_path": 103,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 5651.727595808023
+          },
+          "string_pulling_applied": true,
+          "revision": 1,
+          "reroute_id": "",
+          "original_source": "CNC_03",
+          "original_target": "FINISHED_CONVEYOR",
+          "reassigned_machine": "",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T02",
+          "name": "raw_to_cnc_02",
+          "source": "RAW_BUFFER",
+          "target": "CNC_01",
+          "source_port": "PORT_RAW_BUFFER",
+          "target_port": "PORT_CNC_01",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 5,
+          "path_length_mm": 3321.668,
+          "straight_line_mm": 3195.309,
+          "detour_ratio": 1.04,
+          "min_clearance_mm": 95.937,
+          "min_required_margin_mm": 35.937,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 1200.0,
+            "start_access_y_mm": 1360.0,
+            "end_access_x_mm": 2300.0,
+            "end_access_y_mm": 4040.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 903.087,
+          "docking_end_margin_mm": 580.0,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 95.93655015712716
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 95.93655015712716,
+            "required_margin_mm": 60.0,
+            "margin_mm": 35.93655015712716
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 1200.0,
+              "y_mm": 1200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 1200.0,
+              "y_mm": 1360.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 1925.0,
+              "y_mm": 3825.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 2300.0,
+              "y_mm": 4040.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 2300.0,
+              "y_mm": 4200.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 4860,
+            "grid_nodes_in_path": 60,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 3538.425651904491
+          },
+          "string_pulling_applied": true,
+          "revision": 1,
+          "reroute_id": "RR-01",
+          "original_source": "RAW_BUFFER",
+          "original_target": "CNC_02",
+          "reassigned_machine": "CNC_01",
+          "trigger_machine": "CNC_02"
+        },
+        {
+          "task_id": "T06",
+          "name": "cnc_02_to_cmm",
+          "source": "CNC_01",
+          "target": "CMM_01",
+          "source_port": "PORT_CNC_01",
+          "target_port": "PORT_CMM_01",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 4,
+          "path_length_mm": 2996.416,
+          "straight_line_mm": 2863.564,
+          "detour_ratio": 1.046,
+          "min_clearance_mm": 160.0,
+          "min_required_margin_mm": 100.0,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 2300.0,
+            "start_access_y_mm": 4040.0,
+            "end_access_x_mm": 4940.0,
+            "end_access_y_mm": 3600.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 580.0,
+          "docking_end_margin_mm": 803.481,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 160.0
+          },
+          "min_margin_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 160.0,
+            "required_margin_mm": 60.0,
+            "margin_mm": 100.0
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 2300.0,
+              "y_mm": 4200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 2300.0,
+              "y_mm": 4040.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 4940.0,
+              "y_mm": 3600.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 5100.0,
+              "y_mm": 3600.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": true,
+            "expanded_nodes": 0,
+            "grid_nodes_in_path": 0,
+            "start_connector_cells": 0,
+            "goal_connector_cells": 0
+          },
+          "string_pulling_applied": true,
+          "revision": 1,
+          "reroute_id": "RR-02",
+          "original_source": "CNC_02",
+          "original_target": "CMM_01",
+          "reassigned_machine": "CNC_01",
+          "trigger_machine": "CNC_02"
+        },
+        {
+          "task_id": "T11",
+          "name": "cnc_02_to_finished",
+          "source": "CNC_01",
+          "target": "FINISHED_CONVEYOR",
+          "source_port": "PORT_CNC_01",
+          "target_port": "PORT_FINISHED_CONVEYOR",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 6,
+          "path_length_mm": 5483.255,
+          "straight_line_mm": 4740.517,
+          "detour_ratio": 1.157,
+          "min_clearance_mm": 99.844,
+          "min_required_margin_mm": 39.844,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 2300.0,
+            "start_access_y_mm": 4040.0,
+            "end_access_x_mm": 6050.0,
+            "end_access_y_mm": 1460.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 580.0,
+          "docking_end_margin_mm": 827.278,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 99.84412141153636
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 99.84412141153636,
+            "required_margin_mm": 60.0,
+            "margin_mm": 39.844121411536364
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 2300.0,
+              "y_mm": 4200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 2300.0,
+              "y_mm": 4040.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 2775.0,
+              "y_mm": 3475.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 3625.0,
+              "y_mm": 1675.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 6050.0,
+              "y_mm": 1460.0
+            },
+            {
+              "waypoint_index": 5,
+              "x_mm": 6050.0,
+              "y_mm": 1300.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 11301,
+            "grid_nodes_in_path": 110,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 6072.414652783817
+          },
+          "string_pulling_applied": true,
+          "revision": 1,
+          "reroute_id": "RR-03",
+          "original_source": "CNC_02",
+          "original_target": "FINISHED_CONVEYOR",
+          "reassigned_machine": "CNC_01",
+          "trigger_machine": "CNC_02"
+        },
+        {
+          "task_id": "T01",
+          "name": "raw_to_cnc_01",
+          "source": "RAW_BUFFER",
+          "target": "CNC_01",
+          "source_port": "PORT_RAW_BUFFER",
+          "target_port": "PORT_CNC_01",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 5,
+          "path_length_mm": 3321.668,
+          "straight_line_mm": 3195.309,
+          "detour_ratio": 1.04,
+          "min_clearance_mm": 95.937,
+          "min_required_margin_mm": 35.937,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 1200.0,
+            "start_access_y_mm": 1360.0,
+            "end_access_x_mm": 2300.0,
+            "end_access_y_mm": 4040.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 903.087,
+          "docking_end_margin_mm": 580.0,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 95.93655015712716
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 95.93655015712716,
+            "required_margin_mm": 60.0,
+            "margin_mm": 35.93655015712716
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 1200.0,
+              "y_mm": 1200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 1200.0,
+              "y_mm": 1360.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 1925.0,
+              "y_mm": 3825.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 2300.0,
+              "y_mm": 4040.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 2300.0,
+              "y_mm": 4200.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 4860,
+            "grid_nodes_in_path": 60,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 3538.425651904491
+          },
+          "string_pulling_applied": true,
+          "revision": 1,
+          "reroute_id": "",
+          "original_source": "RAW_BUFFER",
+          "original_target": "CNC_01",
+          "reassigned_machine": "",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T05",
+          "name": "cnc_01_to_cmm",
+          "source": "CNC_01",
+          "target": "CMM_01",
+          "source_port": "PORT_CNC_01",
+          "target_port": "PORT_CMM_01",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 4,
+          "path_length_mm": 2996.416,
+          "straight_line_mm": 2863.564,
+          "detour_ratio": 1.046,
+          "min_clearance_mm": 160.0,
+          "min_required_margin_mm": 100.0,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 2300.0,
+            "start_access_y_mm": 4040.0,
+            "end_access_x_mm": 4940.0,
+            "end_access_y_mm": 3600.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 580.0,
+          "docking_end_margin_mm": 803.481,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 160.0
+          },
+          "min_margin_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 160.0,
+            "required_margin_mm": 60.0,
+            "margin_mm": 100.0
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 2300.0,
+              "y_mm": 4200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 2300.0,
+              "y_mm": 4040.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 4940.0,
+              "y_mm": 3600.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 5100.0,
+              "y_mm": 3600.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": true,
+            "expanded_nodes": 0,
+            "grid_nodes_in_path": 0,
+            "start_connector_cells": 0,
+            "goal_connector_cells": 0
+          },
+          "string_pulling_applied": true,
+          "revision": 1,
+          "reroute_id": "",
+          "original_source": "CNC_01",
+          "original_target": "CMM_01",
+          "reassigned_machine": "",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T10",
+          "name": "cnc_01_to_finished",
+          "source": "CNC_01",
+          "target": "FINISHED_CONVEYOR",
+          "source_port": "PORT_CNC_01",
+          "target_port": "PORT_FINISHED_CONVEYOR",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 6,
+          "path_length_mm": 5483.255,
+          "straight_line_mm": 4740.517,
+          "detour_ratio": 1.157,
+          "min_clearance_mm": 99.844,
+          "min_required_margin_mm": 39.844,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 2300.0,
+            "start_access_y_mm": 4040.0,
+            "end_access_x_mm": 6050.0,
+            "end_access_y_mm": 1460.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 580.0,
+          "docking_end_margin_mm": 827.278,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 99.84412141153636
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 99.84412141153636,
+            "required_margin_mm": 60.0,
+            "margin_mm": 39.844121411536364
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 2300.0,
+              "y_mm": 4200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 2300.0,
+              "y_mm": 4040.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 2775.0,
+              "y_mm": 3475.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 3625.0,
+              "y_mm": 1675.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 6050.0,
+              "y_mm": 1460.0
+            },
+            {
+              "waypoint_index": 5,
+              "x_mm": 6050.0,
+              "y_mm": 1300.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 11301,
+            "grid_nodes_in_path": 110,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 6072.414652783817
+          },
+          "string_pulling_applied": true,
+          "revision": 1,
+          "reroute_id": "",
+          "original_source": "CNC_01",
+          "original_target": "FINISHED_CONVEYOR",
+          "reassigned_machine": "",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T04",
+          "name": "raw_to_cnc_04",
+          "source": "RAW_BUFFER",
+          "target": "CNC_04",
+          "source_port": "PORT_RAW_BUFFER",
+          "target_port": "PORT_CNC_04",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 5,
+          "path_length_mm": 4402.339,
+          "straight_line_mm": 3330.165,
+          "detour_ratio": 1.322,
+          "min_clearance_mm": 78.32,
+          "min_required_margin_mm": 18.32,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 1200.0,
+            "start_access_y_mm": 1360.0,
+            "end_access_x_mm": 3700.0,
+            "end_access_y_mm": 3560.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 903.087,
+          "docking_end_margin_mm": 440.0,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 78.31956360253442
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 78.31956360253442,
+            "required_margin_mm": 60.0,
+            "margin_mm": 18.319563602534416
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 1200.0,
+              "y_mm": 1200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 1200.0,
+              "y_mm": 1360.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 1825.0,
+              "y_mm": 3475.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 3700.0,
+              "y_mm": 3560.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 3700.0,
+              "y_mm": 3400.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 6827,
+            "grid_nodes_in_path": 81,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 4505.758090975345
+          },
+          "string_pulling_applied": true,
+          "revision": 1,
+          "reroute_id": "",
+          "original_source": "RAW_BUFFER",
+          "original_target": "CNC_04",
+          "reassigned_machine": "",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T08",
+          "name": "cnc_04_to_cmm",
+          "source": "CNC_04",
+          "target": "CMM_01",
+          "source_port": "PORT_CNC_04",
+          "target_port": "PORT_CMM_01",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 4,
+          "path_length_mm": 1560.645,
+          "straight_line_mm": 1414.214,
+          "detour_ratio": 1.104,
+          "min_clearance_mm": 160.0,
+          "min_required_margin_mm": 100.0,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 3700.0,
+            "start_access_y_mm": 3560.0,
+            "end_access_x_mm": 4940.0,
+            "end_access_y_mm": 3600.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 440.0,
+          "docking_end_margin_mm": 803.481,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 160.0
+          },
+          "min_margin_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 160.0,
+            "required_margin_mm": 60.0,
+            "margin_mm": 100.0
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 3700.0,
+              "y_mm": 3400.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 3700.0,
+              "y_mm": 3560.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 4940.0,
+              "y_mm": 3600.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 5100.0,
+              "y_mm": 3600.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": true,
+            "expanded_nodes": 0,
+            "grid_nodes_in_path": 0,
+            "start_connector_cells": 0,
+            "goal_connector_cells": 0
+          },
+          "string_pulling_applied": true,
+          "revision": 1,
+          "reroute_id": "",
+          "original_source": "CNC_04",
+          "original_target": "CMM_01",
+          "reassigned_machine": "",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T09",
+          "name": "cmm_to_finished",
+          "source": "CMM_01",
+          "target": "FINISHED_CONVEYOR",
+          "source_port": "PORT_CMM_01",
+          "target_port": "PORT_FINISHED_CONVEYOR",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 5,
+          "path_length_mm": 3039.33,
+          "straight_line_mm": 2488.473,
+          "detour_ratio": 1.221,
+          "min_clearance_mm": 78.446,
+          "min_required_margin_mm": 18.446,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 4940.0,
+            "start_access_y_mm": 3600.0,
+            "end_access_x_mm": 6050.0,
+            "end_access_y_mm": 1460.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 803.481,
+          "docking_end_margin_mm": 827.278,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 78.44645405527379
+          },
+          "min_margin_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 78.44645405527379,
+            "required_margin_mm": 60.0,
+            "margin_mm": 18.44645405527379
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 5100.0,
+              "y_mm": 3600.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 4940.0,
+              "y_mm": 3600.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 5325.0,
+              "y_mm": 1675.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 6050.0,
+              "y_mm": 1460.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 6050.0,
+              "y_mm": 1300.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 5533,
+            "grid_nodes_in_path": 52,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 3055.758090975346
+          },
+          "string_pulling_applied": true,
+          "revision": 1,
+          "reroute_id": "",
+          "original_source": "CMM_01",
+          "original_target": "FINISHED_CONVEYOR",
+          "reassigned_machine": "",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T13",
+          "name": "cnc_04_to_finished",
+          "source": "CNC_04",
+          "target": "FINISHED_CONVEYOR",
+          "source_port": "PORT_CNC_04",
+          "target_port": "PORT_FINISHED_CONVEYOR",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 5,
+          "path_length_mm": 3554.972,
+          "straight_line_mm": 3151.587,
+          "detour_ratio": 1.128,
+          "min_clearance_mm": 87.038,
+          "min_required_margin_mm": 27.038,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 3700.0,
+            "start_access_y_mm": 3560.0,
+            "end_access_x_mm": 6050.0,
+            "end_access_y_mm": 1460.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 440.0,
+          "docking_end_margin_mm": 827.278,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_04",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 87.03845417920226
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_04",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 87.03845417920226,
+            "required_margin_mm": 60.0,
+            "margin_mm": 27.03845417920226
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 3700.0,
+              "y_mm": 3400.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 3700.0,
+              "y_mm": 3560.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 4175.0,
+              "y_mm": 3475.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 6050.0,
+              "y_mm": 1460.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 6050.0,
+              "y_mm": 1300.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 9767,
+            "grid_nodes_in_path": 75,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 4251.727595808023
+          },
+          "string_pulling_applied": true,
+          "revision": 1,
+          "reroute_id": "",
+          "original_source": "CNC_04",
+          "original_target": "FINISHED_CONVEYOR",
+          "reassigned_machine": "",
+          "trigger_machine": ""
+        }
+      ]
+    },
+    {
+      "revision": 2,
+      "alarm_event_id": "ALM-02",
+      "trigger_machine": "CNC_04",
+      "trigger_reason": "machine_fault",
+      "hot_machines": [
+        "CNC_02",
+        "CNC_04"
+      ],
+      "hot_zones": [
+        {
+          "hot_zone_id": "HZ_CNC_02",
+          "machine_id": "CNC_02",
+          "margin_mm": 200.0,
+          "x_min_mm": 3100.0,
+          "y_min_mm": 4000.0,
+          "x_max_mm": 4300.0,
+          "y_max_mm": 5200.0,
+          "machine_x_min_mm": 3300.0,
+          "machine_y_min_mm": 4200.0,
+          "machine_x_max_mm": 4100.0,
+          "machine_y_max_mm": 5000.0,
+          "status": "active",
+          "isolation_rule": "active_for_whole_mission_until_manual_reset"
+        },
+        {
+          "hot_zone_id": "HZ_CNC_04",
+          "machine_id": "CNC_04",
+          "margin_mm": 200.0,
+          "x_min_mm": 3100.0,
+          "y_min_mm": 2400.0,
+          "x_max_mm": 4300.0,
+          "y_max_mm": 3600.0,
+          "machine_x_min_mm": 3300.0,
+          "machine_y_min_mm": 2600.0,
+          "machine_x_max_mm": 4100.0,
+          "machine_y_max_mm": 3400.0,
+          "status": "active",
+          "isolation_rule": "active_for_whole_mission_until_manual_reset"
+        }
+      ],
+      "substitutes": [
+        {
+          "failed_machine": "CNC_02",
+          "substitute_machine": "CNC_01",
+          "rule": "nearest_healthy_cnc_by_center_distance",
+          "candidates": [
+            {
+              "machine_id": "CNC_01",
+              "center_distance_mm": 1400.0
+            },
+            {
+              "machine_id": "CNC_03",
+              "center_distance_mm": 2126.029
+            }
+          ]
+        },
+        {
+          "failed_machine": "CNC_04",
+          "substitute_machine": "CNC_03",
+          "rule": "nearest_healthy_cnc_by_center_distance",
+          "candidates": [
+            {
+              "machine_id": "CNC_03",
+              "center_distance_mm": 1400.0
+            },
+            {
+              "machine_id": "CNC_01",
+              "center_distance_mm": 2126.029
+            }
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "task_id": "T03",
+          "name": "raw_to_cnc_03",
+          "source": "RAW_BUFFER",
+          "target": "CNC_03",
+          "source_port": "PORT_RAW_BUFFER",
+          "target_port": "PORT_CNC_03",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 5,
+          "path_length_mm": 3007.959,
+          "straight_line_mm": 2459.675,
+          "detour_ratio": 1.223,
+          "min_clearance_mm": 87.038,
+          "min_required_margin_mm": 27.038,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 1200.0,
+            "start_access_y_mm": 1360.0,
+            "end_access_x_mm": 2300.0,
+            "end_access_y_mm": 3560.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 903.087,
+          "docking_end_margin_mm": 580.0,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 87.0384541792023
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 87.0384541792023,
+            "required_margin_mm": 60.0,
+            "margin_mm": 27.038454179202304
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 1200.0,
+              "y_mm": 1200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 1200.0,
+              "y_mm": 1360.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 1825.0,
+              "y_mm": 3475.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 2300.0,
+              "y_mm": 3560.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 2300.0,
+              "y_mm": 3400.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 4005,
+            "grid_nodes_in_path": 53,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 3105.758090975346
+          },
+          "string_pulling_applied": true,
+          "revision": 2,
+          "reroute_id": "",
+          "original_source": "RAW_BUFFER",
+          "original_target": "CNC_03",
+          "reassigned_machine": "",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T07",
+          "name": "cnc_03_to_cmm",
+          "source": "CNC_03",
+          "target": "CMM_01",
+          "source_port": "PORT_CNC_03",
+          "target_port": "PORT_CMM_01",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 5,
+          "path_length_mm": 2961.885,
+          "straight_line_mm": 2807.134,
+          "detour_ratio": 1.055,
+          "min_clearance_mm": 160.0,
+          "min_required_margin_mm": 10.707,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 2300.0,
+            "start_access_y_mm": 3560.0,
+            "end_access_x_mm": 4940.0,
+            "end_access_y_mm": 3600.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 580.0,
+          "docking_end_margin_mm": 663.481,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 160.0
+          },
+          "min_margin_at": {
+            "blocker_id": "HZ_CNC_04",
+            "kind": "hot_zone",
+            "segment_index_in_nav": 0,
+            "distance_mm": 210.7067563659693,
+            "required_margin_mm": 200.0,
+            "margin_mm": 10.706756365969312
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 2300.0,
+              "y_mm": 3400.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 2300.0,
+              "y_mm": 3560.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 3575.0,
+              "y_mm": 3625.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 4940.0,
+              "y_mm": 3600.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 5100.0,
+              "y_mm": 3600.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 3670,
+            "grid_nodes_in_path": 45,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 2650.6493767917414
+          },
+          "string_pulling_applied": true,
+          "revision": 2,
+          "reroute_id": "RR-04",
+          "original_source": "CNC_03",
+          "original_target": "CMM_01",
+          "reassigned_machine": "",
+          "trigger_machine": "CNC_04"
+        },
+        {
+          "task_id": "T12",
+          "name": "cnc_03_to_finished",
+          "source": "CNC_03",
+          "target": "FINISHED_CONVEYOR",
+          "source_port": "PORT_CNC_03",
+          "target_port": "PORT_FINISHED_CONVEYOR",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 6,
+          "path_length_mm": 5454.016,
+          "straight_line_mm": 4297.965,
+          "detour_ratio": 1.269,
+          "min_clearance_mm": 87.038,
+          "min_required_margin_mm": 27.038,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 2300.0,
+            "start_access_y_mm": 3560.0,
+            "end_access_x_mm": 6050.0,
+            "end_access_y_mm": 1460.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 580.0,
+          "docking_end_margin_mm": 827.278,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 87.03845417920226
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 87.03845417920226,
+            "required_margin_mm": 60.0,
+            "margin_mm": 27.03845417920226
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 2300.0,
+              "y_mm": 3400.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 2300.0,
+              "y_mm": 3560.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 2775.0,
+              "y_mm": 3475.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 3275.0,
+              "y_mm": 1675.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 6050.0,
+              "y_mm": 1460.0
+            },
+            {
+              "waypoint_index": 5,
+              "x_mm": 6050.0,
+              "y_mm": 1300.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 10868,
+            "grid_nodes_in_path": 103,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 5651.727595808023
+          },
+          "string_pulling_applied": true,
+          "revision": 2,
+          "reroute_id": "RR-05",
+          "original_source": "CNC_03",
+          "original_target": "FINISHED_CONVEYOR",
+          "reassigned_machine": "",
+          "trigger_machine": "CNC_04"
+        },
+        {
+          "task_id": "T02",
+          "name": "raw_to_cnc_02",
+          "source": "RAW_BUFFER",
+          "target": "CNC_01",
+          "source_port": "PORT_RAW_BUFFER",
+          "target_port": "PORT_CNC_01",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 5,
+          "path_length_mm": 3321.668,
+          "straight_line_mm": 3195.309,
+          "detour_ratio": 1.04,
+          "min_clearance_mm": 95.937,
+          "min_required_margin_mm": 35.937,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 1200.0,
+            "start_access_y_mm": 1360.0,
+            "end_access_x_mm": 2300.0,
+            "end_access_y_mm": 4040.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 903.087,
+          "docking_end_margin_mm": 580.0,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 95.93655015712716
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 95.93655015712716,
+            "required_margin_mm": 60.0,
+            "margin_mm": 35.93655015712716
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 1200.0,
+              "y_mm": 1200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 1200.0,
+              "y_mm": 1360.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 1925.0,
+              "y_mm": 3825.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 2300.0,
+              "y_mm": 4040.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 2300.0,
+              "y_mm": 4200.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 4791,
+            "grid_nodes_in_path": 60,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 3538.425651904491
+          },
+          "string_pulling_applied": true,
+          "revision": 2,
+          "reroute_id": "",
+          "original_source": "RAW_BUFFER",
+          "original_target": "CNC_02",
+          "reassigned_machine": "CNC_01",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T06",
+          "name": "cnc_02_to_cmm",
+          "source": "CNC_01",
+          "target": "CMM_01",
+          "source_port": "PORT_CNC_01",
+          "target_port": "PORT_CMM_01",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 4,
+          "path_length_mm": 2996.416,
+          "straight_line_mm": 2863.564,
+          "detour_ratio": 1.046,
+          "min_clearance_mm": 160.0,
+          "min_required_margin_mm": 100.0,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 2300.0,
+            "start_access_y_mm": 4040.0,
+            "end_access_x_mm": 4940.0,
+            "end_access_y_mm": 3600.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 580.0,
+          "docking_end_margin_mm": 663.481,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 160.0
+          },
+          "min_margin_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 160.0,
+            "required_margin_mm": 60.0,
+            "margin_mm": 100.0
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 2300.0,
+              "y_mm": 4200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 2300.0,
+              "y_mm": 4040.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 4940.0,
+              "y_mm": 3600.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 5100.0,
+              "y_mm": 3600.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": true,
+            "expanded_nodes": 0,
+            "grid_nodes_in_path": 0,
+            "start_connector_cells": 0,
+            "goal_connector_cells": 0
+          },
+          "string_pulling_applied": true,
+          "revision": 2,
+          "reroute_id": "",
+          "original_source": "CNC_02",
+          "original_target": "CMM_01",
+          "reassigned_machine": "CNC_01",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T11",
+          "name": "cnc_02_to_finished",
+          "source": "CNC_01",
+          "target": "FINISHED_CONVEYOR",
+          "source_port": "PORT_CNC_01",
+          "target_port": "PORT_FINISHED_CONVEYOR",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 6,
+          "path_length_mm": 5709.61,
+          "straight_line_mm": 4740.517,
+          "detour_ratio": 1.204,
+          "min_clearance_mm": 92.337,
+          "min_required_margin_mm": 32.337,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 2300.0,
+            "start_access_y_mm": 4040.0,
+            "end_access_x_mm": 6050.0,
+            "end_access_y_mm": 1460.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 580.0,
+          "docking_end_margin_mm": 827.278,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 92.33713300620286
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 92.33713300620286,
+            "required_margin_mm": 60.0,
+            "margin_mm": 32.33713300620286
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 2300.0,
+              "y_mm": 4200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 2300.0,
+              "y_mm": 4040.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 2775.0,
+              "y_mm": 3475.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 3275.0,
+              "y_mm": 1675.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 6050.0,
+              "y_mm": 1460.0
+            },
+            {
+              "waypoint_index": 5,
+              "x_mm": 6050.0,
+              "y_mm": 1300.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 11049,
+            "grid_nodes_in_path": 110,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 6072.414652783817
+          },
+          "string_pulling_applied": true,
+          "revision": 2,
+          "reroute_id": "RR-06",
+          "original_source": "CNC_02",
+          "original_target": "FINISHED_CONVEYOR",
+          "reassigned_machine": "CNC_01",
+          "trigger_machine": "CNC_04"
+        },
+        {
+          "task_id": "T01",
+          "name": "raw_to_cnc_01",
+          "source": "RAW_BUFFER",
+          "target": "CNC_01",
+          "source_port": "PORT_RAW_BUFFER",
+          "target_port": "PORT_CNC_01",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 5,
+          "path_length_mm": 3321.668,
+          "straight_line_mm": 3195.309,
+          "detour_ratio": 1.04,
+          "min_clearance_mm": 95.937,
+          "min_required_margin_mm": 35.937,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 1200.0,
+            "start_access_y_mm": 1360.0,
+            "end_access_x_mm": 2300.0,
+            "end_access_y_mm": 4040.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 903.087,
+          "docking_end_margin_mm": 580.0,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 95.93655015712716
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 95.93655015712716,
+            "required_margin_mm": 60.0,
+            "margin_mm": 35.93655015712716
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 1200.0,
+              "y_mm": 1200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 1200.0,
+              "y_mm": 1360.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 1925.0,
+              "y_mm": 3825.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 2300.0,
+              "y_mm": 4040.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 2300.0,
+              "y_mm": 4200.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 4791,
+            "grid_nodes_in_path": 60,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 3538.425651904491
+          },
+          "string_pulling_applied": true,
+          "revision": 2,
+          "reroute_id": "",
+          "original_source": "RAW_BUFFER",
+          "original_target": "CNC_01",
+          "reassigned_machine": "",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T05",
+          "name": "cnc_01_to_cmm",
+          "source": "CNC_01",
+          "target": "CMM_01",
+          "source_port": "PORT_CNC_01",
+          "target_port": "PORT_CMM_01",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 4,
+          "path_length_mm": 2996.416,
+          "straight_line_mm": 2863.564,
+          "detour_ratio": 1.046,
+          "min_clearance_mm": 160.0,
+          "min_required_margin_mm": 100.0,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 2300.0,
+            "start_access_y_mm": 4040.0,
+            "end_access_x_mm": 4940.0,
+            "end_access_y_mm": 3600.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 580.0,
+          "docking_end_margin_mm": 663.481,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 160.0
+          },
+          "min_margin_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 160.0,
+            "required_margin_mm": 60.0,
+            "margin_mm": 100.0
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 2300.0,
+              "y_mm": 4200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 2300.0,
+              "y_mm": 4040.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 4940.0,
+              "y_mm": 3600.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 5100.0,
+              "y_mm": 3600.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": true,
+            "expanded_nodes": 0,
+            "grid_nodes_in_path": 0,
+            "start_connector_cells": 0,
+            "goal_connector_cells": 0
+          },
+          "string_pulling_applied": true,
+          "revision": 2,
+          "reroute_id": "",
+          "original_source": "CNC_01",
+          "original_target": "CMM_01",
+          "reassigned_machine": "",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T10",
+          "name": "cnc_01_to_finished",
+          "source": "CNC_01",
+          "target": "FINISHED_CONVEYOR",
+          "source_port": "PORT_CNC_01",
+          "target_port": "PORT_FINISHED_CONVEYOR",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 6,
+          "path_length_mm": 5709.61,
+          "straight_line_mm": 4740.517,
+          "detour_ratio": 1.204,
+          "min_clearance_mm": 92.337,
+          "min_required_margin_mm": 32.337,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 2300.0,
+            "start_access_y_mm": 4040.0,
+            "end_access_x_mm": 6050.0,
+            "end_access_y_mm": 1460.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 580.0,
+          "docking_end_margin_mm": 827.278,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 92.33713300620286
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 92.33713300620286,
+            "required_margin_mm": 60.0,
+            "margin_mm": 32.33713300620286
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 2300.0,
+              "y_mm": 4200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 2300.0,
+              "y_mm": 4040.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 2775.0,
+              "y_mm": 3475.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 3275.0,
+              "y_mm": 1675.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 6050.0,
+              "y_mm": 1460.0
+            },
+            {
+              "waypoint_index": 5,
+              "x_mm": 6050.0,
+              "y_mm": 1300.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 11049,
+            "grid_nodes_in_path": 110,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 6072.414652783817
+          },
+          "string_pulling_applied": true,
+          "revision": 2,
+          "reroute_id": "RR-07",
+          "original_source": "CNC_01",
+          "original_target": "FINISHED_CONVEYOR",
+          "reassigned_machine": "",
+          "trigger_machine": "CNC_04"
+        },
+        {
+          "task_id": "T04",
+          "name": "raw_to_cnc_04",
+          "source": "RAW_BUFFER",
+          "target": "CNC_03",
+          "source_port": "PORT_RAW_BUFFER",
+          "target_port": "PORT_CNC_03",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 5,
+          "path_length_mm": 3007.959,
+          "straight_line_mm": 2459.675,
+          "detour_ratio": 1.223,
+          "min_clearance_mm": 87.038,
+          "min_required_margin_mm": 27.038,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 1200.0,
+            "start_access_y_mm": 1360.0,
+            "end_access_x_mm": 2300.0,
+            "end_access_y_mm": 3560.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 903.087,
+          "docking_end_margin_mm": 580.0,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 87.0384541792023
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 1,
+            "distance_mm": 87.0384541792023,
+            "required_margin_mm": 60.0,
+            "margin_mm": 27.038454179202304
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 1200.0,
+              "y_mm": 1200.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 1200.0,
+              "y_mm": 1360.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 1825.0,
+              "y_mm": 3475.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 2300.0,
+              "y_mm": 3560.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 2300.0,
+              "y_mm": 3400.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 4005,
+            "grid_nodes_in_path": 53,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 3105.758090975346
+          },
+          "string_pulling_applied": true,
+          "revision": 2,
+          "reroute_id": "RR-08",
+          "original_source": "RAW_BUFFER",
+          "original_target": "CNC_04",
+          "reassigned_machine": "CNC_03",
+          "trigger_machine": "CNC_04"
+        },
+        {
+          "task_id": "T08",
+          "name": "cnc_04_to_cmm",
+          "source": "CNC_03",
+          "target": "CMM_01",
+          "source_port": "PORT_CNC_03",
+          "target_port": "PORT_CMM_01",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 5,
+          "path_length_mm": 2961.885,
+          "straight_line_mm": 2807.134,
+          "detour_ratio": 1.055,
+          "min_clearance_mm": 160.0,
+          "min_required_margin_mm": 10.707,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 2300.0,
+            "start_access_y_mm": 3560.0,
+            "end_access_x_mm": 4940.0,
+            "end_access_y_mm": 3600.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 580.0,
+          "docking_end_margin_mm": 663.481,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 160.0
+          },
+          "min_margin_at": {
+            "blocker_id": "HZ_CNC_04",
+            "kind": "hot_zone",
+            "segment_index_in_nav": 0,
+            "distance_mm": 210.7067563659693,
+            "required_margin_mm": 200.0,
+            "margin_mm": 10.706756365969312
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 2300.0,
+              "y_mm": 3400.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 2300.0,
+              "y_mm": 3560.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 3575.0,
+              "y_mm": 3625.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 4940.0,
+              "y_mm": 3600.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 5100.0,
+              "y_mm": 3600.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 3670,
+            "grid_nodes_in_path": 45,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 2650.6493767917414
+          },
+          "string_pulling_applied": true,
+          "revision": 2,
+          "reroute_id": "RR-09",
+          "original_source": "CNC_04",
+          "original_target": "CMM_01",
+          "reassigned_machine": "CNC_03",
+          "trigger_machine": "CNC_04"
+        },
+        {
+          "task_id": "T09",
+          "name": "cmm_to_finished",
+          "source": "CMM_01",
+          "target": "FINISHED_CONVEYOR",
+          "source_port": "PORT_CMM_01",
+          "target_port": "PORT_FINISHED_CONVEYOR",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 5,
+          "path_length_mm": 3039.33,
+          "straight_line_mm": 2488.473,
+          "detour_ratio": 1.221,
+          "min_clearance_mm": 78.446,
+          "min_required_margin_mm": 18.446,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 4940.0,
+            "start_access_y_mm": 3600.0,
+            "end_access_x_mm": 6050.0,
+            "end_access_y_mm": 1460.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 663.481,
+          "docking_end_margin_mm": 827.278,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 78.44645405527379
+          },
+          "min_margin_at": {
+            "blocker_id": "CMM_01",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 78.44645405527379,
+            "required_margin_mm": 60.0,
+            "margin_mm": 18.44645405527379
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 5100.0,
+              "y_mm": 3600.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 4940.0,
+              "y_mm": 3600.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 5325.0,
+              "y_mm": 1675.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 6050.0,
+              "y_mm": 1460.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 6050.0,
+              "y_mm": 1300.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 5258,
+            "grid_nodes_in_path": 52,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 3055.758090975346
+          },
+          "string_pulling_applied": true,
+          "revision": 2,
+          "reroute_id": "",
+          "original_source": "CMM_01",
+          "original_target": "FINISHED_CONVEYOR",
+          "reassigned_machine": "",
+          "trigger_machine": ""
+        },
+        {
+          "task_id": "T13",
+          "name": "cnc_04_to_finished",
+          "source": "CNC_03",
+          "target": "FINISHED_CONVEYOR",
+          "source_port": "PORT_CNC_03",
+          "target_port": "PORT_FINISHED_CONVEYOR",
+          "algorithm": "Dijkstra",
+          "waypoint_count": 6,
+          "path_length_mm": 5454.016,
+          "straight_line_mm": 4297.965,
+          "detour_ratio": 1.269,
+          "min_clearance_mm": 87.038,
+          "min_required_margin_mm": 27.038,
+          "docking": {
+            "offset_mm": 160.0,
+            "start_access_x_mm": 2300.0,
+            "start_access_y_mm": 3560.0,
+            "end_access_x_mm": 6050.0,
+            "end_access_y_mm": 1460.0
+          },
+          "docking_start_ok": true,
+          "docking_end_ok": true,
+          "docking_start_detail": "ok",
+          "docking_end_detail": "ok",
+          "docking_start_margin_mm": 580.0,
+          "docking_end_margin_mm": 827.278,
+          "own_access_clear": true,
+          "min_clearance_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 87.03845417920226
+          },
+          "min_margin_at": {
+            "blocker_id": "CNC_03",
+            "kind": "machine",
+            "segment_index_in_nav": 0,
+            "distance_mm": 87.03845417920226,
+            "required_margin_mm": 60.0,
+            "margin_mm": 27.03845417920226
+          },
+          "checks": {
+            "finite_waypoints": true,
+            "has_docking_shape": true,
+            "start_matches_source_port": true,
+            "end_matches_target_port": true,
+            "waypoints_inside_safety_zone": true,
+            "min_clearance_ge_60_mm": true,
+            "required_margins_ok": true,
+            "detour_ratio_lt_3": true,
+            "docking_tails_clear": true
+          },
+          "path_ok": true,
+          "waypoints": [
+            {
+              "waypoint_index": 0,
+              "x_mm": 2300.0,
+              "y_mm": 3400.0
+            },
+            {
+              "waypoint_index": 1,
+              "x_mm": 2300.0,
+              "y_mm": 3560.0
+            },
+            {
+              "waypoint_index": 2,
+              "x_mm": 2775.0,
+              "y_mm": 3475.0
+            },
+            {
+              "waypoint_index": 3,
+              "x_mm": 3275.0,
+              "y_mm": 1675.0
+            },
+            {
+              "waypoint_index": 4,
+              "x_mm": 6050.0,
+              "y_mm": 1460.0
+            },
+            {
+              "waypoint_index": 5,
+              "x_mm": 6050.0,
+              "y_mm": 1300.0
+            }
+          ],
+          "search_stats": {
+            "direct_connection": false,
+            "expanded_nodes": 10868,
+            "grid_nodes_in_path": 103,
+            "start_connector_cells": 63,
+            "goal_connector_cells": 1,
+            "search_cost_mm": 5651.727595808023
+          },
+          "string_pulling_applied": true,
+          "revision": 2,
+          "reroute_id": "RR-10",
+          "original_source": "CNC_04",
+          "original_target": "FINISHED_CONVEYOR",
+          "reassigned_machine": "CNC_03",
+          "trigger_machine": "CNC_04"
+        }
+      ]
+    }
+  ],
+  "final_active_revision": 2,
+  "final_active_tasks": [
+    {
+      "task_id": "T03",
+      "name": "raw_to_cnc_03",
+      "source": "RAW_BUFFER",
+      "target": "CNC_03",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_03",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 5,
+      "path_length_mm": 3007.959,
+      "straight_line_mm": 2459.675,
+      "detour_ratio": 1.223,
+      "min_clearance_mm": 87.038,
+      "min_required_margin_mm": 27.038,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 1200.0,
+        "start_access_y_mm": 1360.0,
+        "end_access_x_mm": 2300.0,
+        "end_access_y_mm": 3560.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 903.087,
+      "docking_end_margin_mm": 580.0,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 1,
+        "distance_mm": 87.0384541792023
+      },
+      "min_margin_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 1,
+        "distance_mm": 87.0384541792023,
+        "required_margin_mm": 60.0,
+        "margin_mm": 27.038454179202304
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 1200.0,
+          "y_mm": 1200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 1200.0,
+          "y_mm": 1360.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 1825.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 2300.0,
+          "y_mm": 3560.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 2300.0,
+          "y_mm": 3400.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 4005,
+        "grid_nodes_in_path": 53,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 3105.758090975346
+      },
+      "string_pulling_applied": true,
+      "revision": 2,
+      "reroute_id": "",
+      "original_source": "RAW_BUFFER",
+      "original_target": "CNC_03",
+      "reassigned_machine": "",
+      "trigger_machine": ""
+    },
+    {
+      "task_id": "T07",
+      "name": "cnc_03_to_cmm",
+      "source": "CNC_03",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_03",
+      "target_port": "PORT_CMM_01",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 5,
+      "path_length_mm": 2961.885,
+      "straight_line_mm": 2807.134,
+      "detour_ratio": 1.055,
+      "min_clearance_mm": 160.0,
+      "min_required_margin_mm": 10.707,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 2300.0,
+        "start_access_y_mm": 3560.0,
+        "end_access_x_mm": 4940.0,
+        "end_access_y_mm": 3600.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 663.481,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0
+      },
+      "min_margin_at": {
+        "blocker_id": "HZ_CNC_04",
+        "kind": "hot_zone",
+        "segment_index_in_nav": 0,
+        "distance_mm": 210.7067563659693,
+        "required_margin_mm": 200.0,
+        "margin_mm": 10.706756365969312
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 2300.0,
+          "y_mm": 3400.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 2300.0,
+          "y_mm": 3560.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 3575.0,
+          "y_mm": 3625.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 4940.0,
+          "y_mm": 3600.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 5100.0,
+          "y_mm": 3600.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 3670,
+        "grid_nodes_in_path": 45,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 2650.6493767917414
+      },
+      "string_pulling_applied": true,
+      "revision": 2,
+      "reroute_id": "RR-04",
+      "original_source": "CNC_03",
+      "original_target": "CMM_01",
+      "reassigned_machine": "",
+      "trigger_machine": "CNC_04"
+    },
+    {
+      "task_id": "T12",
+      "name": "cnc_03_to_finished",
+      "source": "CNC_03",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_03",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 6,
+      "path_length_mm": 5454.016,
+      "straight_line_mm": 4297.965,
+      "detour_ratio": 1.269,
+      "min_clearance_mm": 87.038,
+      "min_required_margin_mm": 27.038,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 2300.0,
+        "start_access_y_mm": 3560.0,
+        "end_access_x_mm": 6050.0,
+        "end_access_y_mm": 1460.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 827.278,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 87.03845417920226
+      },
+      "min_margin_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 87.03845417920226,
+        "required_margin_mm": 60.0,
+        "margin_mm": 27.03845417920226
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 2300.0,
+          "y_mm": 3400.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 2300.0,
+          "y_mm": 3560.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 2775.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 3275.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 6050.0,
+          "y_mm": 1460.0
+        },
+        {
+          "waypoint_index": 5,
+          "x_mm": 6050.0,
+          "y_mm": 1300.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 10868,
+        "grid_nodes_in_path": 103,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 5651.727595808023
+      },
+      "string_pulling_applied": true,
+      "revision": 2,
+      "reroute_id": "RR-05",
+      "original_source": "CNC_03",
+      "original_target": "FINISHED_CONVEYOR",
+      "reassigned_machine": "",
+      "trigger_machine": "CNC_04"
+    },
+    {
+      "task_id": "T02",
+      "name": "raw_to_cnc_02",
+      "source": "RAW_BUFFER",
+      "target": "CNC_01",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_01",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 5,
+      "path_length_mm": 3321.668,
+      "straight_line_mm": 3195.309,
+      "detour_ratio": 1.04,
+      "min_clearance_mm": 95.937,
+      "min_required_margin_mm": 35.937,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 1200.0,
+        "start_access_y_mm": 1360.0,
+        "end_access_x_mm": 2300.0,
+        "end_access_y_mm": 4040.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 903.087,
+      "docking_end_margin_mm": 580.0,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 95.93655015712716
+      },
+      "min_margin_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 95.93655015712716,
+        "required_margin_mm": 60.0,
+        "margin_mm": 35.93655015712716
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 1200.0,
+          "y_mm": 1200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 1200.0,
+          "y_mm": 1360.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 1925.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 2300.0,
+          "y_mm": 4040.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 2300.0,
+          "y_mm": 4200.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 4791,
+        "grid_nodes_in_path": 60,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 3538.425651904491
+      },
+      "string_pulling_applied": true,
+      "revision": 2,
+      "reroute_id": "",
+      "original_source": "RAW_BUFFER",
+      "original_target": "CNC_02",
+      "reassigned_machine": "CNC_01",
+      "trigger_machine": ""
+    },
+    {
+      "task_id": "T06",
+      "name": "cnc_02_to_cmm",
+      "source": "CNC_01",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_01",
+      "target_port": "PORT_CMM_01",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 4,
+      "path_length_mm": 2996.416,
+      "straight_line_mm": 2863.564,
+      "detour_ratio": 1.046,
+      "min_clearance_mm": 160.0,
+      "min_required_margin_mm": 100.0,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 2300.0,
+        "start_access_y_mm": 4040.0,
+        "end_access_x_mm": 4940.0,
+        "end_access_y_mm": 3600.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 663.481,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0
+      },
+      "min_margin_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0,
+        "required_margin_mm": 60.0,
+        "margin_mm": 100.0
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 2300.0,
+          "y_mm": 4200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 2300.0,
+          "y_mm": 4040.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 4940.0,
+          "y_mm": 3600.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 5100.0,
+          "y_mm": 3600.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": true,
+        "expanded_nodes": 0,
+        "grid_nodes_in_path": 0,
+        "start_connector_cells": 0,
+        "goal_connector_cells": 0
+      },
+      "string_pulling_applied": true,
+      "revision": 2,
+      "reroute_id": "",
+      "original_source": "CNC_02",
+      "original_target": "CMM_01",
+      "reassigned_machine": "CNC_01",
+      "trigger_machine": ""
+    },
+    {
+      "task_id": "T11",
+      "name": "cnc_02_to_finished",
+      "source": "CNC_01",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_01",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 6,
+      "path_length_mm": 5709.61,
+      "straight_line_mm": 4740.517,
+      "detour_ratio": 1.204,
+      "min_clearance_mm": 92.337,
+      "min_required_margin_mm": 32.337,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 2300.0,
+        "start_access_y_mm": 4040.0,
+        "end_access_x_mm": 6050.0,
+        "end_access_y_mm": 1460.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 827.278,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 1,
+        "distance_mm": 92.33713300620286
+      },
+      "min_margin_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 1,
+        "distance_mm": 92.33713300620286,
+        "required_margin_mm": 60.0,
+        "margin_mm": 32.33713300620286
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 2300.0,
+          "y_mm": 4200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 2300.0,
+          "y_mm": 4040.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 2775.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 3275.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 6050.0,
+          "y_mm": 1460.0
+        },
+        {
+          "waypoint_index": 5,
+          "x_mm": 6050.0,
+          "y_mm": 1300.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 11049,
+        "grid_nodes_in_path": 110,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 6072.414652783817
+      },
+      "string_pulling_applied": true,
+      "revision": 2,
+      "reroute_id": "RR-06",
+      "original_source": "CNC_02",
+      "original_target": "FINISHED_CONVEYOR",
+      "reassigned_machine": "CNC_01",
+      "trigger_machine": "CNC_04"
+    },
+    {
+      "task_id": "T01",
+      "name": "raw_to_cnc_01",
+      "source": "RAW_BUFFER",
+      "target": "CNC_01",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_01",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 5,
+      "path_length_mm": 3321.668,
+      "straight_line_mm": 3195.309,
+      "detour_ratio": 1.04,
+      "min_clearance_mm": 95.937,
+      "min_required_margin_mm": 35.937,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 1200.0,
+        "start_access_y_mm": 1360.0,
+        "end_access_x_mm": 2300.0,
+        "end_access_y_mm": 4040.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 903.087,
+      "docking_end_margin_mm": 580.0,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 95.93655015712716
+      },
+      "min_margin_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 95.93655015712716,
+        "required_margin_mm": 60.0,
+        "margin_mm": 35.93655015712716
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 1200.0,
+          "y_mm": 1200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 1200.0,
+          "y_mm": 1360.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 1925.0,
+          "y_mm": 3825.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 2300.0,
+          "y_mm": 4040.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 2300.0,
+          "y_mm": 4200.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 4791,
+        "grid_nodes_in_path": 60,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 3538.425651904491
+      },
+      "string_pulling_applied": true,
+      "revision": 2,
+      "reroute_id": "",
+      "original_source": "RAW_BUFFER",
+      "original_target": "CNC_01",
+      "reassigned_machine": "",
+      "trigger_machine": ""
+    },
+    {
+      "task_id": "T05",
+      "name": "cnc_01_to_cmm",
+      "source": "CNC_01",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_01",
+      "target_port": "PORT_CMM_01",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 4,
+      "path_length_mm": 2996.416,
+      "straight_line_mm": 2863.564,
+      "detour_ratio": 1.046,
+      "min_clearance_mm": 160.0,
+      "min_required_margin_mm": 100.0,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 2300.0,
+        "start_access_y_mm": 4040.0,
+        "end_access_x_mm": 4940.0,
+        "end_access_y_mm": 3600.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 663.481,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0
+      },
+      "min_margin_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0,
+        "required_margin_mm": 60.0,
+        "margin_mm": 100.0
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 2300.0,
+          "y_mm": 4200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 2300.0,
+          "y_mm": 4040.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 4940.0,
+          "y_mm": 3600.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 5100.0,
+          "y_mm": 3600.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": true,
+        "expanded_nodes": 0,
+        "grid_nodes_in_path": 0,
+        "start_connector_cells": 0,
+        "goal_connector_cells": 0
+      },
+      "string_pulling_applied": true,
+      "revision": 2,
+      "reroute_id": "",
+      "original_source": "CNC_01",
+      "original_target": "CMM_01",
+      "reassigned_machine": "",
+      "trigger_machine": ""
+    },
+    {
+      "task_id": "T10",
+      "name": "cnc_01_to_finished",
+      "source": "CNC_01",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_01",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 6,
+      "path_length_mm": 5709.61,
+      "straight_line_mm": 4740.517,
+      "detour_ratio": 1.204,
+      "min_clearance_mm": 92.337,
+      "min_required_margin_mm": 32.337,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 2300.0,
+        "start_access_y_mm": 4040.0,
+        "end_access_x_mm": 6050.0,
+        "end_access_y_mm": 1460.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 827.278,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 1,
+        "distance_mm": 92.33713300620286
+      },
+      "min_margin_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 1,
+        "distance_mm": 92.33713300620286,
+        "required_margin_mm": 60.0,
+        "margin_mm": 32.33713300620286
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 2300.0,
+          "y_mm": 4200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 2300.0,
+          "y_mm": 4040.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 2775.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 3275.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 6050.0,
+          "y_mm": 1460.0
+        },
+        {
+          "waypoint_index": 5,
+          "x_mm": 6050.0,
+          "y_mm": 1300.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 11049,
+        "grid_nodes_in_path": 110,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 6072.414652783817
+      },
+      "string_pulling_applied": true,
+      "revision": 2,
+      "reroute_id": "RR-07",
+      "original_source": "CNC_01",
+      "original_target": "FINISHED_CONVEYOR",
+      "reassigned_machine": "",
+      "trigger_machine": "CNC_04"
+    },
+    {
+      "task_id": "T04",
+      "name": "raw_to_cnc_04",
+      "source": "RAW_BUFFER",
+      "target": "CNC_03",
+      "source_port": "PORT_RAW_BUFFER",
+      "target_port": "PORT_CNC_03",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 5,
+      "path_length_mm": 3007.959,
+      "straight_line_mm": 2459.675,
+      "detour_ratio": 1.223,
+      "min_clearance_mm": 87.038,
+      "min_required_margin_mm": 27.038,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 1200.0,
+        "start_access_y_mm": 1360.0,
+        "end_access_x_mm": 2300.0,
+        "end_access_y_mm": 3560.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 903.087,
+      "docking_end_margin_mm": 580.0,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 1,
+        "distance_mm": 87.0384541792023
+      },
+      "min_margin_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 1,
+        "distance_mm": 87.0384541792023,
+        "required_margin_mm": 60.0,
+        "margin_mm": 27.038454179202304
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 1200.0,
+          "y_mm": 1200.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 1200.0,
+          "y_mm": 1360.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 1825.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 2300.0,
+          "y_mm": 3560.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 2300.0,
+          "y_mm": 3400.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 4005,
+        "grid_nodes_in_path": 53,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 3105.758090975346
+      },
+      "string_pulling_applied": true,
+      "revision": 2,
+      "reroute_id": "RR-08",
+      "original_source": "RAW_BUFFER",
+      "original_target": "CNC_04",
+      "reassigned_machine": "CNC_03",
+      "trigger_machine": "CNC_04"
+    },
+    {
+      "task_id": "T08",
+      "name": "cnc_04_to_cmm",
+      "source": "CNC_03",
+      "target": "CMM_01",
+      "source_port": "PORT_CNC_03",
+      "target_port": "PORT_CMM_01",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 5,
+      "path_length_mm": 2961.885,
+      "straight_line_mm": 2807.134,
+      "detour_ratio": 1.055,
+      "min_clearance_mm": 160.0,
+      "min_required_margin_mm": 10.707,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 2300.0,
+        "start_access_y_mm": 3560.0,
+        "end_access_x_mm": 4940.0,
+        "end_access_y_mm": 3600.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 663.481,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 160.0
+      },
+      "min_margin_at": {
+        "blocker_id": "HZ_CNC_04",
+        "kind": "hot_zone",
+        "segment_index_in_nav": 0,
+        "distance_mm": 210.7067563659693,
+        "required_margin_mm": 200.0,
+        "margin_mm": 10.706756365969312
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 2300.0,
+          "y_mm": 3400.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 2300.0,
+          "y_mm": 3560.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 3575.0,
+          "y_mm": 3625.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 4940.0,
+          "y_mm": 3600.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 5100.0,
+          "y_mm": 3600.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 3670,
+        "grid_nodes_in_path": 45,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 2650.6493767917414
+      },
+      "string_pulling_applied": true,
+      "revision": 2,
+      "reroute_id": "RR-09",
+      "original_source": "CNC_04",
+      "original_target": "CMM_01",
+      "reassigned_machine": "CNC_03",
+      "trigger_machine": "CNC_04"
+    },
+    {
+      "task_id": "T09",
+      "name": "cmm_to_finished",
+      "source": "CMM_01",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CMM_01",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 5,
+      "path_length_mm": 3039.33,
+      "straight_line_mm": 2488.473,
+      "detour_ratio": 1.221,
+      "min_clearance_mm": 78.446,
+      "min_required_margin_mm": 18.446,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 4940.0,
+        "start_access_y_mm": 3600.0,
+        "end_access_x_mm": 6050.0,
+        "end_access_y_mm": 1460.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 663.481,
+      "docking_end_margin_mm": 827.278,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 78.44645405527379
+      },
+      "min_margin_at": {
+        "blocker_id": "CMM_01",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 78.44645405527379,
+        "required_margin_mm": 60.0,
+        "margin_mm": 18.44645405527379
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 5100.0,
+          "y_mm": 3600.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 4940.0,
+          "y_mm": 3600.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 5325.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 6050.0,
+          "y_mm": 1460.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 6050.0,
+          "y_mm": 1300.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 5258,
+        "grid_nodes_in_path": 52,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 3055.758090975346
+      },
+      "string_pulling_applied": true,
+      "revision": 2,
+      "reroute_id": "",
+      "original_source": "CMM_01",
+      "original_target": "FINISHED_CONVEYOR",
+      "reassigned_machine": "",
+      "trigger_machine": ""
+    },
+    {
+      "task_id": "T13",
+      "name": "cnc_04_to_finished",
+      "source": "CNC_03",
+      "target": "FINISHED_CONVEYOR",
+      "source_port": "PORT_CNC_03",
+      "target_port": "PORT_FINISHED_CONVEYOR",
+      "algorithm": "Dijkstra",
+      "waypoint_count": 6,
+      "path_length_mm": 5454.016,
+      "straight_line_mm": 4297.965,
+      "detour_ratio": 1.269,
+      "min_clearance_mm": 87.038,
+      "min_required_margin_mm": 27.038,
+      "docking": {
+        "offset_mm": 160.0,
+        "start_access_x_mm": 2300.0,
+        "start_access_y_mm": 3560.0,
+        "end_access_x_mm": 6050.0,
+        "end_access_y_mm": 1460.0
+      },
+      "docking_start_ok": true,
+      "docking_end_ok": true,
+      "docking_start_detail": "ok",
+      "docking_end_detail": "ok",
+      "docking_start_margin_mm": 580.0,
+      "docking_end_margin_mm": 827.278,
+      "own_access_clear": true,
+      "min_clearance_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 87.03845417920226
+      },
+      "min_margin_at": {
+        "blocker_id": "CNC_03",
+        "kind": "machine",
+        "segment_index_in_nav": 0,
+        "distance_mm": 87.03845417920226,
+        "required_margin_mm": 60.0,
+        "margin_mm": 27.03845417920226
+      },
+      "checks": {
+        "finite_waypoints": true,
+        "has_docking_shape": true,
+        "start_matches_source_port": true,
+        "end_matches_target_port": true,
+        "waypoints_inside_safety_zone": true,
+        "min_clearance_ge_60_mm": true,
+        "required_margins_ok": true,
+        "detour_ratio_lt_3": true,
+        "docking_tails_clear": true
+      },
+      "path_ok": true,
+      "waypoints": [
+        {
+          "waypoint_index": 0,
+          "x_mm": 2300.0,
+          "y_mm": 3400.0
+        },
+        {
+          "waypoint_index": 1,
+          "x_mm": 2300.0,
+          "y_mm": 3560.0
+        },
+        {
+          "waypoint_index": 2,
+          "x_mm": 2775.0,
+          "y_mm": 3475.0
+        },
+        {
+          "waypoint_index": 3,
+          "x_mm": 3275.0,
+          "y_mm": 1675.0
+        },
+        {
+          "waypoint_index": 4,
+          "x_mm": 6050.0,
+          "y_mm": 1460.0
+        },
+        {
+          "waypoint_index": 5,
+          "x_mm": 6050.0,
+          "y_mm": 1300.0
+        }
+      ],
+      "search_stats": {
+        "direct_connection": false,
+        "expanded_nodes": 10868,
+        "grid_nodes_in_path": 103,
+        "start_connector_cells": 63,
+        "goal_connector_cells": 1,
+        "search_cost_mm": 5651.727595808023
+      },
+      "string_pulling_applied": true,
+      "revision": 2,
+      "reroute_id": "RR-10",
+      "original_source": "CNC_04",
+      "original_target": "FINISHED_CONVEYOR",
+      "reassigned_machine": "CNC_03",
+      "trigger_machine": "CNC_04"
+    }
+  ]
+}

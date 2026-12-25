@@ -1,0 +1,3773 @@
+{
+  "schema_version": "v1.2",
+  "artifact": "mqtt_session",
+  "session_kind": "mission_t8",
+  "generated_at": "2026-12-24T10:11:49Z",
+  "ts": "2026-12-24T10:11:49Z",
+  "author_role": "P4/R4",
+  "group_name": "人人人人人组",
+  "project_object": "box",
+  "run_id": "mission_t8-20261224T101149Z-e0ed7f",
+  "broker_mode": "embedded",
+  "host": "127.0.0.1",
+  "port": 54694,
+  "qos": 1,
+  "topic_prefix": "capstone/group5/c3",
+  "duration_s": 0.1219,
+  "mission_duration_s": 0.1219,
+  "message_duration_s": 0.0417,
+  "pub_count": 155,
+  "recv_count": 155,
+  "lost_count": 0,
+  "duplicate_count": 0,
+  "payload_mismatch_count": 0,
+  "sensor_rows": 84,
+  "sensor_message_count": 84,
+  "robot_pose_message_count": 67,
+  "alarm_events": 2,
+  "alarm_event_count": 2,
+  "alarm_message_count": 2,
+  "reroute_events": 10,
+  "reroute_event_count": 10,
+  "reroute_message_count": 2,
+  "expected_message_count": 155,
+  "message_type_counts": [
+    {
+      "message_type": "alarm",
+      "count": 2
+    },
+    {
+      "message_type": "reroute",
+      "count": 2
+    },
+    {
+      "message_type": "robot_pose",
+      "count": 67
+    },
+    {
+      "message_type": "sensor",
+      "count": 84
+    }
+  ],
+  "unique_topic_count": 24,
+  "topics": [
+    "capstone/group5/c3/alarm",
+    "capstone/group5/c3/reroute",
+    "capstone/group5/c3/robot/pose",
+    "capstone/group5/c3/sensor/CMM_01/status",
+    "capstone/group5/c3/sensor/CMM_01/temperature",
+    "capstone/group5/c3/sensor/CMM_01/vibration",
+    "capstone/group5/c3/sensor/CNC_01/status",
+    "capstone/group5/c3/sensor/CNC_01/temperature",
+    "capstone/group5/c3/sensor/CNC_01/vibration",
+    "capstone/group5/c3/sensor/CNC_02/status",
+    "capstone/group5/c3/sensor/CNC_02/temperature",
+    "capstone/group5/c3/sensor/CNC_02/vibration",
+    "capstone/group5/c3/sensor/CNC_03/status",
+    "capstone/group5/c3/sensor/CNC_03/temperature",
+    "capstone/group5/c3/sensor/CNC_03/vibration",
+    "capstone/group5/c3/sensor/CNC_04/status",
+    "capstone/group5/c3/sensor/CNC_04/temperature",
+    "capstone/group5/c3/sensor/CNC_04/vibration",
+    "capstone/group5/c3/sensor/FINISHED_CONVEYOR/status",
+    "capstone/group5/c3/sensor/FINISHED_CONVEYOR/temperature",
+    "capstone/group5/c3/sensor/FINISHED_CONVEYOR/vibration",
+    "capstone/group5/c3/sensor/RAW_BUFFER/status",
+    "capstone/group5/c3/sensor/RAW_BUFFER/temperature",
+    "capstone/group5/c3/sensor/RAW_BUFFER/vibration"
+  ],
+  "topic_counts": [
+    {
+      "topic": "capstone/group5/c3/alarm",
+      "count": 2
+    },
+    {
+      "topic": "capstone/group5/c3/reroute",
+      "count": 2
+    },
+    {
+      "topic": "capstone/group5/c3/robot/pose",
+      "count": 67
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CMM_01/status",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CMM_01/temperature",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CMM_01/vibration",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CNC_01/status",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CNC_01/temperature",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CNC_01/vibration",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CNC_02/status",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CNC_02/temperature",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CNC_02/vibration",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CNC_03/status",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CNC_03/temperature",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CNC_03/vibration",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CNC_04/status",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CNC_04/temperature",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/CNC_04/vibration",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/status",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/temperature",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/vibration",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/status",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/temperature",
+      "count": 4
+    },
+    {
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/vibration",
+      "count": 4
+    }
+  ],
+  "evidence_valid": true,
+  "note": "real embedded MQTT 3.1.1 TCP broker on 127.0.0.1 + paho-mqtt publisher/subscriber; not a GUI replay",
+  "source": {
+    "factory_data": "Output_Data/factory_data.json",
+    "factory_data_sha256": "5a52d9011173dfaef8773f2579a55043c968e5783c781d6573e2b04a3295bf05",
+    "paths_final": "Output_Data/logs/paths_final.json",
+    "paths_final_sha256": "65f4538d4da1061393128bdcb1c35485aeaef7ceb76d404dc8e5f5618a7d0351",
+    "route_csv": "Output_Data/process_route_astar.csv",
+    "route_csv_sha256": "ddab442290379b3c01cc6b12f566e53efcd095acea96742064c4ce70cab29198"
+  },
+  "broker": {
+    "connect_packets": 2,
+    "client_connections": 2,
+    "subscribe_packets": 1,
+    "subscriptions_granted": 1,
+    "unsubscribe_packets": 0,
+    "publish_received": 155,
+    "publish_forwarded": 155,
+    "puback_sent": 155,
+    "pingreq_packets": 0,
+    "disconnect_packets": 0,
+    "client_disconnects": 0,
+    "protocol_errors": 0,
+    "protocol": "MQTT 3.1.1",
+    "bind_host": "127.0.0.1",
+    "bind_port": 54694,
+    "active_clients": 2,
+    "retained_messages": 0,
+    "implementation": "in-process minimal MQTT 3.1.1 TCP broker on 127.0.0.1 (socketserver + paho-mqtt 2.x client)",
+    "paho_version": "2.2.0",
+    "listen_scope": "localhost_only_127.0.0.1"
+  },
+  "publisher": {
+    "client_id": "c3-group5-publisher-e0ed7f",
+    "host": "127.0.0.1",
+    "port": 54694,
+    "connected": true,
+    "connect_count": 1,
+    "publish_attempts": 155,
+    "published_ok": 155,
+    "received_count": 0,
+    "connect_reason": "Success"
+  },
+  "subscriber": {
+    "client_id": "c3-group5-subscriber-e0ed7f",
+    "host": "127.0.0.1",
+    "port": 54694,
+    "connected": true,
+    "connect_count": 1,
+    "publish_attempts": 0,
+    "published_ok": 0,
+    "received_count": 155,
+    "topic_filter": "capstone/group5/c3/#",
+    "requested_qos": 1,
+    "granted_qos": [
+      1
+    ],
+    "unique_topics_received": 24
+  },
+  "checks": [
+    {
+      "check_id": "session_completed_without_error",
+      "passed": true,
+      "detail": "error='', wait_for_expected_messages=True"
+    },
+    {
+      "check_id": "broker_mode_embedded_and_localhost_only",
+      "passed": true,
+      "detail": "broker_mode=embedded, host=127.0.0.1, port=54694, protocol=MQTT 3.1.1"
+    },
+    {
+      "check_id": "real_tcp_broker_connections_2_clients",
+      "passed": true,
+      "detail": "connect_packets=2, client_connections=2, protocol_errors=0"
+    },
+    {
+      "check_id": "subscriber_wildcard_subscription_granted_qos1",
+      "passed": true,
+      "detail": "topic_filter=capstone/group5/c3/#, requested_qos=1, granted_qos=[1]"
+    },
+    {
+      "check_id": "pub_count_equals_expected_messages",
+      "passed": true,
+      "detail": "expected=155, pub_count=155, publisher_published_ok=155"
+    },
+    {
+      "check_id": "message_type_counts_match_expected",
+      "passed": true,
+      "detail": "expected={'sensor': 84, 'robot_pose': 67, 'alarm': 2, 'reroute': 2}, published={'sensor': 84, 'alarm': 2, 'reroute': 2, 'robot_pose': 67}, received={'sensor': 84, 'alarm': 2, 'reroute': 2, 'robot_pose': 67}"
+    },
+    {
+      "check_id": "pub_count_equals_recv_count_and_lost_zero",
+      "passed": true,
+      "detail": "pub_count=155, recv_count=155, lost_count=0, subscriber_received=155"
+    },
+    {
+      "check_id": "broker_inbound_publish_equals_pub_count",
+      "passed": true,
+      "detail": "broker.publish_received=155, pub_count=155"
+    },
+    {
+      "check_id": "broker_forwarded_equals_recv_count_single_subscriber",
+      "passed": true,
+      "detail": "broker.publish_forwarded=155, recv_count=155, broker.puback_sent=155"
+    },
+    {
+      "check_id": "payload_roundtrip_integrity_no_missing_unexpected_duplicates",
+      "passed": true,
+      "detail": "missing=0, unexpected=0, duplicates=0, payload_mismatch=0"
+    },
+    {
+      "check_id": "qos1_used_for_all_published_and_received_messages",
+      "passed": true,
+      "detail": "session_qos=1, all_pub_qos1=True, all_recv_qos1=True"
+    },
+    {
+      "check_id": "topic_prefix_and_snake_case_json_keys",
+      "passed": true,
+      "detail": "topic_prefix=capstone/group5/c3, unique_topics=24, snake_case_keys_ok=True, version_field_ok=True"
+    },
+    {
+      "check_id": "session_duration_measured_and_session_json_metrics_ready",
+      "passed": true,
+      "detail": "message_duration_s=0.0417, total_duration_s=0.1219, broker_port=54694"
+    },
+    {
+      "check_id": "sensor_topics_cover_21_sensors_7_machines_3_types",
+      "passed": true,
+      "detail": "sensor_messages=84/84, unique_sensor_topics=21/21, expected_sensor_topics=21/21"
+    },
+    {
+      "check_id": "alarm_messages_roundtrip_valid",
+      "passed": true,
+      "detail": "alarm_messages_received=2/2, payload_valid=2/2 (level=ALARM, version=v1)"
+    },
+    {
+      "check_id": "reroute_messages_roundtrip_valid",
+      "passed": true,
+      "detail": "reroute_messages_received=2/2, payload_valid=2/2, revisions=[1, 2]"
+    },
+    {
+      "check_id": "robot_pose_messages_valid",
+      "passed": true,
+      "detail": "robot_pose_messages=67/67, payload_valid=67/67"
+    },
+    {
+      "check_id": "alarm_and_reroute_events_recorded",
+      "passed": true,
+      "detail": "alarm_events=2 (alarm messages 2), reroute_events=10 (reroute messages 2)"
+    }
+  ],
+  "check_count": 18,
+  "passed_count": 18,
+  "failed_count": 0,
+  "failures": [],
+  "overall": "PASS",
+  "message_log": [
+    {
+      "seq": 1,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CMM_01/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "d41cd605b75e09b364c3c3348a595f93173cae6bc392e6fc84008528a6104445",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CMM_01",
+        "sensor_id": "cmm_01_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 2,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CMM_01/temperature",
+      "qos": 1,
+      "payload_bytes": 167,
+      "payload_sha256": "0cf8ae3097bbcf4fee770b3225b317a59776010eca6523158e011cbc4c697836",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CMM_01",
+        "sensor_id": "cmm_01_temperature",
+        "type": "temperature",
+        "value": 55.25,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 3,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CMM_01/vibration",
+      "qos": 1,
+      "payload_bytes": 160,
+      "payload_sha256": "4795717a9afa7c0dfe2c48c8619fda063642a4b2839c1f540c04c1d0131e511a",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CMM_01",
+        "sensor_id": "cmm_01_vibration",
+        "type": "vibration",
+        "value": 2.5,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 4,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_01/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "f36e6d4d8c548195aa9094c2e4ebf67bad5d24f572bf3693fb610ef84cb644a6",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_01",
+        "sensor_id": "cnc_01_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 5,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_01/temperature",
+      "qos": 1,
+      "payload_bytes": 166,
+      "payload_sha256": "ad0a3a8b57ce79dfd87d352a950dce26ed31219ce8b97d3c9c0cdbe4c336453b",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_01",
+        "sensor_id": "cnc_01_temperature",
+        "type": "temperature",
+        "value": 59.0,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 6,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_01/vibration",
+      "qos": 1,
+      "payload_bytes": 160,
+      "payload_sha256": "e218c4ec7f9e7d6277b7cb4ddacbae94d03ab92131d412edd8e92b6f79b51e9c",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_01",
+        "sensor_id": "cnc_01_vibration",
+        "type": "vibration",
+        "value": 1.8,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 7,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_02/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "657693647d0cd712ab92f9143724faacd13dbca1993039ca0c5f6fddd54bd700",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_02",
+        "sensor_id": "cnc_02_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 8,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_02/temperature",
+      "qos": 1,
+      "payload_bytes": 166,
+      "payload_sha256": "6b2a39678b50842256e54a36bd4c3ec539498c1d8e99e460dcb6f7e70cd33835",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_02",
+        "sensor_id": "cnc_02_temperature",
+        "type": "temperature",
+        "value": 54.0,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 9,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_02/vibration",
+      "qos": 1,
+      "payload_bytes": 161,
+      "payload_sha256": "6d4d94a24cde5f60212db3cb0514ac8dd380d96757ec9a4afb95e4b925c6cc20",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_02",
+        "sensor_id": "cnc_02_vibration",
+        "type": "vibration",
+        "value": 2.85,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 10,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_03/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "d6bf4ac16045b341c58ae3cb5aee46d295439b9c69cd778fafa214b529b061b9",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_03",
+        "sensor_id": "cnc_03_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 11,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_03/temperature",
+      "qos": 1,
+      "payload_bytes": 167,
+      "payload_sha256": "2d27e42a322b9c0c813f1ba0365da8044e99db7367089deb6db6fe145570ec32",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_03",
+        "sensor_id": "cnc_03_temperature",
+        "type": "temperature",
+        "value": 57.75,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 12,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_03/vibration",
+      "qos": 1,
+      "payload_bytes": 161,
+      "payload_sha256": "179b5acec12c33d7514b48104738cceeae73ba0e6aa154fa414609fe3e9bbb5b",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_03",
+        "sensor_id": "cnc_03_vibration",
+        "type": "vibration",
+        "value": 2.15,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 13,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_04/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "c19f3076ab3ef906668d108d3d28014102948eb0f3c21f1574da4ed911a2c5f8",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_04",
+        "sensor_id": "cnc_04_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 14,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_04/temperature",
+      "qos": 1,
+      "payload_bytes": 166,
+      "payload_sha256": "a1237a73f4d24abf254f49e918b734c1dcafa127b78d105969bde10aef410e46",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_04",
+        "sensor_id": "cnc_04_temperature",
+        "type": "temperature",
+        "value": 61.5,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 15,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_04/vibration",
+      "qos": 1,
+      "payload_bytes": 160,
+      "payload_sha256": "e17bf683dbdef990c8c53298e0849844ccaf43a2ef6aabae7a034fca64d4f86b",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_04",
+        "sensor_id": "cnc_04_vibration",
+        "type": "vibration",
+        "value": 3.2,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 16,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/status",
+      "qos": 1,
+      "payload_bytes": 180,
+      "payload_sha256": "0f530ad658806e804b28cadaeeefaa0952079bfe5f6101a0093f847bfb593dd6",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "FINISHED_CONVEYOR",
+        "sensor_id": "finished_conveyor_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 17,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/temperature",
+      "qos": 1,
+      "payload_bytes": 188,
+      "payload_sha256": "467a7e89fd2f254424bd6a9ef32591744ab69200a9ddc9852d54cfeb1af6fd50",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "FINISHED_CONVEYOR",
+        "sensor_id": "finished_conveyor_temperature",
+        "type": "temperature",
+        "value": 56.5,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 18,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/vibration",
+      "qos": 1,
+      "payload_bytes": 182,
+      "payload_sha256": "d8e3adc23d1f5e6049359de1c93cf497f9c9e4c6a549375d241c6bf70ed38bbf",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "FINISHED_CONVEYOR",
+        "sensor_id": "finished_conveyor_vibration",
+        "type": "vibration",
+        "value": 2.5,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 19,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/status",
+      "qos": 1,
+      "payload_bytes": 166,
+      "payload_sha256": "01c3986b2846bf3ae71e799abf32ca1244084f42c4bf984b687b7fff9ebcf6e1",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "RAW_BUFFER",
+        "sensor_id": "raw_buffer_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 20,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/temperature",
+      "qos": 1,
+      "payload_bytes": 175,
+      "payload_sha256": "45012a0181cd9621849b5d3a04ed5e574de589dd50cc3c068fba5d49e0b2b1f1",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "RAW_BUFFER",
+        "sensor_id": "raw_buffer_temperature",
+        "type": "temperature",
+        "value": 60.25,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 21,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/vibration",
+      "qos": 1,
+      "payload_bytes": 168,
+      "payload_sha256": "e4d177f17b9677146e8701bb3c7299817392f4d4a532a78728dcb185f150cf0d",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "RAW_BUFFER",
+        "sensor_id": "raw_buffer_vibration",
+        "type": "vibration",
+        "value": 1.8,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 22,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CMM_01/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "63536b589442dafec4938ad788cbbcf6e2c506b797b57b274a6f63c877ee5b9d",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CMM_01",
+        "sensor_id": "cmm_01_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 23,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CMM_01/temperature",
+      "qos": 1,
+      "payload_bytes": 167,
+      "payload_sha256": "1d7ccad92560fc705fad703c36d2a66f1737d9b591fa0fe523ca9beef22a7baa",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CMM_01",
+        "sensor_id": "cmm_01_temperature",
+        "type": "temperature",
+        "value": 55.25,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 24,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CMM_01/vibration",
+      "qos": 1,
+      "payload_bytes": 160,
+      "payload_sha256": "d417d3185f21847f83156ff29932b9843c4d66a7f6ebf9f41e10e8f63048045f",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CMM_01",
+        "sensor_id": "cmm_01_vibration",
+        "type": "vibration",
+        "value": 2.5,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 25,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_01/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "c6504f3ab048242883a2c2cc371b1835051a6e133fbed3b676c354a7ca310ada",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_01",
+        "sensor_id": "cnc_01_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 26,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_01/temperature",
+      "qos": 1,
+      "payload_bytes": 166,
+      "payload_sha256": "f59188659393cc752f49e70d56afd07464c16cbc77a5bc49daf245f8f2efdab1",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_01",
+        "sensor_id": "cnc_01_temperature",
+        "type": "temperature",
+        "value": 59.0,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 27,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_01/vibration",
+      "qos": 1,
+      "payload_bytes": 160,
+      "payload_sha256": "5c63706e29a7c1495d25eec9b9cb4f4c837d595462c23661c466fce4330b5e90",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_01",
+        "sensor_id": "cnc_01_vibration",
+        "type": "vibration",
+        "value": 1.8,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 28,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_02/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "3c08f95fb1a87a18f59e081581b1385832f14c4653e45f22cd25dd691f62e55b",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_02",
+        "sensor_id": "cnc_02_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 29,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_02/temperature",
+      "qos": 1,
+      "payload_bytes": 165,
+      "payload_sha256": "4f7e2575c3c54750a44d45e356a733d7644c6401967293310f238d467fd35234",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_02",
+        "sensor_id": "cnc_02_temperature",
+        "type": "temperature",
+        "value": 84.0,
+        "unit": "deg_c",
+        "status": "ALARM",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 30,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_02/vibration",
+      "qos": 1,
+      "payload_bytes": 161,
+      "payload_sha256": "bd78f6d36fd41323ddcfc63197d07f19d342bc945ea0d7b4ed3a5eedd704039d",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_02",
+        "sensor_id": "cnc_02_vibration",
+        "type": "vibration",
+        "value": 5.6,
+        "unit": "mm/s",
+        "status": "WARNING",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 31,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_03/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "1deea8fdaa80df22f7b1ec4dfd387f8daab6834ce2a6005f9c69c4db53d4780d",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_03",
+        "sensor_id": "cnc_03_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 32,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_03/temperature",
+      "qos": 1,
+      "payload_bytes": 167,
+      "payload_sha256": "3111bb88961d84126c54a96434a01f6e41a93fbdef8ca589fc8f4d4b4b82611e",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_03",
+        "sensor_id": "cnc_03_temperature",
+        "type": "temperature",
+        "value": 57.75,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 33,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_03/vibration",
+      "qos": 1,
+      "payload_bytes": 161,
+      "payload_sha256": "509bced76f778d7912a5962b9a042f999f7e294f7314f7dd3d893f833e18ab46",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_03",
+        "sensor_id": "cnc_03_vibration",
+        "type": "vibration",
+        "value": 4.8,
+        "unit": "mm/s",
+        "status": "WARNING",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 34,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_04/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "d6318f3fa640e09221b19ae41acd7d26f7749be63915edc32047b4edd88504ae",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_04",
+        "sensor_id": "cnc_04_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 35,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_04/temperature",
+      "qos": 1,
+      "payload_bytes": 166,
+      "payload_sha256": "3f789739c203a1b4b812d667e07e711dfc2850d1c48de849ba88c511f0a4f293",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_04",
+        "sensor_id": "cnc_04_temperature",
+        "type": "temperature",
+        "value": 61.5,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 36,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_04/vibration",
+      "qos": 1,
+      "payload_bytes": 160,
+      "payload_sha256": "4a9dc24ea7870ebedf9bc6f914c0f8a0a1f8bf69e3537887f11fe14ab71fa316",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_04",
+        "sensor_id": "cnc_04_vibration",
+        "type": "vibration",
+        "value": 3.2,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 37,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/status",
+      "qos": 1,
+      "payload_bytes": 180,
+      "payload_sha256": "afb2720dc42573c006e7b79daab6346551536a1b98bf15fcb03c31d44879a359",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "FINISHED_CONVEYOR",
+        "sensor_id": "finished_conveyor_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 38,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/temperature",
+      "qos": 1,
+      "payload_bytes": 188,
+      "payload_sha256": "9504a03e2fd73d91e0fae44e952ae82817df22b327dd825996b0ce7f6c5d3a50",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "FINISHED_CONVEYOR",
+        "sensor_id": "finished_conveyor_temperature",
+        "type": "temperature",
+        "value": 56.5,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 39,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/vibration",
+      "qos": 1,
+      "payload_bytes": 182,
+      "payload_sha256": "70ff2e44e750ef21ccf56c3211acb9204247d6acc14512766d659386eb6657f6",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "FINISHED_CONVEYOR",
+        "sensor_id": "finished_conveyor_vibration",
+        "type": "vibration",
+        "value": 2.5,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 40,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/status",
+      "qos": 1,
+      "payload_bytes": 166,
+      "payload_sha256": "43251a43c23011e91f9b4d593e860a03d83b2362100f7fca8fa021f0c0ac7d7a",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "RAW_BUFFER",
+        "sensor_id": "raw_buffer_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 41,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/temperature",
+      "qos": 1,
+      "payload_bytes": 175,
+      "payload_sha256": "93ae8c3f22a1b90e10828acda4fc8aa12533f8ba094ad1daf628673477858a7f",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "RAW_BUFFER",
+        "sensor_id": "raw_buffer_temperature",
+        "type": "temperature",
+        "value": 60.25,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 42,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/vibration",
+      "qos": 1,
+      "payload_bytes": 168,
+      "payload_sha256": "67a89fb729aca69ef879a47bc0500d200ba397a4917ee09ed0ada74afec97d79",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "RAW_BUFFER",
+        "sensor_id": "raw_buffer_vibration",
+        "type": "vibration",
+        "value": 1.8,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 43,
+      "message_type": "alarm",
+      "topic": "capstone/group5/c3/alarm",
+      "qos": 1,
+      "payload_bytes": 182,
+      "payload_sha256": "91be1c026f3988b11eaf6734add7cdf6aae8efd23f0661338609efc0cc6950a8",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "event_type": "temperature_overlimit",
+        "machine_id": "CNC_02",
+        "sensor_id": "cnc_02_temperature",
+        "level": "ALARM",
+        "value": 84.0,
+        "threshold": 80.0,
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 44,
+      "message_type": "reroute",
+      "topic": "capstone/group5/c3/reroute",
+      "qos": 1,
+      "payload_bytes": 582,
+      "payload_sha256": "0cb04c1ef83e9a88e54a35a4cb04e1eb464b2a925327c9dcb8f7435e7800cae1",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "event_type": "reroute",
+        "reroute_id": "RB-01",
+        "revision": 1,
+        "trigger_machine": "CNC_02",
+        "trigger_reason": "temperature_overlimit",
+        "hot_zone": {
+          "hot_zone_id": "HZ_CNC_02",
+          "machine_id": "CNC_02",
+          "margin_mm": 200.0,
+          "x_min_mm": 3100.0,
+          "y_min_mm": 4000.0,
+          "x_max_mm": 4300.0,
+          "y_max_mm": 5200.0,
+          "machine_x_min_mm": 3300.0,
+          "machine_y_min_mm": 4200.0,
+          "machine_x_max_mm": 4100.0,
+          "machine_y_max_mm": 5000.0,
+          "status": "active",
+          "isolation_rule": "active_for_whole_mission_until_manual_reset"
+        },
+        "affected_tasks": [
+          "T02",
+          "T06",
+          "T11"
+        ],
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1",
+        "reroute_ids": [
+          "RR-01",
+          "RR-02",
+          "RR-03"
+        ]
+      }
+    },
+    {
+      "seq": 45,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CMM_01/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "27d695c0e661986b78014cb60c96fa78c0a0fb5df7ba956d68c7302b722e4043",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CMM_01",
+        "sensor_id": "cmm_01_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 46,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CMM_01/temperature",
+      "qos": 1,
+      "payload_bytes": 167,
+      "payload_sha256": "a6e751655cd01e1bbdc623a881ddbaefb3e252aba63df1d25cc4dd911419c8a5",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CMM_01",
+        "sensor_id": "cmm_01_temperature",
+        "type": "temperature",
+        "value": 55.25,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 47,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CMM_01/vibration",
+      "qos": 1,
+      "payload_bytes": 160,
+      "payload_sha256": "82b3afda5466ef77ae4afb9acd123e59289d0c8383608ee25aa1a27a4d9226e1",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CMM_01",
+        "sensor_id": "cmm_01_vibration",
+        "type": "vibration",
+        "value": 2.5,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 48,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_01/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "5497f4b339f37100444eb463b059957a5a89b4cd65a7edf84d369784e67dbf11",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_01",
+        "sensor_id": "cnc_01_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 49,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_01/temperature",
+      "qos": 1,
+      "payload_bytes": 166,
+      "payload_sha256": "d6aad2370332c2682312d8d7b10044b271f04798414919069a1f98272e3659a2",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_01",
+        "sensor_id": "cnc_01_temperature",
+        "type": "temperature",
+        "value": 59.0,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 50,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_01/vibration",
+      "qos": 1,
+      "payload_bytes": 160,
+      "payload_sha256": "9c37b5da4a1f6f0aac6ca250e3ccd8170ed7eb87a871af70e57bbd4aec890031",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_01",
+        "sensor_id": "cnc_01_vibration",
+        "type": "vibration",
+        "value": 1.8,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 51,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_02/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "b768bca3d379a607e64273f805d3ee194202e232fe7ac06221baa0cfaef92569",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_02",
+        "sensor_id": "cnc_02_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 52,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_02/temperature",
+      "qos": 1,
+      "payload_bytes": 165,
+      "payload_sha256": "ab5bd2c80aef776f341d8b960a884a6a02b13399c065210c791340bffb9d2281",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_02",
+        "sensor_id": "cnc_02_temperature",
+        "type": "temperature",
+        "value": 84.0,
+        "unit": "deg_c",
+        "status": "ALARM",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 53,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_02/vibration",
+      "qos": 1,
+      "payload_bytes": 161,
+      "payload_sha256": "9d639c1048a8a4af05d33ec52dcd051961a12a30c6bb614c1d6e530ad8bd9c29",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_02",
+        "sensor_id": "cnc_02_vibration",
+        "type": "vibration",
+        "value": 5.6,
+        "unit": "mm/s",
+        "status": "WARNING",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 54,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_03/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "7c8fbab8682d8e70f80ca7e8249bbf43fb41ea4f1f126e2ff70077b448551f4f",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_03",
+        "sensor_id": "cnc_03_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 55,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_03/temperature",
+      "qos": 1,
+      "payload_bytes": 167,
+      "payload_sha256": "7e95dfc6cd489f2c38cd81d25a2dc25be3b8c0a265bf8c5c3b774d06bc8405d7",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_03",
+        "sensor_id": "cnc_03_temperature",
+        "type": "temperature",
+        "value": 57.75,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 56,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_03/vibration",
+      "qos": 1,
+      "payload_bytes": 161,
+      "payload_sha256": "7ceecda90455921c37ae1a2217ed869e08dd374f57d2c0bfcbbd31835b63c411",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_03",
+        "sensor_id": "cnc_03_vibration",
+        "type": "vibration",
+        "value": 4.8,
+        "unit": "mm/s",
+        "status": "WARNING",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 57,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_04/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "eac39162c778d743fb01ac414ec964b0bd5e88922ba2f3d640ff4ab034ad9441",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_04",
+        "sensor_id": "cnc_04_status",
+        "type": "status",
+        "value": "fault",
+        "unit": "state",
+        "status": "ALARM",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 58,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_04/temperature",
+      "qos": 1,
+      "payload_bytes": 167,
+      "payload_sha256": "aa9be37be73dc12ac58a256a3f62924673a34b18c2ca73a746c54196d8b0b8d0",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_04",
+        "sensor_id": "cnc_04_temperature",
+        "type": "temperature",
+        "value": 76.5,
+        "unit": "deg_c",
+        "status": "WARNING",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 59,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_04/vibration",
+      "qos": 1,
+      "payload_bytes": 161,
+      "payload_sha256": "07089c0f79c278cc1d3d99df73ef2a7cc8c635806568482ff8deec2745663a77",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_04",
+        "sensor_id": "cnc_04_vibration",
+        "type": "vibration",
+        "value": 5.2,
+        "unit": "mm/s",
+        "status": "WARNING",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 60,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/status",
+      "qos": 1,
+      "payload_bytes": 180,
+      "payload_sha256": "f6493e99616fe0d05bace6df363dcf605185bd8267ea9c6fdf052a14633005dd",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "FINISHED_CONVEYOR",
+        "sensor_id": "finished_conveyor_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 61,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/temperature",
+      "qos": 1,
+      "payload_bytes": 188,
+      "payload_sha256": "d7488880b7bd9c0f9d6cca0cb8b9a20fa5a99609044f8f30936ded0d23c4860c",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "FINISHED_CONVEYOR",
+        "sensor_id": "finished_conveyor_temperature",
+        "type": "temperature",
+        "value": 56.5,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 62,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/vibration",
+      "qos": 1,
+      "payload_bytes": 182,
+      "payload_sha256": "8f6face6f40f7a4bd6928ab147a05871147a3ccfa02afc94059bb5baf18628ce",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "FINISHED_CONVEYOR",
+        "sensor_id": "finished_conveyor_vibration",
+        "type": "vibration",
+        "value": 2.5,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 63,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/status",
+      "qos": 1,
+      "payload_bytes": 166,
+      "payload_sha256": "67a0a3906587c8a3f46b78291228657a7e2a3a07bc76bf617208b869265d9740",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "RAW_BUFFER",
+        "sensor_id": "raw_buffer_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 64,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/temperature",
+      "qos": 1,
+      "payload_bytes": 175,
+      "payload_sha256": "3573321bcf06bfaa6e45f64de1e9515815a0f3acf2dd52afc064ce9de46f9d90",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "RAW_BUFFER",
+        "sensor_id": "raw_buffer_temperature",
+        "type": "temperature",
+        "value": 60.25,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 65,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/vibration",
+      "qos": 1,
+      "payload_bytes": 168,
+      "payload_sha256": "06b731f6311b44676519943bdd946a3d28fffee87e73697c032e4a2f4a4d8c9e",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "RAW_BUFFER",
+        "sensor_id": "raw_buffer_vibration",
+        "type": "vibration",
+        "value": 1.8,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 66,
+      "message_type": "alarm",
+      "topic": "capstone/group5/c3/alarm",
+      "qos": 1,
+      "payload_bytes": 172,
+      "payload_sha256": "eda8a71056bad2afacaebd3e620ac31d15ac887df8fe95d8cf1f52e51b95c0db",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "event_type": "machine_fault",
+        "machine_id": "CNC_04",
+        "sensor_id": "cnc_04_status",
+        "level": "ALARM",
+        "value": "fault",
+        "threshold": null,
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 67,
+      "message_type": "reroute",
+      "topic": "capstone/group5/c3/reroute",
+      "qos": 1,
+      "payload_bytes": 630,
+      "payload_sha256": "fcdf7b5adaaa447455218bcafb4753c38d7fddc99505d21c486036fd9bda07b6",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "event_type": "reroute",
+        "reroute_id": "RB-02",
+        "revision": 2,
+        "trigger_machine": "CNC_04",
+        "trigger_reason": "machine_fault",
+        "hot_zone": {
+          "hot_zone_id": "HZ_CNC_04",
+          "machine_id": "CNC_04",
+          "margin_mm": 200.0,
+          "x_min_mm": 3100.0,
+          "y_min_mm": 2400.0,
+          "x_max_mm": 4300.0,
+          "y_max_mm": 3600.0,
+          "machine_x_min_mm": 3300.0,
+          "machine_y_min_mm": 2600.0,
+          "machine_x_max_mm": 4100.0,
+          "machine_y_max_mm": 3400.0,
+          "status": "active",
+          "isolation_rule": "active_for_whole_mission_until_manual_reset"
+        },
+        "affected_tasks": [
+          "T07",
+          "T12",
+          "T11",
+          "T10",
+          "T04",
+          "T08",
+          "T13"
+        ],
+        "ts": "2026-12-24T10:11:51Z",
+        "version": "v1",
+        "reroute_ids": [
+          "RR-04",
+          "RR-05",
+          "RR-06",
+          "RR-07",
+          "RR-08",
+          "RR-09",
+          "RR-10"
+        ]
+      }
+    },
+    {
+      "seq": 68,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 140,
+      "payload_sha256": "e7ed131edee64d4c1bcf8afdd7c4817015ea9e035e987e1fa53c51c3fdedb684",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T03",
+        "waypoint_index": 0,
+        "x_mm": 1200.0,
+        "y_mm": 1200.0,
+        "yaw_deg": 90.0,
+        "ts": "2026-12-24T10:11:52Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 69,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 142,
+      "payload_sha256": "bf65c375a1a17691eca9ce5b2124812317bc756feed3b54f2c41ba8c8eb8991c",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T03",
+        "waypoint_index": 1,
+        "x_mm": 1200.0,
+        "y_mm": 1360.0,
+        "yaw_deg": 73.537,
+        "ts": "2026-12-24T10:11:52Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 70,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 142,
+      "payload_sha256": "7bf54b8d8814de28c038f424e0498a6d165540af53a9c26588fcfb31c616514d",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T03",
+        "waypoint_index": 2,
+        "x_mm": 1825.0,
+        "y_mm": 3475.0,
+        "yaw_deg": 10.146,
+        "ts": "2026-12-24T10:11:52Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 71,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "02830b96c6dc8d45ddf5cf7562851558f6063cbb98b67a803e4dead7b8fcf048",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T03",
+        "waypoint_index": 3,
+        "x_mm": 2300.0,
+        "y_mm": 3560.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:11:52Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 72,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "cfcf1c43c57e016a2f1452553d67ba45c3a6e0ebcd317817ad603252137d8f32",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T03",
+        "waypoint_index": 4,
+        "x_mm": 2300.0,
+        "y_mm": 3400.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:11:52Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 73,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 140,
+      "payload_sha256": "674c8b55314a9b1e25a1f4df2468eecd8754112607f2765f45f1f22127564bab",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T07",
+        "waypoint_index": 0,
+        "x_mm": 2300.0,
+        "y_mm": 3400.0,
+        "yaw_deg": 90.0,
+        "ts": "2026-12-24T10:11:53Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 74,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "4e9756024cfdeb92a8cedbd4ab1239940ea97a2675aad86886aba25620ae1539",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T07",
+        "waypoint_index": 1,
+        "x_mm": 2300.0,
+        "y_mm": 3560.0,
+        "yaw_deg": 2.918,
+        "ts": "2026-12-24T10:11:53Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 75,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 142,
+      "payload_sha256": "bb45824f876224a558ffa8f8f37ca3c25c2ff13eedd8e8e1ee877a8745beace6",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T07",
+        "waypoint_index": 2,
+        "x_mm": 3575.0,
+        "y_mm": 3625.0,
+        "yaw_deg": -1.049,
+        "ts": "2026-12-24T10:11:53Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 76,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 139,
+      "payload_sha256": "c7000252bdfe2fb0aad68cd397d0944675ab7480dcf168fb5e29c0c391eaeee6",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T07",
+        "waypoint_index": 3,
+        "x_mm": 4940.0,
+        "y_mm": 3600.0,
+        "yaw_deg": 0.0,
+        "ts": "2026-12-24T10:11:53Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 77,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 139,
+      "payload_sha256": "bb067f483b5fe19af1411d22387d9307edc30ec8633b77bdd90b6e21504479d7",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T07",
+        "waypoint_index": 4,
+        "x_mm": 5100.0,
+        "y_mm": 3600.0,
+        "yaw_deg": 0.0,
+        "ts": "2026-12-24T10:11:53Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 78,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 140,
+      "payload_sha256": "4e1bc00b8c5645e751049d03b322ea1c5d44e45ae02fc5d46bfefe0d16a14f2e",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T12",
+        "waypoint_index": 0,
+        "x_mm": 2300.0,
+        "y_mm": 3400.0,
+        "yaw_deg": 90.0,
+        "ts": "2026-12-24T10:11:54Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 79,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 143,
+      "payload_sha256": "4a2bcd10420cb5facde32f11c98a396befbe7f9aa13bfb102ab0489942fd481c",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T12",
+        "waypoint_index": 1,
+        "x_mm": 2300.0,
+        "y_mm": 3560.0,
+        "yaw_deg": -10.146,
+        "ts": "2026-12-24T10:11:54Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 80,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 143,
+      "payload_sha256": "d36b4d89c6c4bdd78b634c5fb5f282d65563e33f25b62233e339f66fe09a2825",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T12",
+        "waypoint_index": 2,
+        "x_mm": 2775.0,
+        "y_mm": 3475.0,
+        "yaw_deg": -74.476,
+        "ts": "2026-12-24T10:11:54Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 81,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "3fb6a0dae55cd726f0e13c905c7f960fb71d1acec90c148f2a7050531703e44e",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T12",
+        "waypoint_index": 3,
+        "x_mm": 3275.0,
+        "y_mm": 1675.0,
+        "yaw_deg": -4.43,
+        "ts": "2026-12-24T10:11:54Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 82,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "aa009528daf4a982f123dc0fde38adde20385c400f33ce6cf8e52c443e4109fc",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T12",
+        "waypoint_index": 4,
+        "x_mm": 6050.0,
+        "y_mm": 1460.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:11:54Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 83,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "19dc6c18312e2362aaf9119e77a75e2dbd57cb0aaf1213affd04c2de76cefc0e",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T12",
+        "waypoint_index": 5,
+        "x_mm": 6050.0,
+        "y_mm": 1300.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:11:55Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 84,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 140,
+      "payload_sha256": "d44dce2855ee8ad1166a03b037682d0cd2b886b9fcd81ad2be813105501d6d17",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T02",
+        "waypoint_index": 0,
+        "x_mm": 1200.0,
+        "y_mm": 1200.0,
+        "yaw_deg": 90.0,
+        "ts": "2026-12-24T10:11:55Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 85,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "0111f96260115500c3c5d5cb3ed18a7e0e83a46b605f9701c0245c2ed3913388",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T02",
+        "waypoint_index": 1,
+        "x_mm": 1200.0,
+        "y_mm": 1360.0,
+        "yaw_deg": 73.61,
+        "ts": "2026-12-24T10:11:55Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 86,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 142,
+      "payload_sha256": "43630f99a64f7815b53258b04906034b4b16d10af301c576ed6db1e8a89b91d4",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T02",
+        "waypoint_index": 2,
+        "x_mm": 1925.0,
+        "y_mm": 3825.0,
+        "yaw_deg": 29.827,
+        "ts": "2026-12-24T10:11:55Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 87,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 140,
+      "payload_sha256": "ce8c30f6e70a07261b0d40f17aa2d0546bd18014ff712077092d88e1d244c728",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T02",
+        "waypoint_index": 3,
+        "x_mm": 2300.0,
+        "y_mm": 4040.0,
+        "yaw_deg": 90.0,
+        "ts": "2026-12-24T10:11:55Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 88,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 140,
+      "payload_sha256": "b1609fc054df8365f846f5200f96f5d4a7534ef5c3f555b3c33d6397f6ee0981",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T02",
+        "waypoint_index": 4,
+        "x_mm": 2300.0,
+        "y_mm": 4200.0,
+        "yaw_deg": 90.0,
+        "ts": "2026-12-24T10:11:56Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 89,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "95e30cdbf9c4af3aefc53dd324666094cad93141a803a8b0bab20cd788ec6cf9",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T06",
+        "waypoint_index": 0,
+        "x_mm": 2300.0,
+        "y_mm": 4200.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:11:56Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 90,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 142,
+      "payload_sha256": "b6043803e829839857c657df271b80786f5e3dda599e4713a0b35301c4098662",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T06",
+        "waypoint_index": 1,
+        "x_mm": 2300.0,
+        "y_mm": 4040.0,
+        "yaw_deg": -9.462,
+        "ts": "2026-12-24T10:11:56Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 91,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 139,
+      "payload_sha256": "8503f94ea642f4f38662262d188ebc3e3904fc7b52db5a28e09a66fb21aa6182",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T06",
+        "waypoint_index": 2,
+        "x_mm": 4940.0,
+        "y_mm": 3600.0,
+        "yaw_deg": 0.0,
+        "ts": "2026-12-24T10:11:56Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 92,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 139,
+      "payload_sha256": "836405c7cc551b3d3dfcb359de07f03f0cc783e7cf326fd24cfafed0cbda52b9",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T06",
+        "waypoint_index": 3,
+        "x_mm": 5100.0,
+        "y_mm": 3600.0,
+        "yaw_deg": 0.0,
+        "ts": "2026-12-24T10:11:56Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 93,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "3afddba2852668d54f89c8cc3b5a1f8811487d39cd602cd3a328c557fb406fda",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T11",
+        "waypoint_index": 0,
+        "x_mm": 2300.0,
+        "y_mm": 4200.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:11:57Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 94,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 143,
+      "payload_sha256": "b87c69f69835fa94e303e638d7acb9ef6f094b13f02331f53dce3c6df7d7b2fa",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T11",
+        "waypoint_index": 1,
+        "x_mm": 2300.0,
+        "y_mm": 4040.0,
+        "yaw_deg": -49.946,
+        "ts": "2026-12-24T10:11:57Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 95,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 143,
+      "payload_sha256": "99ac14eb3bc2875b07959dfece7699f8a0cf8321cd40fa58424eb5882a953d2e",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T11",
+        "waypoint_index": 2,
+        "x_mm": 2775.0,
+        "y_mm": 3475.0,
+        "yaw_deg": -74.476,
+        "ts": "2026-12-24T10:11:57Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 96,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "45c5005426e9ad933d4503a45d4381c336b8617edafc18b090a0acff2eb9f702",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T11",
+        "waypoint_index": 3,
+        "x_mm": 3275.0,
+        "y_mm": 1675.0,
+        "yaw_deg": -4.43,
+        "ts": "2026-12-24T10:11:57Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 97,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "10a61c39940ab05ca938199092bdcaf9380beecdb30ef4a308df12b19ebbb383",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T11",
+        "waypoint_index": 4,
+        "x_mm": 6050.0,
+        "y_mm": 1460.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:11:57Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 98,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "bdd4c7c37779ad3a13b20569863cd2ace1bebac69ef00a236573d1d0d9173eb2",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T11",
+        "waypoint_index": 5,
+        "x_mm": 6050.0,
+        "y_mm": 1300.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:11:58Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 99,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 140,
+      "payload_sha256": "0353cd7f3445701d37e9f4e08135a5abcb0e23307b62b743df85beb1f20ce684",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T01",
+        "waypoint_index": 0,
+        "x_mm": 1200.0,
+        "y_mm": 1200.0,
+        "yaw_deg": 90.0,
+        "ts": "2026-12-24T10:11:58Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 100,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "bee2b64bbb1e9c2f2927691812641adcaa23ee7b6ce91ee95fe94bff92d995ed",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T01",
+        "waypoint_index": 1,
+        "x_mm": 1200.0,
+        "y_mm": 1360.0,
+        "yaw_deg": 73.61,
+        "ts": "2026-12-24T10:11:58Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 101,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 142,
+      "payload_sha256": "265573501f892065a0ff3cc17d3357ae3084501f8d2451806a284922541a2638",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T01",
+        "waypoint_index": 2,
+        "x_mm": 1925.0,
+        "y_mm": 3825.0,
+        "yaw_deg": 29.827,
+        "ts": "2026-12-24T10:11:58Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 102,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 140,
+      "payload_sha256": "65cba8478fa6a02b58ea5fbc8c889d71225e0ec66b9c2dbde9c3882dc73ae8d4",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T01",
+        "waypoint_index": 3,
+        "x_mm": 2300.0,
+        "y_mm": 4040.0,
+        "yaw_deg": 90.0,
+        "ts": "2026-12-24T10:11:58Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 103,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 140,
+      "payload_sha256": "2e0d6d03c15f514967c9b413a3001608210faab0b47006d63e2faa515fddf9b0",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T01",
+        "waypoint_index": 4,
+        "x_mm": 2300.0,
+        "y_mm": 4200.0,
+        "yaw_deg": 90.0,
+        "ts": "2026-12-24T10:11:59Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 104,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "4d3d3bd6e1585b180bc337d3321f3a5a93997f5182788bc7aeeb60eb3cf2d967",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T05",
+        "waypoint_index": 0,
+        "x_mm": 2300.0,
+        "y_mm": 4200.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:11:59Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 105,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 142,
+      "payload_sha256": "e129833f9cebceeef92ba6292f1d6b46eda1a38cc5aea99b0ff6481ed0fb9f1f",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T05",
+        "waypoint_index": 1,
+        "x_mm": 2300.0,
+        "y_mm": 4040.0,
+        "yaw_deg": -9.462,
+        "ts": "2026-12-24T10:11:59Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 106,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 139,
+      "payload_sha256": "97a9b3a64fa2ec2c062ea0170ede5c9c1348b96538c8e3d93199e1f0932a472a",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T05",
+        "waypoint_index": 2,
+        "x_mm": 4940.0,
+        "y_mm": 3600.0,
+        "yaw_deg": 0.0,
+        "ts": "2026-12-24T10:11:59Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 107,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 139,
+      "payload_sha256": "82272f4ae75bf4010b9b146ac7484e45979f4373caf8efdd807277db81c464a8",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T05",
+        "waypoint_index": 3,
+        "x_mm": 5100.0,
+        "y_mm": 3600.0,
+        "yaw_deg": 0.0,
+        "ts": "2026-12-24T10:11:59Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 108,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "5bee6562295c63c35a99b8b824e54306fef1007b4052df10bc8c9f10b34408bc",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T10",
+        "waypoint_index": 0,
+        "x_mm": 2300.0,
+        "y_mm": 4200.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:12:00Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 109,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 143,
+      "payload_sha256": "e8cd6ee755fa6d32fa50e8f770979cd2e03436157196d15e9366ae8c472fd109",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T10",
+        "waypoint_index": 1,
+        "x_mm": 2300.0,
+        "y_mm": 4040.0,
+        "yaw_deg": -49.946,
+        "ts": "2026-12-24T10:12:00Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 110,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 143,
+      "payload_sha256": "a59798640c4e41b797c443a38e84e6f414a6ccc869acec90f9c83cdfaa9f4dac",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T10",
+        "waypoint_index": 2,
+        "x_mm": 2775.0,
+        "y_mm": 3475.0,
+        "yaw_deg": -74.476,
+        "ts": "2026-12-24T10:12:00Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 111,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "5c9863d2dd89fa5f628958d92b6dfebda4d16a2dc8401f2a81745a5cc04daffc",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T10",
+        "waypoint_index": 3,
+        "x_mm": 3275.0,
+        "y_mm": 1675.0,
+        "yaw_deg": -4.43,
+        "ts": "2026-12-24T10:12:00Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 112,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "133b56caf8a4cf9f8665d80299634118f28345187ab82d23a9dc5419e8e9f119",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T10",
+        "waypoint_index": 4,
+        "x_mm": 6050.0,
+        "y_mm": 1460.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:12:00Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 113,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "c164443a0dbad6622efc73a18b127fd9b376865d80f9b71783bc5e9b6dd54ff3",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T10",
+        "waypoint_index": 5,
+        "x_mm": 6050.0,
+        "y_mm": 1300.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:12:01Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 114,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 140,
+      "payload_sha256": "7455f941651adb11a88d29c941b9bf98a937c0e45697025c019f8e5202e474c1",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T04",
+        "waypoint_index": 0,
+        "x_mm": 1200.0,
+        "y_mm": 1200.0,
+        "yaw_deg": 90.0,
+        "ts": "2026-12-24T10:12:01Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 115,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 142,
+      "payload_sha256": "045ae5a0788572209dd85fd9f0a7dd50431840ca1d8e71bd156f90dac86d698c",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T04",
+        "waypoint_index": 1,
+        "x_mm": 1200.0,
+        "y_mm": 1360.0,
+        "yaw_deg": 73.537,
+        "ts": "2026-12-24T10:12:01Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 116,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 142,
+      "payload_sha256": "a083b04d2862d2ac0d678c65116570a385489efb217b963df0d44a1d10d866d1",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T04",
+        "waypoint_index": 2,
+        "x_mm": 1825.0,
+        "y_mm": 3475.0,
+        "yaw_deg": 10.146,
+        "ts": "2026-12-24T10:12:01Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 117,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "05fccb4814fd6f47fa701ed671df780aa0c9475abce79d33eddd1e5609d5b41e",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T04",
+        "waypoint_index": 3,
+        "x_mm": 2300.0,
+        "y_mm": 3560.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:12:01Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 118,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "77774e917aa172a6636fafc7953e73f2695be3865f6452444ade80b67f37b1b4",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T04",
+        "waypoint_index": 4,
+        "x_mm": 2300.0,
+        "y_mm": 3400.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:12:02Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 119,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 140,
+      "payload_sha256": "f4cfe9267d67366d731a501afd6b8134802a28bd7eb7399f303824728971bea0",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T08",
+        "waypoint_index": 0,
+        "x_mm": 2300.0,
+        "y_mm": 3400.0,
+        "yaw_deg": 90.0,
+        "ts": "2026-12-24T10:12:02Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 120,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "7fdab4c208ffdff8c5162865b9715a4466eac82a5be9597b4e8989c06d4e97ed",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T08",
+        "waypoint_index": 1,
+        "x_mm": 2300.0,
+        "y_mm": 3560.0,
+        "yaw_deg": 2.918,
+        "ts": "2026-12-24T10:12:02Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 121,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 142,
+      "payload_sha256": "665e45f3dc999625972e4153e4a9d9aa50fdb08cafad9eb3faf09612fe16a960",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T08",
+        "waypoint_index": 2,
+        "x_mm": 3575.0,
+        "y_mm": 3625.0,
+        "yaw_deg": -1.049,
+        "ts": "2026-12-24T10:12:02Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 122,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 139,
+      "payload_sha256": "bce2609011fcb49a11f39ed06f7705908c2a9a5febe8a855998cafe118061fba",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T08",
+        "waypoint_index": 3,
+        "x_mm": 4940.0,
+        "y_mm": 3600.0,
+        "yaw_deg": 0.0,
+        "ts": "2026-12-24T10:12:02Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 123,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 139,
+      "payload_sha256": "11147c9688da6d28379ac2ae900e7fc7d33db02ae1985fa5deabe8fc6185f008",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T08",
+        "waypoint_index": 4,
+        "x_mm": 5100.0,
+        "y_mm": 3600.0,
+        "yaw_deg": 0.0,
+        "ts": "2026-12-24T10:12:03Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 124,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "3f7f2b235a41d8bead4085185a7f9ace24d4b5339c56c52eeb1b4e398d159a53",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T09",
+        "waypoint_index": 0,
+        "x_mm": 5100.0,
+        "y_mm": 3600.0,
+        "yaw_deg": 180.0,
+        "ts": "2026-12-24T10:12:03Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 125,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 142,
+      "payload_sha256": "a458b595a1d78023271e779f6a8b2b2669139f9ba3ec1b772ec0b908b28ba3a3",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T09",
+        "waypoint_index": 1,
+        "x_mm": 4940.0,
+        "y_mm": 3600.0,
+        "yaw_deg": -78.69,
+        "ts": "2026-12-24T10:12:03Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 126,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 143,
+      "payload_sha256": "4137dacfeb30562fbce7f66a1a4a95250060d1ad41f3a6f7fe17ae90405f51b0",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T09",
+        "waypoint_index": 2,
+        "x_mm": 5325.0,
+        "y_mm": 1675.0,
+        "yaw_deg": -16.518,
+        "ts": "2026-12-24T10:12:03Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 127,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "c878cefb282bb6560bac17b56368594eae473a32d300e1b59e6d9456e9d83691",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T09",
+        "waypoint_index": 3,
+        "x_mm": 6050.0,
+        "y_mm": 1460.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:12:03Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 128,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "3e77bb043fb66dd3c0e0c04d2cd0e9a41634ebcfd6c53d5575616db965a90daf",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T09",
+        "waypoint_index": 4,
+        "x_mm": 6050.0,
+        "y_mm": 1300.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:12:04Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 129,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 140,
+      "payload_sha256": "28046124fa80eb9e3d6c9efdbc79f675b3107fe8bc8dbb90571fd522ca614df0",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T13",
+        "waypoint_index": 0,
+        "x_mm": 2300.0,
+        "y_mm": 3400.0,
+        "yaw_deg": 90.0,
+        "ts": "2026-12-24T10:12:04Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 130,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 143,
+      "payload_sha256": "6260752aa079633303e57ae996cfec789aabc67af6adf4973218ec18ac29060e",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T13",
+        "waypoint_index": 1,
+        "x_mm": 2300.0,
+        "y_mm": 3560.0,
+        "yaw_deg": -10.146,
+        "ts": "2026-12-24T10:12:04Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 131,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 143,
+      "payload_sha256": "54d85bcfd6f56945422157da27d2dd4b65682ce1d4719492a54739ba0cf9fb8f",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T13",
+        "waypoint_index": 2,
+        "x_mm": 2775.0,
+        "y_mm": 3475.0,
+        "yaw_deg": -74.476,
+        "ts": "2026-12-24T10:12:04Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 132,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "25fd4816df1da0f4163b32d8639c416b7bba748d2b2041d1bfa74c7edba42739",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T13",
+        "waypoint_index": 3,
+        "x_mm": 3275.0,
+        "y_mm": 1675.0,
+        "yaw_deg": -4.43,
+        "ts": "2026-12-24T10:12:04Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 133,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "3355a29e9eddc8c0a3dcfb9392a688a2940ac3724f35321fb3a4148759453733",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T13",
+        "waypoint_index": 4,
+        "x_mm": 6050.0,
+        "y_mm": 1460.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 134,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 141,
+      "payload_sha256": "e35453e1401f00b980023e59865f286cac0aaf882154d2bfc13d72b9349ea212",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T13",
+        "waypoint_index": 5,
+        "x_mm": 6050.0,
+        "y_mm": 1300.0,
+        "yaw_deg": -90.0,
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 135,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CMM_01/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "538f415c05543957cf4cd7f99f363f0118d86c732147a05b68b29a52cabee998",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CMM_01",
+        "sensor_id": "cmm_01_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 136,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CMM_01/temperature",
+      "qos": 1,
+      "payload_bytes": 167,
+      "payload_sha256": "cdddbcc8733c90e64135e39b0f6104513dad8fa156d30344e21a6ed182396177",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CMM_01",
+        "sensor_id": "cmm_01_temperature",
+        "type": "temperature",
+        "value": 55.25,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 137,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CMM_01/vibration",
+      "qos": 1,
+      "payload_bytes": 160,
+      "payload_sha256": "8f63be1b6dd78189a6694e209b20fe15a3392869d1481e5cfca4351a7899e80b",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CMM_01",
+        "sensor_id": "cmm_01_vibration",
+        "type": "vibration",
+        "value": 2.5,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 138,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_01/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "fb0ba29fb045dccba6cbdef8b36cdcd813951944f129a5df5d70dfd54417d0db",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_01",
+        "sensor_id": "cnc_01_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 139,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_01/temperature",
+      "qos": 1,
+      "payload_bytes": 166,
+      "payload_sha256": "f0ecb04c1e0c208acfc7d88f5a6a8d14b2f984e63210d03a5c8465c9c1524041",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_01",
+        "sensor_id": "cnc_01_temperature",
+        "type": "temperature",
+        "value": 59.0,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 140,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_01/vibration",
+      "qos": 1,
+      "payload_bytes": 160,
+      "payload_sha256": "b71f3e7bc45e12360527d84f00628db2b212726050d218c62af115fafa87fef3",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_01",
+        "sensor_id": "cnc_01_vibration",
+        "type": "vibration",
+        "value": 1.8,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 141,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_02/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "02a20398d84bd837f2c2d4e41ef54f9f5a7ae30b14e6f3401e34f86d5e30434d",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_02",
+        "sensor_id": "cnc_02_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 142,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_02/temperature",
+      "qos": 1,
+      "payload_bytes": 166,
+      "payload_sha256": "5738c3e3d1689a3fbb68c5b487fff826629b20a0458137c817709c3c8f0c2a40",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_02",
+        "sensor_id": "cnc_02_temperature",
+        "type": "temperature",
+        "value": 66.0,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 143,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_02/vibration",
+      "qos": 1,
+      "payload_bytes": 160,
+      "payload_sha256": "1555ff6e7b213b56c924e66f76bbce6ff3b3dc549878ca8de8a164271f641bcb",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_02",
+        "sensor_id": "cnc_02_vibration",
+        "type": "vibration",
+        "value": 3.1,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 144,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_03/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "28fb27d498a0c191a37d845c8655cd008b7621d7e2dab6bcce648e5bae3c4433",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_03",
+        "sensor_id": "cnc_03_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 145,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_03/temperature",
+      "qos": 1,
+      "payload_bytes": 167,
+      "payload_sha256": "1ad8eed35f8f18c6977aff275ac5efc7f0c802d1ff6b7b753cc68f941fbc1ef5",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_03",
+        "sensor_id": "cnc_03_temperature",
+        "type": "temperature",
+        "value": 57.75,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 146,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_03/vibration",
+      "qos": 1,
+      "payload_bytes": 160,
+      "payload_sha256": "60ff01bc20ded90e41b7de1f7d6cf47712f86d8f522f52d74dfb579006e3ed80",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_03",
+        "sensor_id": "cnc_03_vibration",
+        "type": "vibration",
+        "value": 2.4,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 147,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_04/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "0d2a6d729246299fb1122a7bdc921e5c5722a68d503e780841ea50e15daf0cca",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_04",
+        "sensor_id": "cnc_04_status",
+        "type": "status",
+        "value": "fault",
+        "unit": "state",
+        "status": "ALARM",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 148,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_04/temperature",
+      "qos": 1,
+      "payload_bytes": 167,
+      "payload_sha256": "453817ca105145d035b98a90e5afaf53e0564d637c8cacb3b0e7d2bbac625dca",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_04",
+        "sensor_id": "cnc_04_temperature",
+        "type": "temperature",
+        "value": 71.0,
+        "unit": "deg_c",
+        "status": "WARNING",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 149,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CNC_04/vibration",
+      "qos": 1,
+      "payload_bytes": 161,
+      "payload_sha256": "00791e00f0b4135453470c1e609ac80e8dbc9bd59a4d8472056937a6c472d994",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CNC_04",
+        "sensor_id": "cnc_04_vibration",
+        "type": "vibration",
+        "value": 4.9,
+        "unit": "mm/s",
+        "status": "WARNING",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 150,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/status",
+      "qos": 1,
+      "payload_bytes": 180,
+      "payload_sha256": "97f458386544ebecf8539c4e0001928920f755043a355690e586eca6fe065491",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "FINISHED_CONVEYOR",
+        "sensor_id": "finished_conveyor_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 151,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/temperature",
+      "qos": 1,
+      "payload_bytes": 188,
+      "payload_sha256": "82a2740433151e1feee3871e0bb3007c05840d44f39dcca98a239561efea6256",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "FINISHED_CONVEYOR",
+        "sensor_id": "finished_conveyor_temperature",
+        "type": "temperature",
+        "value": 56.5,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 152,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/FINISHED_CONVEYOR/vibration",
+      "qos": 1,
+      "payload_bytes": 182,
+      "payload_sha256": "dff9499cca953d3a31993191eaa4528c0020713ae146108293e6080eaf5d79dd",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "FINISHED_CONVEYOR",
+        "sensor_id": "finished_conveyor_vibration",
+        "type": "vibration",
+        "value": 2.5,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 153,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/status",
+      "qos": 1,
+      "payload_bytes": 166,
+      "payload_sha256": "9a89f7103962584f2aff6687796a0f978f42cdce76a11d9ec25dfe83db37f679",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "RAW_BUFFER",
+        "sensor_id": "raw_buffer_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 154,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/temperature",
+      "qos": 1,
+      "payload_bytes": 175,
+      "payload_sha256": "354ce277dff1a5eb83c372c8ad821224e516d457a9d24e8f67546cd0e64b69a7",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "RAW_BUFFER",
+        "sensor_id": "raw_buffer_temperature",
+        "type": "temperature",
+        "value": 60.25,
+        "unit": "deg_c",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    },
+    {
+      "seq": 155,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/RAW_BUFFER/vibration",
+      "qos": 1,
+      "payload_bytes": 168,
+      "payload_sha256": "be9cfc03c4f2f69da07b9f17074d4daa6470414075011e0f086e5a04a82b5aed",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "RAW_BUFFER",
+        "sensor_id": "raw_buffer_vibration",
+        "type": "vibration",
+        "value": 1.8,
+        "unit": "mm/s",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:12:05Z",
+        "version": "v1"
+      }
+    }
+  ],
+  "samples": {
+    "sensor_message": {
+      "seq": 1,
+      "message_type": "sensor",
+      "topic": "capstone/group5/c3/sensor/CMM_01/status",
+      "qos": 1,
+      "payload_bytes": 158,
+      "payload_sha256": "d41cd605b75e09b364c3c3348a595f93173cae6bc392e6fc84008528a6104445",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "machine_id": "CMM_01",
+        "sensor_id": "cmm_01_status",
+        "type": "status",
+        "value": "idle",
+        "unit": "state",
+        "status": "NORMAL",
+        "ts": "2026-12-24T10:11:49Z",
+        "version": "v1"
+      }
+    },
+    "robot_pose_message": {
+      "seq": 68,
+      "message_type": "robot_pose",
+      "topic": "capstone/group5/c3/robot/pose",
+      "qos": 1,
+      "payload_bytes": 140,
+      "payload_sha256": "e7ed131edee64d4c1bcf8afdd7c4817015ea9e035e987e1fa53c51c3fdedb684",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "robot_id": "R001",
+        "task_id": "T03",
+        "waypoint_index": 0,
+        "x_mm": 1200.0,
+        "y_mm": 1200.0,
+        "yaw_deg": 90.0,
+        "ts": "2026-12-24T10:11:52Z",
+        "version": "v1"
+      }
+    },
+    "alarm_message": {
+      "seq": 43,
+      "message_type": "alarm",
+      "topic": "capstone/group5/c3/alarm",
+      "qos": 1,
+      "payload_bytes": 182,
+      "payload_sha256": "91be1c026f3988b11eaf6734add7cdf6aae8efd23f0661338609efc0cc6950a8",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "event_type": "temperature_overlimit",
+        "machine_id": "CNC_02",
+        "sensor_id": "cnc_02_temperature",
+        "level": "ALARM",
+        "value": 84.0,
+        "threshold": 80.0,
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1"
+      }
+    },
+    "reroute_message": {
+      "seq": 44,
+      "message_type": "reroute",
+      "topic": "capstone/group5/c3/reroute",
+      "qos": 1,
+      "payload_bytes": 582,
+      "payload_sha256": "0cb04c1ef83e9a88e54a35a4cb04e1eb464b2a925327c9dcb8f7435e7800cae1",
+      "published_ok": true,
+      "received_ok": true,
+      "received_qos": 1,
+      "payload": {
+        "event_type": "reroute",
+        "reroute_id": "RB-01",
+        "revision": 1,
+        "trigger_machine": "CNC_02",
+        "trigger_reason": "temperature_overlimit",
+        "hot_zone": {
+          "hot_zone_id": "HZ_CNC_02",
+          "machine_id": "CNC_02",
+          "margin_mm": 200.0,
+          "x_min_mm": 3100.0,
+          "y_min_mm": 4000.0,
+          "x_max_mm": 4300.0,
+          "y_max_mm": 5200.0,
+          "machine_x_min_mm": 3300.0,
+          "machine_y_min_mm": 4200.0,
+          "machine_x_max_mm": 4100.0,
+          "machine_y_max_mm": 5000.0,
+          "status": "active",
+          "isolation_rule": "active_for_whole_mission_until_manual_reset"
+        },
+        "affected_tasks": [
+          "T02",
+          "T06",
+          "T11"
+        ],
+        "ts": "2026-12-24T10:11:50Z",
+        "version": "v1",
+        "reroute_ids": [
+          "RR-01",
+          "RR-02",
+          "RR-03"
+        ]
+      }
+    }
+  },
+  "mission_id": "mission-20261224T101149Z-f7284c",
+  "alarm_event_ids": [
+    "ALM-01",
+    "ALM-02"
+  ],
+  "reroute_ids": [
+    "RR-01",
+    "RR-02",
+    "RR-03",
+    "RR-04",
+    "RR-05",
+    "RR-06",
+    "RR-07",
+    "RR-08",
+    "RR-09",
+    "RR-10"
+  ]
+}

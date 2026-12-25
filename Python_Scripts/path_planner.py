@@ -230,7 +230,12 @@ class Blocker:
         }
 
 
-def build_blockers(factory_data: dict[str, Any], safety_clearance_mm: float) -> list[Blocker]:
+def build_blockers(
+    factory_data: dict[str, Any],
+    safety_clearance_mm: float,
+    extra_blockers: list[Blocker] | None = None,
+) -> list[Blocker]:
+    """构建基础障碍（7 机台 + 7 障碍）；T8 重规划时把热区作为 extra_blockers 追加。"""
     blockers: list[Blocker] = []
     for machine in factory_data.get("machines", []):
         blockers.append(
@@ -251,6 +256,8 @@ def build_blockers(factory_data: dict[str, Any], safety_clearance_mm: float) -> 
                 required_margin_mm=max(float(safety_clearance_mm), keep_out),
             )
         )
+    if extra_blockers:
+        blockers.extend(extra_blockers)
     return blockers
 
 
@@ -266,6 +273,7 @@ class GridPlanner:
         factory_data: dict[str, Any],
         resolution_mm: float = GRID_RESOLUTION_MM,
         safety_clearance_mm: float | None = None,
+        extra_blockers: list[Blocker] | None = None,
     ) -> None:
         floor = factory_data["floor"]
         self.floor_rect = Rect(
@@ -281,7 +289,8 @@ class GridPlanner:
             if safety_clearance_mm is None
             else float(safety_clearance_mm)
         )
-        self.blockers = build_blockers(factory_data, self.safety_clearance)
+        self.extra_blockers = list(extra_blockers or [])
+        self.blockers = build_blockers(factory_data, self.safety_clearance, self.extra_blockers)
         self.expanded_rects = [b.expanded_rect for b in self.blockers]
 
         # 网格数量按车间尺寸计算；节点坐标为 res/2 + i*res（单元中心）
